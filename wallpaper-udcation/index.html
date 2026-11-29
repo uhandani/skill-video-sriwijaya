@@ -97,8 +97,8 @@ li.ok .cek{background:var(--emas)}
 #ruang canvas{display:block;width:960px;height:640px;image-rendering:pixelated;cursor:default}
 #ruang .lbl{position:absolute;left:16px;bottom:14px;background:rgba(18,20,36,.82);border:1px solid var(--garis);padding:6px 12px;border-radius:4px;font-size:14px;letter-spacing:.06em}
 #ruang .lbl b{color:var(--emas);font-weight:400}
-#meong{position:absolute;padding:6px 12px;background:var(--krem);color:var(--navy);border-radius:10px;font-family:"Hand";font-size:19px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:opacity .25s}
-#meong::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--krem)}
+#sapaGaruda{position:absolute;z-index:3;padding:6px 12px;background:var(--krem);color:var(--navy);border-radius:10px;font-family:"Hand";font-size:19px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:opacity .25s}
+#sapaGaruda::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--krem)}
 #rumus{left:480px;top:778px;width:960px;height:246px;display:grid;grid-template-columns:1fr 330px;gap:26px}
 #rumus .isi{font-size:44px;color:var(--krem);margin:4px 0 14px;font-weight:700;letter-spacing:.02em}
 #rumus .isi i{color:var(--emas);font-style:normal}
@@ -177,7 +177,7 @@ li.ok .cek{background:var(--emas)}
   </div>
 
   <!-- tengah -->
-  <div id="ruang"><canvas id="scene"></canvas><div class="lbl">// ruang belajar <b>UD</b> · <span id="lblKota">Tangerang</span></div><div id="meong">Meong!</div></div>
+  <div id="ruang"><canvas id="scene"></canvas><div class="lbl">// ruang belajar <b>UD</b> · <span id="lblKota">Tangerang</span></div><div id="sapaGaruda">Halo!</div></div>
   <button class="btn" id="tambahNote">+ catatan</button>
   <div class="card" id="rumus">
     <div>
@@ -542,55 +542,92 @@ function langit(jam) {
 }
 function lingkaran(cx, cy, r, col) { for (let y = -r; y <= r; y++) { const w = Math.round(Math.sqrt(r * r - y * y)); R(cx - w, cy + y, w * 2 + 1, 1, col); } }
 
-const kucing = {
-  A: ["..............k...k.", ".............kok.kok", ".............koooook", ".k...........kogoogk", "kok..........koowpwk",
-      ".kok..kkkkkkkkoowwk.", "..kooddooddoooooook.", "...kooooooooooooook.", "...koddooddoowwwwk..", "...kwoooooooowwwk...",
-      "...kok.kok...kok.kok", "...kk..kk....kk..kk."],
-  B: ["..............k...k.", ".............kok.kok", ".............koooook", "k............kogoogk", "kok..........koowpwk",
-      ".kok..kkkkkkkkoowwk.", "..kooddooddoooooook.", "...kooooooooooooook.", "...koddooddoowwwwk..", "...kwoooooooowwwk...",
-      "....kok.kok.kok.kok.", "....kk..kk..kk..kk.."],
-  duduk: ["...k...k.....", "..kok.kok....", "..kooooook...", "..kogoogok...", "..koowpwok...", "...kooook....", "..kowwwook...",
-      ".kowwwwoodk..", ".kowwwwooodk.", ".kowwwwooook.", ".koowwoooook.k", ".kooooooooookok", "..kwk.kwk.kkkk."],
-  tidur: ["......k..k........", ".....kokkok.......", "...kkooooookkkk...", "..koookkooooddok..", ".koowpwooooddoook.",
-      ".kooooooooooooook.", ".kdooooooooooooodk", "..kkkkkkkkkkkkkkk."]
+/* Garuda — burung mitologi Nusantara (gaya relief/wayang, BUKAN lambang negara Garuda Pancasila) */
+const SPR = {
+  hinggap: ["......kk............", ".....kcck...........", "......kcck.kkkk.....", ".......kcckgggGk....", "........kkgggGGGk...",
+    "........kgggkeGGkk..", "........kggggGGkyyk.", ".........kgggGkkyyk.", ".........kwgggk..yk.", "........kwwwggk.....",
+    "......kkwwwwwgk.....", ".....kooowwwwwgk....", "....koocowwwwwgk....", "...kooccowwwwwgk....", "...kocoocowwwwgk....",
+    "..kococcoowwwggk....", "..koccocoowwwgk.....", ".kccoccooowwgk......", ".kcckccokkkkk.......", "kcck.kckyykyy.......",
+    "kck...k.yyyyy.......", "kk.................."],
+  terbang: ["................kkkk....", "..............kkgggGk...", "...........kkkgggkeGkk..", "kkk.....kkkwwwgggGGkyyk.",
+    "kcckkkkkoowwwwgggGkkyyk.", ".kccocoooowwwwwggk...yk.", "..kkccooooowwwwgk.......", "....kkkkkkkkkkkk........", "..........yyk.yyk......."],
+  sayapNaik: ["kk............", "kgk...........", "kGgk...kk.....", ".kGgk.kgk.....", ".kgGgkkGgk....", "..kgGgkgGgkk..",
+    "..kcgGgGgGgok.", "...kcogGgGgok.", "....kcooooook.", ".....kkkkkkk.."],
+  sayapTurun: [".....kkkkkkk..", "....kcooooook.", "...kcogGgGgok.", "..kcgGgGgGgok.", "..kgGgkgGgkk..", ".kgGgkkGgk....",
+    ".kGgk.kgk.....", "kGgk...kk.....", "kgk...........", "kk............"]
 };
-const KW = { o: "#E8913A", d: "#B5651D", w: "#F6E7CF", k: "#2B1A10", g: "#1B1B1B", p: "#E79AA2" };
-function sprite(rows, x, y, flip) {
+const KW = { G: "#F7D27A", g: "#EDB53D", o: "#C27A2C", c: "#6E3F1A", w: "#F1E6D0", k: "#2B1A10", e: "#111111", y: "#F5C542", r: "#B3262E" };
+function sprite(rows, x, y, flip, ganti) {
   const w = Math.max(...rows.map(r => r.length));
-  rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch === ".") continue; R(x + (flip ? w - 1 - i : i), y + j, 1, 1, KW[ch]); } });
-  return w;
+  rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) { let ch = row[i]; if (ch === ".") continue; if (ganti && ganti[ch]) ch = ganti[ch];
+    R(x + (flip ? w - 1 - i : i), y + j, 1, 1, KW[ch]); } });
 }
-const oyen = { x: 60, arah: 1, state: "jalan", target: 150, tunggu: 0, f: 0, meong: 0 };
-const LANTAI = 150;
-function updateOyen(jam) {
+// tempat hinggap (posisi kaki, satuan piksel ruang)
+const TENGGER = [
+  { x: 200, y: 53, n: "rak buku" }, { x: 209, y: 77, n: "jam dinding" }, { x: 110, y: 72, n: "monitor" },
+  { x: 84, y: 79, n: "lampu" }, { x: 160, y: 84, n: "ambang jendela" }, { x: 26, y: 54, n: "papan tulis" },
+  { x: 60, y: 150, n: "karpet" }, { x: 188, y: 150, n: "karpet" }
+];
+const garuda = { x: 200, y: 53, arah: -1, state: "hinggap", tunggu: 80, dari: null, ke: null, s: 0, tinggi: 0, kepak: 0, sapa: 0, kedip: 0 };
+function terbangKe(t) {
+  garuda.dari = { x: garuda.x, y: garuda.y }; garuda.ke = t; garuda.s = 0; garuda.state = "terbang";
+  garuda.arah = t.x > garuda.x ? 1 : -1; garuda.tinggi = 10 + Math.random() * 16;
+  garuda.langkah = 1.1 / Math.max(20, Math.hypot(t.x - garuda.x, t.y - garuda.y));
+}
+function updateGaruda(jam) {
   const ngantuk = jam >= 22 || jam < 5;
-  if (oyen.meong > 0) { oyen.meong--; return; }
-  if (oyen.state === "jalan") {
-    oyen.x += .6 * oyen.arah; oyen.f++;
-    if (Math.abs(oyen.x - oyen.target) < 1) { oyen.state = ngantuk || Math.random() < .25 ? "tidur" : "duduk"; oyen.tunggu = (oyen.state === "tidur" ? 260 : 70) + Math.random() * 90; }
-  } else if (--oyen.tunggu <= 0) {
-    oyen.state = "jalan"; oyen.target = 14 + Math.random() * 196; oyen.arah = oyen.target > oyen.x ? 1 : -1;
+  garuda.kepak++;
+  if (garuda.sapa > 0) { garuda.sapa--; return; }
+  if (garuda.state === "terbang") {
+    garuda.s = Math.min(1, garuda.s + garuda.langkah);
+    const e = garuda.s < .5 ? 2 * garuda.s * garuda.s : 1 - Math.pow(-2 * garuda.s + 2, 2) / 2;
+    garuda.x = garuda.dari.x + (garuda.ke.x - garuda.dari.x) * e;
+    garuda.y = garuda.dari.y + (garuda.ke.y - garuda.dari.y) * e - Math.sin(Math.PI * garuda.s) * garuda.tinggi;
+    if (garuda.s >= 1) { garuda.state = ngantuk ? "tidur" : "hinggap"; garuda.tunggu = 120 + Math.random() * 160; if (Math.random() < .5) garuda.arah *= -1; }
+  } else {
+    if (Math.random() < .01) garuda.kedip = 3;
+    if (garuda.kedip > 0) garuda.kedip--;
+    if (ngantuk && garuda.state === "hinggap" && --garuda.tunggu <= 0) { terbangKe(TENGGER[Math.random() < .5 ? 0 : 1]); return; }
+    if (!ngantuk && garuda.state === "tidur") garuda.state = "hinggap";
+    if (!ngantuk && --garuda.tunggu <= 0) {
+      let t; do { t = TENGGER[Math.floor(Math.random() * TENGGER.length)]; } while (Math.abs(t.x - garuda.x) < 4 && Math.abs(t.y - garuda.y) < 4);
+      terbangKe(t);
+    }
   }
 }
-function gambarOyen() {
-  let rows = oyen.state === "jalan" ? (Math.floor(oyen.f / 6) % 2 ? kucing.A : kucing.B) : oyen.state === "tidur" && oyen.meong <= 0 ? kucing.tidur : kucing.duduk;
-  const h = rows.length, w = Math.max(...rows.map(r => r.length));
-  R(oyen.x - w / 2 + 2, LANTAI, w - 3, 1, "rgba(0,0,0,.35)");
-  sprite(rows, Math.round(oyen.x - w / 2), LANTAI - h, oyen.arah < 0);
-  if (oyen.state === "tidur" && oyen.meong <= 0) { // zzz
-    c.fillStyle = "rgba(241,230,208,.8)"; c.font = "bold 22px Plex";
-    const z = (Date.now() / 600) % 3; c.fillText("z", (oyen.x + 6 + z * 2) * S, (LANTAI - 9 - z * 3) * S);
+function gambarGaruda() {
+  const x = Math.round(garuda.x), y = Math.round(garuda.y), flip = garuda.arah < 0;
+  const kepakCepat = garuda.sapa > 0, naik = Math.floor(garuda.kepak / (kepakCepat ? 2 : 3)) % 2 === 0;
+  if (garuda.state === "terbang" || kepakCepat) {
+    const bx = x - 12, by = y - SPR.terbang.length;
+    const wx = flip ? bx + 7 : bx + 3;               // pangkal sayap
+    if (naik) { sprite(SPR.terbang, bx, by, flip); sprite(SPR.sayapNaik, wx, by - 5, flip); }
+    else { sprite(SPR.terbang, bx, by, flip); sprite(SPR.sayapTurun, wx, by + 3, flip); }
+  } else {
+    const tidur = garuda.state === "tidur", ganti = (tidur || garuda.kedip > 0) ? { e: "k" } : null;
+    if (y >= 140) R(x - 8, y, 14, 1, "rgba(0,0,0,.35)");
+    sprite(SPR.hinggap, x - 10, y - SPR.hinggap.length, flip, ganti);
+    if (tidur) { c.fillStyle = "rgba(241,230,208,.85)"; c.font = "bold 22px Plex";
+      const z = (Date.now() / 600) % 3; c.fillText("z", (x + (flip ? -12 : 8) + z * 2) * S, (y - 22 - z * 3) * S); }
   }
-  if (oyen.meong > 0) { R(oyen.x - 1, LANTAI - h - 6, 1, 1, "#E79AA2"); R(oyen.x + 1, LANTAI - h - 6, 1, 1, "#E79AA2"); R(oyen.x - 1, LANTAI - h - 5, 3, 1, "#E79AA2"); R(oyen.x, LANTAI - h - 4, 1, 1, "#E79AA2"); }
 }
-const MEONG = ["Meong!", "Sudah minum air?", "Istirahat 5 menit, yuk", "Rekam VO-nya kapan?", "Meong… (artinya: semangat!)", "Jangan lupa sumber di akhir video", "Purr…"];
+const SAPAAN_GARUDA = [
+  "Terbang tinggi, belajar tiada henti!",
+  "Kisahku terpahat di relief Candi Kidal.",
+  "Sayapku simetris, seperti grafik y = |x|.",
+  "Sudah minum air putih?",
+  "Rekam VO-nya kapan, nih?",
+  "Istirahat 5 menit, yuk.",
+  "Jangan lupa sumber di akhir video!",
+  "Δ kecil tiap hari, lama-lama jadi tinggi."
+];
 cv.addEventListener("pointerdown", e => {
   const r = cv.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H;
-  if (Math.abs(px - oyen.x) < 12 && py > LANTAI - 16 && py < LANTAI + 3) {
-    oyen.meong = 40; oyen.state = "duduk"; oyen.tunggu = 60;
-    const m = $("#meong"); m.textContent = MEONG[Math.floor(Math.random() * MEONG.length)];
-    m.style.left = (oyen.x * S) + "px"; m.style.top = ((LANTAI - 18) * S) + "px"; m.style.opacity = 1;
-    clearTimeout(m._t); m._t = setTimeout(() => m.style.opacity = 0, 2200);
+  if (Math.abs(px - garuda.x) < 13 && py > garuda.y - 24 && py < garuda.y + 3) {
+    garuda.sapa = 36; if (garuda.state === "tidur") garuda.state = "hinggap";
+    const m = $("#sapaGaruda"); m.textContent = SAPAAN_GARUDA[Math.floor(Math.random() * SAPAAN_GARUDA.length)];
+    m.style.left = Math.max(m.offsetWidth / 2 + 10, Math.min(W * S - m.offsetWidth / 2 - 10, garuda.x * S)) + "px"; m.style.top = ((garuda.y - 26) * S) + "px"; m.style.opacity = 1;
+    clearTimeout(m._t); m._t = setTimeout(() => m.style.opacity = 0, 2600);
   }
 });
 
@@ -721,8 +758,8 @@ function gambar() {
   // kursi
   R(127, 92, 24, 16, "#2A2C3A"); R(127, 92, 24, 1, "#3A3D52"); R(137, 108, 4, 14, "#1E2030"); R(129, 122, 20, 2, "#1E2030"); R(128, 124, 3, 2, "#111"); R(147, 124, 3, 2, "#111");
 
-  /* ---- Oyen ---- */
-  updateOyen(jam); gambarOyen();
+  /* ---- Garuda ---- */
+  updateGaruda(jam); gambarGaruda();
 
   /* ---- pencahayaan ---- */
   if (gelap > 0) {

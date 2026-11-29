@@ -14,7 +14,7 @@ Isinya satu halaman web (`index.html`) tanpa framework, jadi bisa jalan offline.
 - **Countdown posting berikutnya**: judul dan jadwalnya bisa diubah.
 - **Jurnal harian**, tersimpan per tanggal.
 - **Sticky notes** yang bisa digeser, diganti warnanya, dan dihapus (tombol `+ catatan`).
-- **Oyen** si kucing oranye: jalan-jalan, duduk, dan tidur kalau sudah malam. Klik dia untuk dapat pesan.
+- **Garuda** kecil bergaya relief/wayang (bukan lambang negara Garuda Pancasila). Dia terbang dan hinggap di rak buku, bingkai logo, jam dinding, monitor, lampu, ambang jendela, papan tulis, dan karpet, lalu tidur di tempat bertengger kalau sudah malam. Klik dia: dia mengepakkan sayap dan memberi pesan.
 
 Semua data tersimpan di `localStorage`, jadi tidak hilang saat laptop dinyalakan ulang.
 
@@ -25,7 +25,7 @@ Semua data tersimpan di `localStorage`, jadi tidak hilang saat laptop dinyalakan
 2. Pilih salah satu:
    - **Zip:** seret `wallpaper-udcation.zip` ke jendela Lively.
    - **Manual:** di Lively klik **+ (Add Wallpaper)**, lalu pilih file `index.html` di folder ini.
-3. Supaya tombol, ketikan, dan klik ke Oyen berfungsi: buka **Settings → Wallpaper → Wallpaper Input**, pilih **Keyboard** atau **Mouse**.
+3. Supaya tombol, ketikan, dan klik ke Garuda berfungsi: buka **Settings → Wallpaper → Wallpaper Input**, pilih **Keyboard** atau **Mouse**.
 
    Catatan: input hanya berjalan saat desktop terlihat (semua jendela diminimalkan, `Win + D`).
 
