@@ -110,6 +110,26 @@
       "end": 4.676
      }
     ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "orang",
+      "x": 170,
+      "y": 1715,
+      "skala": 1.1,
+      "gerak": "geser",
+      "at": 0.4
+     },
+     {
+      "jenis": "buku",
+      "x": 800,
+      "y": 1695,
+      "skala": 1.0,
+      "gerak": "melayang",
+      "at": 0.8
+     }
+    ]
    }
   },
   {
@@ -179,6 +199,33 @@
       "w": "lain?",
       "start": 4.223,
       "end": 4.598
+     }
+    ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "bintang",
+      "x": 500,
+      "y": 1555,
+      "skala": 1.2,
+      "at": 0.3
+     },
+     {
+      "jenis": "gulungan",
+      "x": 200,
+      "y": 1695,
+      "skala": 0.9,
+      "gerak": "melayang",
+      "at": 0.6
+     },
+     {
+      "jenis": "buku",
+      "x": 800,
+      "y": 1695,
+      "skala": 0.9,
+      "gerak": "melayang",
+      "at": 0.9
      }
     ]
    }
@@ -794,6 +841,25 @@
       "end": 10.998
      }
     ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "buku",
+      "x": 220,
+      "y": 1695,
+      "skala": 1.0,
+      "gerak": "melayang",
+      "at": 0.5
+     },
+     {
+      "jenis": "orang",
+      "x": 780,
+      "y": 1715,
+      "skala": 1.1,
+      "at": 0.9
+     }
+    ]
    }
   },
   {
@@ -1018,6 +1084,32 @@
       "w": "misteri.",
       "start": 4.906,
       "end": 5.642
+     }
+    ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "bintang",
+      "x": 500,
+      "y": 1575,
+      "skala": 1.3,
+      "at": 0.3
+     },
+     {
+      "jenis": "gulungan",
+      "x": 200,
+      "y": 1695,
+      "skala": 0.9,
+      "gerak": "melayang",
+      "at": 0.6
+     },
+     {
+      "jenis": "percetakan",
+      "x": 800,
+      "y": 1715,
+      "skala": 0.8,
+      "at": 0.9
      }
     ]
    }
