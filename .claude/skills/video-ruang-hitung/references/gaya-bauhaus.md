@@ -39,7 +39,9 @@ Semua elemen boleh diberi isyarat `"kata"` (diisi `npm run sinkron`).
 ## Rekaman layar
 
 Rekaman aplikasi (mis. wallpaper) dibuat frame demi frame dengan Playwright (jam dikendalikan),
-lalu disimpan di `public/video/<nama>/`. `fokus` = titik rekaman (0..1) yang dijadikan pusat saat di-zoom.
+lalu disimpan di `public/video/<nama>/`. Contoh: `node scripts/rekam-wallpaper.js` (dari `studio/`) —
+menambahkan kursor tiruan dan **taskbar generik bernuansa navy** (ikon umum, bukan logo OS) agar terlihat
+seperti desktop laptop sungguhan. `fokus` = titik rekaman (0..1) yang dijadikan pusat saat di-zoom.
 Bila data di rekaman disimulasikan (mis. cuaca), beri `catatan` "contoh: …" dan sebutkan di adegan sumber.
 
 Contoh lengkap: `studio/src/bauhaus/storyboards/live-wallpaper-udcation.json`.
