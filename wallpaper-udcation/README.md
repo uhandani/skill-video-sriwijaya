@@ -22,10 +22,9 @@ Semua data tersimpan di `localStorage`, jadi tidak hilang saat laptop dinyalakan
 
 ### Windows — Lively Wallpaper (gratis)
 1. Pasang **Lively Wallpaper** dari Microsoft Store.
-2. Pilih salah satu:
-   - **Zip:** seret `wallpaper-udcation.zip` ke jendela Lively.
-   - **Manual:** di Lively klik **+ (Add Wallpaper)**, lalu pilih file `index.html` di folder ini.
-3. Supaya tombol, ketikan, dan klik ke Garuda berfungsi: buka **Settings → Wallpaper → Wallpaper Input**, pilih **Keyboard** atau **Mouse**.
+2. Ekstrak `wallpaper-udcation.zip` ke folder tetap, misalnya `Documents\wallpaper-udcation`. Jangan dihapus setelah dipasang.
+3. Di Lively klik **+ (Add Wallpaper)**, pilih `index.html`, lalu klik OK.
+4. Supaya tombol, ketikan, dan klik ke Garuda berfungsi: buka **Settings → Wallpaper → Wallpaper Input**, pilih **Keyboard** atau **Mouse**.
 
    Catatan: input hanya berjalan saat desktop terlihat (semua jendela diminimalkan, `Win + D`).
 
