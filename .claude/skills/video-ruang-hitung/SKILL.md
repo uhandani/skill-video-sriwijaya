@@ -58,6 +58,10 @@ Jika `studio/` belum ada `node_modules`, jalankan `cd studio && npm install` dul
 
 Perintah lengkap, audio/voice-over, dan catatan lingkungan → `references/production.md`.
 
+**Gaya kedua — Bauhaus** (teaser, tutorial, di balik layar; mengikuti teaser Ruang Semesta Part 1):
+kertas krem, blok biru/hijau/kuning, kartu berbayangan, maskot pixel, subtitle kotak putih.
+Mesin terpisah di `studio/src/bauhaus/` → `references/gaya-bauhaus.md`.
+
 ## Aturan gaya yang tidak boleh dilanggar
 
 - `"pilar": "Ruang Hitung"` (MTK) → navy `#262B4A`, cokelat `#8E5227`, marun `#6A1A25`, motif kawung.

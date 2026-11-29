@@ -1,0 +1,788 @@
+{
+ "id": "LiveWallpaperUD",
+ "judul": "Bikin Live Wallpaper yang Hidup pakai Claude Code",
+ "gaya": "bauhaus",
+ "pilar": "Ruang Semesta",
+ "handle": "@uhan.dani",
+ "kpd": 2.6,
+ "sumber": [
+  "Open-Meteo — README resmi (github.com/open-meteo/open-meteo): gratis untuk non-komersial, tanpa API key, data CC BY 4.0",
+  "Lively Wallpaper — README resmi (github.com/rocksdanister/lively): “fully opensource & free, no features behind paywall”, lisensi GPL-3.0",
+  "Claude Code — dokumentasi resmi Anthropic (code.claude.com/docs)",
+  "Kode wallpaper: repo UDcation, folder wallpaper-udcation/ (pembaruan cuaca tiap 15 menit, koordinat Kota Tangerang)"
+ ],
+ "thumbnail": {
+  "hook": "Wallpaper\nLaptopku *Hidup*!",
+  "sub": "Ikut cuaca asli · bikin pakai Claude Code",
+  "gambar": "video/wallpaper-udcation/thumb.png"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "layar",
+   "durasi": 6.5,
+   "transisi": "none",
+   "narasi": "Wallpaper laptopku ini hidup. Langitnya ikut cuaca asli di luar. Mau bikin sendiri?",
+   "tts": "Wolpeper laptopku ini hidup. Langitnya ikut cuaca asli di luar. Mau bikin sendiri?",
+   "bab": {
+    "no": "00",
+    "teks": "Wallpaper yang hidup"
+   },
+   "bentuk": [
+    {
+     "jenis": "kotakBiru",
+     "x": 700,
+     "y": 0,
+     "w": 380,
+     "h": 560,
+     "dari": "atas"
+    },
+    {
+     "jenis": "bulatHijau",
+     "x": 50,
+     "y": 1170,
+     "w": 190,
+     "dari": "kiri"
+    }
+   ],
+   "maskot": {
+    "x": 730,
+    "y": 1180,
+    "skala": 1.3,
+    "balok": true
+   },
+   "props": {
+    "judulJendela": "desktop · Tangerang · 21.10",
+    "klip": [
+     {
+      "src": "video/wallpaper-udcation/malam.mp4",
+      "mulai": 0,
+      "zoom": [
+       1,
+       1.35
+      ],
+      "fokus": [
+       0.5,
+       0.41
+      ]
+     }
+    ],
+    "sorot": [
+     {
+      "kecil": "Pernah lihat?",
+      "judul": "Wallpaper yang *hidup*?",
+      "sub": "Langitnya ikut cuaca asli.",
+      "kata": "Langitnya",
+      "kataMaju": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "fitur",
+   "type": "layar",
+   "durasi": 8.6,
+   "transisi": "none",
+   "narasi": "Isinya lengkap: kalender dengan pasaran Jawa, pomodoro, jurnal, rumus harian, dan Garuda yang terbang di ruang belajar.",
+   "bab": {
+    "no": "00",
+    "teks": "Isinya lengkap"
+   },
+   "bentuk": [
+    {
+     "jenis": "kotakBiru",
+     "x": 0,
+     "y": 1110,
+     "w": 420,
+     "h": 400,
+     "dari": "kiri"
+    },
+    {
+     "jenis": "bulatHijau",
+     "x": 880,
+     "y": 150,
+     "w": 170,
+     "dari": "kanan"
+    }
+   ],
+   "maskot": {
+    "x": 760,
+    "y": 1240,
+    "skala": 1.2,
+    "balok": true
+   },
+   "props": {
+    "judulJendela": "wallpaper-udcation/index.html",
+    "klip": [
+     {
+      "src": "video/wallpaper-udcation/malam.mp4",
+      "mulai": 0.5,
+      "zoom": [
+       1,
+       1
+      ]
+     },
+     {
+      "src": "video/wallpaper-udcation/malam.mp4",
+      "mulai": 1.4,
+      "zoom": [
+       2.1,
+       2.3
+      ],
+      "fokus": [
+       0.13,
+       0.37
+      ],
+      "kata": "kalender"
+     },
+     {
+      "src": "video/wallpaper-udcation/malam.mp4",
+      "mulai": 2.6,
+      "zoom": [
+       1.8,
+       1.85
+      ],
+      "fokus": [
+       0.86,
+       0.27
+      ],
+      "kata": "pomodoro,"
+     },
+     {
+      "src": "video/wallpaper-udcation/malam.mp4",
+      "mulai": 3.1,
+      "zoom": [
+       2.1,
+       2.2
+      ],
+      "fokus": [
+       0.5,
+       0.83
+      ],
+      "kata": "rumus"
+     },
+     {
+      "src": "video/wallpaper-udcation/malam.mp4",
+      "mulai": 4.0,
+      "zoom": [
+       1.9,
+       2.1
+      ],
+      "fokus": [
+       0.5,
+       0.41
+      ],
+      "kata": "Garuda"
+     }
+    ],
+    "chip": [
+     {
+      "teks": "Kalender + pasaran Jawa",
+      "kata": "kalender"
+     },
+     {
+      "teks": "Pomodoro",
+      "kata": "pomodoro,"
+     },
+     {
+      "teks": "Jurnal",
+      "kata": "jurnal,"
+     },
+     {
+      "teks": "Rumus harian",
+      "kata": "rumus"
+     },
+     {
+      "teks": "Garuda terbang",
+      "warna": "biru",
+      "kata": "Garuda"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cuaca",
+   "type": "layar",
+   "durasi": 8.4,
+   "transisi": "none",
+   "narasi": "Langit di jendelanya ikut jam dan cuaca Tangerang. Siang cerah, sore jingga, dan kalau hujan, jendelanya ikut basah.",
+   "bab": {
+    "no": "00",
+    "teks": "Ikut langit Tangerang"
+   },
+   "bentuk": [
+    {
+     "jenis": "segitiga",
+     "x": 820,
+     "y": 1170,
+     "w": 200,
+     "h": 180,
+     "dari": "kanan"
+    },
+    {
+     "jenis": "bulatHijau",
+     "x": 60,
+     "y": 1130,
+     "w": 170,
+     "dari": "kiri"
+    },
+    {
+     "jenis": "kotakBiru",
+     "x": 760,
+     "y": 0,
+     "w": 320,
+     "h": 250,
+     "dari": "atas"
+    }
+   ],
+   "maskot": {
+    "x": 430,
+    "y": 1210,
+    "skala": 1.2
+   },
+   "props": {
+    "judulJendela": "langit · Tangerang",
+    "klip": [
+     {
+      "src": "video/wallpaper-udcation/malam.mp4",
+      "mulai": 5,
+      "zoom": [
+       1.9,
+       1.9
+      ],
+      "fokus": [
+       0.5,
+       0.41
+      ]
+     },
+     {
+      "src": "video/wallpaper-udcation/siang.mp4",
+      "mulai": 0,
+      "zoom": [
+       1.9,
+       2.1
+      ],
+      "fokus": [
+       0.5,
+       0.41
+      ],
+      "kata": "Siang",
+      "catatan": "contoh: siang"
+     },
+     {
+      "src": "video/wallpaper-udcation/senja.mp4",
+      "mulai": 0.3,
+      "zoom": [
+       1.9,
+       2.1
+      ],
+      "fokus": [
+       0.5,
+       0.41
+      ],
+      "kata": "sore",
+      "catatan": "contoh: sore"
+     },
+     {
+      "src": "video/wallpaper-udcation/hujan.mp4",
+      "mulai": 0,
+      "zoom": [
+       1.9,
+       2.2
+      ],
+      "fokus": [
+       0.5,
+       0.41
+      ],
+      "kata": "hujan,",
+      "catatan": "contoh: hujan"
+     }
+    ],
+    "chip": [
+     {
+      "teks": "Siang cerah",
+      "warna": "kuning",
+      "kata": "Siang"
+     },
+     {
+      "teks": "Sore jingga",
+      "kata": "sore"
+     },
+     {
+      "teks": "Hujan turun",
+      "warna": "biru",
+      "kata": "hujan,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "langkah1",
+   "type": "layar",
+   "durasi": 8.6,
+   "transisi": "none",
+   "narasi": "Langkah pertama: buka Claude Code, lalu ceritakan wallpaper impianmu. Sebut isinya, gayanya, dan kotamu.",
+   "tts": "Langkah pertama, buka Klod Kod, lalu ceritakan wolpeper impianmu. Sebut isinya, gayanya, dan kotamu.",
+   "bab": {
+    "no": "01",
+    "teks": "Minta ke Claude Code"
+   },
+   "bentuk": [
+    {
+     "jenis": "kotakBiru",
+     "x": 640,
+     "y": 1060,
+     "w": 440,
+     "h": 430,
+     "dari": "kanan"
+    },
+    {
+     "jenis": "bulatHijau",
+     "x": 30,
+     "y": 120,
+     "w": 140,
+     "dari": "kiri"
+    }
+   ],
+   "maskot": {
+    "x": 150,
+    "y": 1200,
+    "skala": 1.3,
+    "senang": true,
+    "balok": true
+   },
+   "props": {
+    "judulJendela": "Claude Code · ~/wallpaper",
+    "ketik": {
+     "teks": "Buatkan live wallpaper desktop dalam satu file index.html: ruang belajar pixel art, kalender, pomodoro, jurnal, dan cuaca Tangerang dari Open-Meteo. Tema navy-emas UDcation.",
+     "at": 0.5,
+     "cps": 34,
+     "balasan": [
+      {
+       "teks": "index.html dibuat",
+       "at": 6.0
+      },
+      {
+       "teks": "cuaca dari Open-Meteo, tanpa API key",
+       "at": 6.6
+      },
+      {
+       "teks": "siap dipasang sebagai wallpaper",
+       "at": 7.2
+      }
+     ]
+    },
+    "chip": [
+     {
+      "teks": "isi",
+      "warna": "kuning",
+      "kata": "isinya,"
+     },
+     {
+      "teks": "gaya",
+      "warna": "kuning",
+      "kata": "gayanya,"
+     },
+     {
+      "teks": "kota",
+      "warna": "kuning",
+      "kata": "kotamu."
+     }
+    ]
+   }
+  },
+  {
+   "id": "alur",
+   "type": "alur",
+   "durasi": 9.4,
+   "transisi": "none",
+   "narasi": "Claude menulis satu file HTML. Cuacanya diambil gratis dari Open-Meteo, tanpa API key, dan diperbarui tiap lima belas menit.",
+   "tts": "Klod menulis satu file, ha te em el. Cuacanya diambil gratis dari Open Meteo, tanpa a pe ii kii, dan diperbarui tiap lima belas menit.",
+   "bab": {
+    "no": "01",
+    "teks": "Cara kerjanya"
+   },
+   "bentuk": [
+    {
+     "jenis": "bulatHijau",
+     "x": 900,
+     "y": 110,
+     "w": 150,
+     "dari": "kanan"
+    },
+    {
+     "jenis": "kotakKuning",
+     "x": 0,
+     "y": 1290,
+     "w": 170,
+     "dari": "kiri"
+    }
+   ],
+   "maskot": {
+    "x": 800,
+    "y": 1290,
+    "skala": 1.1
+   },
+   "props": {
+    "kartu": [
+     {
+      "judul": "Open-Meteo",
+      "ket": "data cuaca Tangerang",
+      "warna": "hijau",
+      "kata": "Open-Meteo,"
+     },
+     {
+      "judul": "index.html",
+      "ket": "satu file buatan Claude",
+      "warna": "biru",
+      "kata": "HTML."
+     },
+     {
+      "judul": "Desktop-mu",
+      "ket": "langit ikut cuaca asli",
+      "warna": "kuning",
+      "kata": "diperbarui"
+     }
+    ],
+    "tag": [
+     {
+      "teks": "gratis",
+      "warna": "hijau",
+      "kata": "gratis"
+     },
+     {
+      "teks": "tanpa API key",
+      "warna": "kuning",
+      "kata": "API"
+     },
+     {
+      "teks": "tiap 15 menit",
+      "warna": "biru",
+      "kata": "lima"
+     }
+    ]
+   }
+  },
+  {
+   "id": "langkah2",
+   "type": "layar",
+   "durasi": 9.2,
+   "transisi": "none",
+   "narasi": "Langkah kedua: pasang Lively Wallpaper. Ambil yang asli dari GitHub, gratis. Kalau ada yang minta langganan, itu bukan versi resminya.",
+   "tts": "Langkah kedua, pasang Laivli Wolpeper. Ambil yang asli dari Githab, gratis. Kalau ada yang minta langganan, itu bukan versi resminya.",
+   "bab": {
+    "no": "02",
+    "teks": "Pasang Lively Wallpaper"
+   },
+   "bentuk": [
+    {
+     "jenis": "kotakBiru",
+     "x": 0,
+     "y": 820,
+     "w": 520,
+     "h": 520,
+     "dari": "kiri"
+    },
+    {
+     "jenis": "bulatHijau",
+     "x": 830,
+     "y": 860,
+     "w": 190,
+     "dari": "kanan"
+    }
+   ],
+   "maskot": {
+    "x": 640,
+    "y": 1180,
+    "skala": 1.3,
+    "balok": true
+   },
+   "props": {
+    "daftar": {
+     "judul": "LIVELY WALLPAPER · WINDOWS",
+     "baris": [
+      {
+       "teks": "Unduh yang asli: *github.com/rocksdanister/lively*",
+       "ikon": "1",
+       "kata": "GitHub,"
+      },
+      {
+       "teks": "Gratis & open source",
+       "ikon": "✓",
+       "kata": "gratis."
+      },
+      {
+       "teks": "Minta langganan? *Bukan* versi resmi!",
+       "ikon": "!",
+       "jenis": "peringatan",
+       "kata": "langganan,"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "langkah3",
+   "type": "layar",
+   "durasi": 9.0,
+   "transisi": "none",
+   "narasi": "Langkah ketiga: klik Add Wallpaper, lalu pilih file index HTML. Ubah Wallpaper Input jadi Keyboard, dan samakan warna taskbar.",
+   "tts": "Langkah ketiga, klik Ed Wolpeper, lalu pilih file index ha te em el. Ubah Wolpeper Input jadi Kibor, dan samakan warna teskbar.",
+   "bab": {
+    "no": "03",
+    "teks": "Jadikan wallpaper"
+   },
+   "bentuk": [
+    {
+     "jenis": "kotakKuning",
+     "x": 770,
+     "y": 820,
+     "w": 310,
+     "h": 310,
+     "dari": "kanan"
+    },
+    {
+     "jenis": "segitiga",
+     "x": 70,
+     "y": 1190,
+     "w": 230,
+     "h": 200,
+     "dari": "bawah"
+    }
+   ],
+   "maskot": {
+    "x": 470,
+    "y": 1220,
+    "skala": 1.2,
+    "senang": true
+   },
+   "props": {
+    "daftar": {
+     "judul": "DI APLIKASI LIVELY",
+     "baris": [
+      {
+       "teks": "*+ Add Wallpaper* → pilih index.html",
+       "ikon": "1",
+       "kata": "Add"
+      },
+      {
+       "teks": "Wallpaper Input → *Keyboard*",
+       "ikon": "2",
+       "kata": "Input"
+      },
+      {
+       "teks": "Warna taskbar: *#262B4A*",
+       "ikon": "3",
+       "kata": "taskbar."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "coba",
+   "type": "layar",
+   "durasi": 7.2,
+   "transisi": "none",
+   "narasi": "Sekarang semuanya bisa diklik. Ketik agendamu, nyalakan pomodoro, lalu sapa Garudanya.",
+   "bab": {
+    "no": "03",
+    "teks": "Sekarang bisa diklik"
+   },
+   "bentuk": [
+    {
+     "jenis": "kotakBiru",
+     "x": 620,
+     "y": 1080,
+     "w": 460,
+     "h": 420,
+     "dari": "kanan"
+    },
+    {
+     "jenis": "bulatHijau",
+     "x": 40,
+     "y": 1150,
+     "w": 170,
+     "dari": "kiri"
+    }
+   ],
+   "maskot": {
+    "x": 300,
+    "y": 1230,
+    "skala": 1.2,
+    "senang": true
+   },
+   "props": {
+    "judulJendela": "desktop · klik & ketik",
+    "klip": [
+     {
+      "src": "video/wallpaper-udcation/interaksi.mp4",
+      "mulai": 0.4,
+      "zoom": [
+       2.3,
+       2.3
+      ],
+      "fokus": [
+       0.13,
+       0.66
+      ]
+     },
+     {
+      "src": "video/wallpaper-udcation/interaksi.mp4",
+      "mulai": 3.3,
+      "zoom": [
+       1.8,
+       1.85
+      ],
+      "fokus": [
+       0.86,
+       0.27
+      ],
+      "kata": "pomodoro,"
+     },
+     {
+      "src": "video/wallpaper-udcation/interaksi.mp4",
+      "mulai": 4.5,
+      "zoom": [
+       2.0,
+       2.0
+      ],
+      "fokus": [
+       0.66,
+       0.36
+      ],
+      "kata": "Garudanya."
+     }
+    ],
+    "chip": [
+     {
+      "teks": "Ketik agenda",
+      "kata": "agendamu,"
+     },
+     {
+      "teks": "Mulai pomodoro",
+      "kata": "pomodoro,"
+     },
+     {
+      "teks": "Sapa Garuda",
+      "warna": "biru",
+      "kata": "Garudanya."
+     }
+    ]
+   }
+  },
+  {
+   "id": "penutup",
+   "type": "penutup",
+   "durasi": 9.0,
+   "transisi": "none",
+   "narasi": "Satu prompt, satu file, dan desktopmu jadi ruang belajar yang hidup. Prompt lengkapnya ada di caption. Jangan lupa ikuti, ya!",
+   "tts": "Satu prom, satu file, dan desktopmu jadi ruang belajar yang hidup. Prom lengkapnya ada di kepsyen. Jangan lupa ikuti, ya!",
+   "bab": {
+    "no": "04",
+    "teks": "Giliranmu"
+   },
+   "bentuk": [
+    {
+     "jenis": "bulatHijau",
+     "x": 850,
+     "y": 1150,
+     "w": 200,
+     "dari": "kanan"
+    },
+    {
+     "jenis": "kotakKuning",
+     "x": 60,
+     "y": 1260,
+     "w": 220,
+     "dari": "kiri"
+    },
+    {
+     "jenis": "segitiga",
+     "x": 520,
+     "y": 1300,
+     "w": 240,
+     "h": 210,
+     "dari": "bawah"
+    }
+   ],
+   "maskot": {
+    "x": 800,
+    "y": 90,
+    "skala": 0.95,
+    "senang": true
+   },
+   "props": {
+    "profil": {
+     "nama": "udcation",
+     "bio": [
+      "Matematika & Fisika rasa Nusantara",
+      "Ilmu Semesta · Rasa Nusantara"
+     ],
+     "statistik": [
+      [
+       "1",
+       "prompt"
+      ],
+      [
+       "1",
+       "file HTML"
+      ],
+      [
+       "3",
+       "langkah"
+      ]
+     ]
+    },
+    "pengingat": {
+     "kecil": "Pengingat",
+     "teks": "Prompt lengkap ada di *caption*!",
+     "kata": "caption."
+    },
+    "momen": [
+     {
+      "nama": "ikuti",
+      "kata": "ikuti,"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sumber",
+   "type": "sumber",
+   "durasi": 4.5,
+   "transisi": "none",
+   "narasi": "Sumber riset ada di layar.",
+   "bab": {
+    "no": "05",
+    "teks": "Sumber"
+   },
+   "bentuk": [
+    {
+     "jenis": "kotakBiru",
+     "x": 0,
+     "y": 1260,
+     "w": 380,
+     "h": 300,
+     "dari": "kiri"
+    },
+    {
+     "jenis": "bulatHijau",
+     "x": 880,
+     "y": 1250,
+     "w": 160,
+     "dari": "kanan"
+    }
+   ],
+   "props": {
+    "daftarSumber": [
+     "Open-Meteo, README resmi di GitHub: gratis non-komersial, tanpa API key, data CC BY 4.0",
+     "Lively Wallpaper, README resmi di GitHub: open source & gratis, lisensi GPL-3.0",
+     "Claude Code, dokumentasi resmi Anthropic",
+     "Kode wallpaper: folder wallpaper-udcation/ di repo UDcation"
+    ],
+    "catatan": "Cuaca di rekaman adalah contoh tampilan (data disimulasikan saat merekam)."
+   }
+  }
+ ]
+}

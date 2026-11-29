@@ -189,3 +189,14 @@ dari isyarat `kata` (diisi `npm run sinkron`).
 ```
 - `istilah` = teks tampilan; `kata` = isyarat sinkron (kata di narasi, termasuk tanda baca).
 - Maksimal 3 varian agar muat di layar 9:16.
+
+## `layar` — bingkai laptop (rekaman layar / prompt / daftar langkah)
+
+```json
+{ "type": "layar", "props": { "kicker": "Langkah 1", "judul": "Minta ke Claude Code",
+  "klip": [ { "src": "video/<nama>/malam.mp4", "mulai": 0, "zoom": [1, 1.4], "fokus": [0.5, 0.41], "kata": "hidup.", "catatan": "contoh tampilan" } ],
+  "chip": [ { "teks": "Pomodoro", "kata": "pomodoro," } ] } }
+```
+Isi layar salah satu: `klip` (MP4 di `public/`, berurutan; `fokus` = titik rekaman yang dijadikan pusat saat zoom),
+`ketik` (`teks`, `cps`, `balasan`), atau `daftar` (`baris` bernomor; `jenis: "peringatan"`).
+Untuk gaya Bauhaus (teaser/tutorial) lihat `gaya-bauhaus.md`.

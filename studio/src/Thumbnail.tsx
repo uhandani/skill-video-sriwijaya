@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, staticFile, useVideoConfig } from "remotion";
+import { Laptop } from "./components/Laptop";
 import { applyTheme, TEMA, temaDariPilar } from "./brand/tema";
 import { C, mono, sans, serif } from "./brand/theme";
 import { Background } from "./components/Background";
@@ -77,9 +78,18 @@ const Badge: React.FC<{ text: string; s: number }> = ({ text, s }) => (
 const Art: React.FC<{ sb: Storyboard; size: number }> = ({ sb, size }) => (
   <div style={{ position: "relative", width: size, height: size }}>
   <svg width={size} height={size} viewBox="0 0 1000 1000" style={{ overflow: "visible", position: "absolute" }}>
-    <IlustrasiDefs />
     <circle cx={500} cy={520} r={420} fill={C.emas} opacity={0.08} />
     <circle cx={500} cy={520} r={420} fill="none" stroke={C.emas} strokeWidth={6} strokeDasharray="4 18" opacity={0.6} />
+  </svg>
+    {sb.thumbnail?.layar ? (
+      <div style={{ position: "absolute", left: 0, right: 0, top: size * 0.28, display: "flex", justifyContent: "center" }}>
+        <Laptop w={size * 0.86} glow={0.8}>
+          <Img src={staticFile(sb.thumbnail.layar)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </Laptop>
+      </div>
+    ) : null}
+  <svg width={size} height={size} viewBox="0 0 1000 1000" style={{ overflow: "visible", position: "absolute" }}>
+    <IlustrasiDefs />
     {(sb.thumbnail?.elemen ?? []).map((el, i) => (
       <Elemen key={i} el={{ ...el, at: 0 }} frame={60} fps={30} />
     ))}

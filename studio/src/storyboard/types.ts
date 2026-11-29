@@ -127,6 +127,8 @@ export type ThumbnailSpec = {
   elemen: ElemenIlustrasi[];
   /** rumus besar di tengah gambar (untuk konten MTK tanpa ilustrasi benda); bagian kunci \\g{} */
   tex?: string;
+  /** gambar (path di public/) yang ditampilkan di layar laptop, mis. tangkapan layar aplikasi */
+  layar?: string;
 };
 
 /** Kartu lambang besaran (seri "Kode Rahasia Lambang Fisika"). */
@@ -156,6 +158,32 @@ export type KembarProps = {
   varian: (Isyarat & { huruf: string; /** kata asal yang ditampilkan */ istilah: string; besaran: string; satuan: string; tex?: string; at?: number })[];
 };
 
+/** Rekaman layar (MP4 di public/) yang tampil di layar laptop. */
+export type LayarKlip = Isyarat & {
+  src: string;
+  /** detik (relatif awal adegan) saat klip mulai tampil; default dibagi rata */
+  at?: number;
+  /** mulai dari detik ke-berapa di dalam file video */
+  mulai?: number;
+  /** zoom awal → akhir selama klip tampil, mis. [1.8, 1] */
+  zoom?: [number, number];
+  /** titik rekaman (0..1 dari lebar & tinggi) yang dijadikan pusat layar saat di-zoom */
+  fokus?: [number, number];
+  /** label kecil di pojok layar, mis. "contoh tampilan saat hujan" */
+  catatan?: string;
+};
+export type LayarBaris = Isyarat & { teks: string; at?: number; ikon?: string; jenis?: "biasa" | "emas" | "peringatan" };
+export type LayarChip = Isyarat & { teks: string; at?: number; emas?: boolean };
+/** Adegan "layar": bingkai laptop berisi rekaman, prompt yang diketik, atau daftar langkah. */
+export type LayarProps = {
+  kicker?: string;
+  judul?: string;
+  klip?: LayarKlip[];
+  ketik?: { teks: string; at?: number; /** huruf per detik */ cps?: number; judulJendela?: string; balasan?: LayarBaris[] };
+  daftar?: { judulJendela?: string; baris: LayarBaris[] };
+  chip?: LayarChip[];
+};
+
 /** Daftar sumber riset di akhir video (setelah outro). */
 export type SumberProps = { judul?: string; daftar: string[]; catatan?: string };
 
@@ -170,7 +198,8 @@ export type Scene =
   | (SceneBase & { type: "sumber"; props: SumberProps })
   | (SceneBase & { type: "ilustrasi"; props: IlustrasiProps })
   | (SceneBase & { type: "lambang"; props: LambangProps })
-  | (SceneBase & { type: "kembar"; props: KembarProps });
+  | (SceneBase & { type: "kembar"; props: KembarProps })
+  | (SceneBase & { type: "layar"; props: LayarProps });
 
 export type Storyboard = {
   id: string;
