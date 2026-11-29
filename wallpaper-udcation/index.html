@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meja Belajar UDcation</title>
+<style>
+/* ====== UDcation · palet Nusantara Emas ====== */
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexMono-Regular.ttf);font-weight:400}
+@font-face{font-family:"Plex";src:url(fonts/IBMPlexMono-Bold.ttf);font-weight:700}
+@font-face{font-family:"Hand";src:url(fonts/ArchitectsDaughter-Regular.ttf)}
+:root{
+  --navy:#262B4A; --navy-2:#1C2038; --navy-3:#30365C;
+  --emas:#EDB53D; --emas-tua:#B07A26; --krem:#F1E6D0; --krem-2:#F4ECDD;
+  --marun:#6A1A25; --zamrud:#1F6B55; --jingga:#E07A3A; --sogan:#7A4B2A; --indigo:#3B4A8C;
+  --garis:rgba(237,181,61,.35); --redup:rgba(241,230,208,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--navy-2);color:var(--krem);font-family:"Plex",ui-monospace,monospace}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;
+  background:
+    linear-gradient(rgba(237,181,61,.045) 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg,rgba(237,181,61,.045) 1px,transparent 1px) 0 0/24px 24px,
+    radial-gradient(ellipse at 50% 40%,#2c3256 0%,var(--navy) 55%,var(--navy-2) 100%);}
+#kawung{position:absolute;inset:0;opacity:.07;pointer-events:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* ---- kartu cetak biru ---- */
+.card{position:absolute;background:rgba(28,32,56,.82);border:1.5px solid var(--garis);border-radius:6px;padding:18px 20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--emas)}
+.card::before{left:-2px;top:-2px;border-right:0;border-bottom:0}
+.card::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.label{display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--emas);margin-bottom:12px}
+.label small{letter-spacing:.08em;color:var(--redup);text-transform:none;font-size:12px}
+.chip{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border-radius:3px;border:1px solid}
+.btn{background:transparent;border:1.5px solid var(--emas);color:var(--emas);padding:7px 14px;border-radius:4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:rgba(237,181,61,.12)}
+.btn.isi{background:var(--emas);color:var(--navy)}
+.hand{font-family:"Hand",cursive}
+
+/* ---- header ---- */
+#brand{position:absolute;left:40px;top:26px;display:flex;align-items:center;gap:16px}
+#brand svg{width:70px;height:64px}
+#wm{font-size:30px;letter-spacing:.34em}
+#wm b{color:var(--emas)}
+#tag{font-family:"Hand";font-size:17px;color:var(--redup);margin-top:2px;letter-spacing:.02em}
+#jam{position:absolute;left:480px;width:960px;top:18px;text-align:center}
+#jam .hh{font-size:64px;font-weight:700;letter-spacing:.06em;line-height:1;color:var(--krem)}
+#jam .hh span{color:var(--emas)}
+#jam .ss{font-size:26px;color:var(--emas);margin-left:6px}
+#jam .tgl{font-size:16px;letter-spacing:.18em;color:var(--redup);margin-top:6px;text-transform:uppercase}
+#cuaca{position:absolute;right:40px;top:24px;display:flex;align-items:center;gap:14px;text-align:right}
+#cuaca .suhu{font-size:46px;font-weight:700;color:var(--emas);line-height:1}
+#cuaca .ket{font-size:15px;line-height:1.45}
+#cuaca .ket small{color:var(--redup);font-size:13px}
+#cuaca canvas{width:56px;height:56px;image-rendering:pixelated}
+
+/* ---- kolom kiri ---- */
+#sapa{left:40px;top:120px;width:420px;height:118px}
+#sapa h2{font-family:"Hand";font-weight:400;font-size:31px;color:var(--krem);line-height:1.1}
+#sapa h2 b{color:var(--emas);font-weight:400}
+#sapa p{font-size:14px;color:var(--redup);margin-top:10px}
+#kal{left:40px;top:256px;width:420px;height:384px}
+#kal .nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#kal .nav b{font-size:17px;letter-spacing:.16em}
+#kal .nav button{background:none;border:1px solid var(--garis);color:var(--emas);width:30px;height:28px;border-radius:4px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.grid7 .h{font-size:11px;letter-spacing:.12em;color:var(--emas);padding:4px 0}
+.grid7 .h.min,.grid7 .d.min .n{color:#E58A7F}
+.grid7 .d{height:38px;border-radius:4px;padding-top:3px;position:relative}
+.grid7 .d .n{font-size:16px}
+.grid7 .d .p{font-size:9px;color:var(--redup);letter-spacing:.05em}
+.grid7 .d.luar{opacity:.28}
+.grid7 .d.ini{background:var(--emas);color:var(--navy)}
+.grid7 .d.ini .n,.grid7 .d.ini .p{color:var(--navy);font-weight:700}
+.grid7 .d.ada::after{content:"";position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:var(--jingga)}
+#weton{margin-top:10px;font-size:13px;color:var(--redup);border-top:1px dashed var(--garis);padding-top:9px;line-height:1.5}
+#weton b{color:var(--emas);font-weight:400}
+#agenda{left:40px;top:658px;width:420px;height:366px;display:flex;flex-direction:column}
+#agenda form{display:flex;gap:8px;margin-bottom:10px}
+#agenda input{flex:1;background:rgba(0,0,0,.2);border:1px solid var(--garis);border-radius:4px;padding:8px 10px;font-size:14px;outline:none}
+#agenda input::placeholder{color:rgba(241,230,208,.4)}
+#todo{list-style:none;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--emas-tua) transparent}
+#todo li{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px dashed rgba(237,181,61,.15);font-size:15px}
+#todo li .t{color:var(--emas);font-size:13px;min-width:44px}
+#todo li .x{margin-left:auto;background:none;border:0;color:var(--redup);opacity:0;font-size:16px}
+#todo li:hover .x{opacity:1}
+#todo li.ok span.teks{text-decoration:line-through;color:rgba(241,230,208,.38)}
+.cek{width:18px;height:18px;border:1.5px solid var(--emas);border-radius:3px;flex:none;background:none;display:grid;place-items:center;color:var(--navy);font-size:13px;line-height:1}
+li.ok .cek{background:var(--emas)}
+.kosong{font-size:13px;color:var(--redup);font-family:"Hand";padding:8px 0}
+
+/* ---- tengah ---- */
+#ruang{position:absolute;left:480px;top:120px;width:960px;height:640px;border:2px solid var(--emas);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+#ruang canvas{display:block;width:960px;height:640px;image-rendering:pixelated;cursor:default}
+#ruang .lbl{position:absolute;left:16px;bottom:14px;background:rgba(18,20,36,.82);border:1px solid var(--garis);padding:6px 12px;border-radius:4px;font-size:14px;letter-spacing:.06em}
+#ruang .lbl b{color:var(--emas);font-weight:400}
+#meong{position:absolute;padding:6px 12px;background:var(--krem);color:var(--navy);border-radius:10px;font-family:"Hand";font-size:19px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-100%);transition:opacity .25s}
+#meong::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--krem)}
+#rumus{left:480px;top:778px;width:960px;height:246px;display:grid;grid-template-columns:1fr 330px;gap:26px}
+#rumus .isi{font-size:44px;color:var(--krem);margin:4px 0 14px;font-weight:700;letter-spacing:.02em}
+#rumus .isi i{color:var(--emas);font-style:normal}
+#rumus .ket{font-size:15px;line-height:1.6;color:var(--redup)}
+#rumus .side{border-left:1px dashed var(--garis);padding-left:24px;display:flex;flex-direction:column;justify-content:space-between}
+#rumus .side .q{font-family:"Hand";font-size:21px;line-height:1.35;color:var(--krem)}
+#rumus .pilar{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---- kolom kanan ---- */
+#pomo{left:1460px;top:120px;width:420px;height:318px;text-align:center}
+#pomo .mode{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+#pomo .mode button{background:none;border:1px solid var(--garis);color:var(--redup);font-size:12px;letter-spacing:.16em;padding:5px 12px;border-radius:3px}
+#pomo .mode button.on{border-color:var(--emas);color:var(--navy);background:var(--emas)}
+#pomo .waktu{font-size:92px;font-weight:700;color:var(--emas);line-height:1.05;letter-spacing:.04em}
+#pomo .bar{height:6px;background:rgba(237,181,61,.15);border-radius:3px;overflow:hidden;margin:8px 14px 14px}
+#pomo .bar i{display:block;height:100%;width:0;background:var(--emas);transition:width .5s linear}
+#pomo .aksi{display:flex;justify-content:center;gap:10px}
+#pomo .sesi{margin-top:12px;font-size:13px;color:var(--redup)}
+#pomo .sesi b{color:var(--emas);letter-spacing:.2em}
+#post{left:1460px;top:456px;width:420px;height:172px}
+#post .nm{width:100%;background:none;border:0;border-bottom:1px dashed var(--garis);font-size:16px;padding:2px 0 6px;outline:none}
+#post .cd{font-size:34px;font-weight:700;color:var(--krem);margin:10px 0 6px;letter-spacing:.04em}
+#post .cd small{font-size:14px;color:var(--redup);font-weight:400;letter-spacing:.1em}
+#post input[type=datetime-local]{background:rgba(0,0,0,.2);border:1px solid var(--garis);border-radius:4px;padding:4px 8px;font-size:13px;color-scheme:dark}
+#jurnal{left:1460px;top:646px;width:420px;height:378px;display:flex;flex-direction:column;
+  background:var(--krem-2);color:var(--navy);border-color:var(--emas-tua)}
+#jurnal .label{color:var(--marun)}
+#jurnal .label small{color:#7a6a55}
+#jurnal textarea{flex:1;resize:none;border:0;outline:none;background:
+  repeating-linear-gradient(transparent 0 31px,rgba(176,122,38,.28) 31px 32px);
+  line-height:32px;font-family:"Hand";font-size:21px;color:var(--navy)}
+#jurnal .ft{font-size:12px;color:#7a6a55;display:flex;justify-content:space-between;margin-top:6px}
+
+/* ---- footer ---- */
+#foot{position:absolute;left:40px;right:40px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(241,230,208,.45);letter-spacing:.08em}
+#foot .hand{font-size:16px;color:var(--redup)}
+#foot a{color:inherit}
+
+/* ---- sticky notes ---- */
+.note{position:absolute;width:230px;min-height:150px;background:#F6E3A8;color:#3a2a14;box-shadow:4px 6px 0 rgba(0,0,0,.28);border-radius:2px;z-index:20;display:flex;flex-direction:column;transform:rotate(-1.5deg)}
+.note.pink{background:#F2C3BF}.note.hijau{background:#CFE3C2}
+.note .top{height:22px;background:rgba(0,0,0,.08);cursor:move;display:flex;justify-content:space-between;align-items:center;padding:0 6px;font-size:11px;letter-spacing:.14em}
+.note .top button{background:none;border:0;font-size:14px;color:#3a2a14}
+.note .txt{flex:1;padding:8px 12px;font-family:"Hand";font-size:19px;line-height:1.3;outline:none;white-space:pre-wrap}
+#tambahNote{position:absolute;left:1296px;top:136px;z-index:5;background:rgba(18,20,36,.82)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="kawung" width="1920" height="1080"><defs><pattern id="kw" width="64" height="64" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#EDB53D" stroke-width="1.4"><ellipse cx="32" cy="14" rx="9" ry="14"/><ellipse cx="32" cy="50" rx="9" ry="14"/><ellipse cx="14" cy="32" rx="14" ry="9"/><ellipse cx="50" cy="32" rx="14" ry="9"/></g>
+    <circle cx="32" cy="32" r="2" fill="#EDB53D"/><circle cx="0" cy="0" r="2" fill="#EDB53D"/></pattern></defs>
+    <rect width="1920" height="1080" fill="url(#kw)"/></svg>
+
+  <!-- header -->
+  <div id="brand">
+    <!-- Logo resmi Δ Kawung Cetak Biru (branding/assets/svg/mark-gold-on-dark.svg) -->
+    <svg viewBox="-116 -118 232 210"><path d="M7.79,-86.5 A1120.96,1120.96 0 0 1 78.81,36.5 A144.15,144.15 0 0 1 7.79,-86.5 Z" fill="none" stroke="#EDB53D" stroke-width="5" stroke-linejoin="round"/><path d="M71.01,50 A1120.96,1120.96 0 0 1 -71.01,50 A144.15,144.15 0 0 1 71.01,50 Z" fill="none" stroke="#EDB53D" stroke-width="5" stroke-linejoin="round"/><path d="M-78.81,36.5 A1120.96,1120.96 0 0 1 -7.79,-86.5 A144.15,144.15 0 0 1 -78.81,36.5 Z" fill="none" stroke="#EDB53D" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="0" r="11" fill="#F1E6D0"/></svg>
+    <div><div id="wm"><b>UD</b>CATION</div><div id="tag">Ilmu Semesta · Rasa Nusantara</div></div>
+  </div>
+  <div id="jam"><div><span class="hh" id="hhmm">00<span>:</span>00</span><span class="ss" id="detik">00</span></div><div class="tgl" id="tglPanjang">—</div></div>
+  <div id="cuaca"><div class="ket"><span id="cuacaKet">Memuat cuaca…</span><br><small id="cuacaDetail">Tangerang</small></div><div class="suhu" id="cuacaSuhu">--°</div><canvas id="ikonCuaca" width="14" height="14"></canvas></div>
+
+  <!-- kiri -->
+  <div class="card" id="sapa"><h2 id="sapaan">Selamat datang!</h2><p id="motivasi">Satu konsep sehari, tiap hari.</p></div>
+  <div class="card" id="kal">
+    <div class="label">Kalender <small>Masehi · pasaran Jawa</small></div>
+    <div class="nav"><button id="kalPrev">‹</button><b id="kalJudul">—</b><button id="kalNext">›</button></div>
+    <div class="grid7" id="kalGrid"></div>
+    <div id="weton">—</div>
+  </div>
+  <div class="card" id="agenda">
+    <div class="label">Agenda &amp; tugas hari ini <small id="todoHitung"></small></div>
+    <form id="todoForm"><input id="todoIn" placeholder="19:00 Rekam VO part 6 — lalu Enter" autocomplete="off"></form>
+    <ul id="todo"></ul>
+  </div>
+
+  <!-- tengah -->
+  <div id="ruang"><canvas id="scene"></canvas><div class="lbl">// ruang belajar <b>UD</b> · <span id="lblKota">Tangerang</span></div><div id="meong">Meong!</div></div>
+  <button class="btn" id="tambahNote">+ catatan</button>
+  <div class="card" id="rumus">
+    <div>
+      <div class="label"><span>Rumus hari ini</span><span id="rumusChip"></span></div>
+      <div class="isi" id="rumusIsi">—</div>
+      <div class="ket" id="rumusKet">—</div>
+    </div>
+    <div class="side">
+      <div class="q" id="kutipan">“Belajar adalah perubahan: Δ dari tidak tahu menjadi paham.”</div>
+      <div class="pilar">
+        <span class="chip" style="color:#F1E6D0;background:#6A1A25;border-color:#EDB53D">Ruang Hitung</span>
+        <span class="chip" style="color:#F1E6D0;background:#1F6B55;border-color:#E07A3A">Ruang Semesta</span>
+        <span class="chip" style="color:#F1E6D0;background:#7A4B2A;border-color:#3B4A8C">Ruang Nusantara</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- kanan -->
+  <div class="card" id="pomo">
+    <div class="label">Pomodoro <small id="pomoStatus">siap fokus</small></div>
+    <div class="mode"><button data-m="fokus" class="on">Fokus 25</button><button data-m="rehat">Rehat 5</button><button data-m="panjang">Rehat 15</button></div>
+    <div class="waktu" id="pomoWaktu">25:00</div>
+    <div class="bar"><i id="pomoBar"></i></div>
+    <div class="aksi"><button class="btn isi" id="pomoMulai">Mulai</button><button class="btn" id="pomoUlang">Ulang</button></div>
+    <div class="sesi">sesi hari ini <b id="pomoSesi">○○○○</b></div>
+  </div>
+  <div class="card" id="post">
+    <div class="label">Posting berikutnya <input type="datetime-local" id="postWaktu"></div>
+    <input class="nm" id="postNama" placeholder="Judul konten berikutnya…">
+    <div class="cd" id="postCd">—</div>
+  </div>
+  <div class="card" id="jurnal">
+    <div class="label">Jurnal <small id="jurnalTgl"></small></div>
+    <textarea id="jurnalIn" placeholder="Hari ini aku belajar…"></textarea>
+    <div class="ft"><span id="jurnalSimpan">tersimpan otomatis</span><span id="jurnalHitung">0 kata</span></div>
+  </div>
+
+  <div id="foot"><span class="hand">UDcation — Ilmu Semesta · Rasa Nusantara</span><span>Data cuaca: <a href="https://open-meteo.com/" target="_blank">Open-Meteo.com</a> (CC BY 4.0)</span></div>
+</div>
+
+<script>
+/* =========================================================
+   PENGATURAN — ubah sesuai kebutuhan
+   ========================================================= */
+const CONFIG = {
+  nama: "Uhan",
+  kota: "Tangerang",
+  lat: -6.1783, lon: 106.6319,      // koordinat Kota Tangerang
+  zonaWaktu: "Asia/Jakarta",
+  fps: 12                            // animasi ruang; kecilkan agar lebih hemat baterai
+};
+
+/* ---------- util ---------- */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, "0");
+const simpan = (k, v) => { try { localStorage.setItem("udwp:" + k, JSON.stringify(v)); } catch (e) {} };
+const ambil = (k, d) => { try { const v = localStorage.getItem("udwp:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const kunciTgl = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const PASARAN = ["Legi","Pahing","Pon","Wage","Kliwon"];
+const NEPTU_H = [5,4,3,7,8,6,9], NEPTU_P = [5,9,7,4,8];
+function pasaran(d) { // acuan: 17 Agustus 1945 = Jumat Legi
+  const n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(1945, 7, 17)) / 864e5);
+  return ((n % 5) + 5) % 5;
+}
+
+/* ---------- skala stage 1920×1080 ke layar ---------- */
+let SK = 1;
+function skala() {
+  SK = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $("#stage").style.transform = `translate(-50%,-50%) scale(${SK})`;
+  $("#stage").style.transformOrigin = "50% 50%";
+}
+addEventListener("resize", skala); skala();
+
+/* ---------- jam & sapaan ---------- */
+const MOTIVASI = [
+  "Satu konsep sehari, tiap hari.",
+  "Konsisten kecil > semangat sesaat.",
+  "Sudah minum air putih hari ini?",
+  "Rekam dulu, sempurnakan kemudian.",
+  "Δ kecil tiap hari = lompatan besar.",
+  "Riset dulu, baru bicara. Sumber di akhir video."
+];
+function waktuHari(h) { return h < 4 ? "malam" : h < 10 ? "pagi" : h < 15 ? "siang" : h < 18 ? "sore" : "malam"; }
+let hariTerakhir = "";
+function tikJam() {
+  const d = new Date();
+  $("#hhmm").innerHTML = pad(d.getHours()) + "<span>:</span>" + pad(d.getMinutes());
+  $("#detik").textContent = pad(d.getSeconds());
+  const p = PASARAN[pasaran(d)];
+  $("#tglPanjang").textContent = `${HARI[d.getDay()]} ${p} · ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+  $("#sapaan").innerHTML = `Selamat ${waktuHari(d.getHours())}, <b>${CONFIG.nama}!</b>`;
+  const k = kunciTgl(d);
+  if (k !== hariTerakhir) { hariTerakhir = k; hariBaru(d); }
+  tikPost(); tikPomo();
+}
+function hariBaru(d) {
+  const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+  $("#motivasi").textContent = MOTIVASI[doy % MOTIVASI.length];
+  kalBulan = new Date(d.getFullYear(), d.getMonth(), 1);
+  renderKal(); renderRumus(doy); muatJurnal(); renderTodo(); renderSesi();
+}
+
+/* ---------- kalender ---------- */
+let kalBulan = new Date();
+function renderKal() {
+  const now = new Date(), y = kalBulan.getFullYear(), m = kalBulan.getMonth();
+  $("#kalJudul").textContent = BULAN[m].toUpperCase() + " " + y;
+  const singkat = ["L","Pa","Po","W","K"];
+  let h = ["MIN","SEN","SEL","RAB","KAM","JUM","SAB"].map((x, i) => `<div class="h${i ? "" : " min"}">${x}</div>`).join("");
+  const awal = new Date(y, m, 1 - new Date(y, m, 1).getDay());
+  const todos = ambil("todo", {});
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(awal.getFullYear(), awal.getMonth(), awal.getDate() + i);
+    if (i === 35 && d.getMonth() !== m) break;
+    const cls = ["d"];
+    if (d.getMonth() !== m) cls.push("luar");
+    if (d.getDay() === 0) cls.push("min");
+    if (kunciTgl(d) === kunciTgl(now)) cls.push("ini");
+    if ((todos[kunciTgl(d)] || []).some(t => !t.ok)) cls.push("ada");
+    h += `<div class="${cls.join(" ")}"><div class="n">${d.getDate()}</div><div class="p">${singkat[pasaran(d)]}</div></div>`;
+  }
+  $("#kalGrid").innerHTML = h;
+  const pi = pasaran(now), neptu = NEPTU_H[now.getDay()] + NEPTU_P[pi];
+  $("#weton").innerHTML = `Hari ini <b>${HARI[now.getDay()]} ${PASARAN[pi]}</b> · neptu ${NEPTU_H[now.getDay()]} + ${NEPTU_P[pi]} = <b>${neptu}</b><br>Siklus weton = KPK(7, 5) = <b>35 hari</b>`;
+}
+$("#kalPrev").onclick = () => { kalBulan = new Date(kalBulan.getFullYear(), kalBulan.getMonth() - 1, 1); renderKal(); };
+$("#kalNext").onclick = () => { kalBulan = new Date(kalBulan.getFullYear(), kalBulan.getMonth() + 1, 1); renderKal(); };
+
+/* ---------- agenda & tugas ---------- */
+function todoHariIni() { return (ambil("todo", {})[kunciTgl(new Date())]) || []; }
+function setTodo(list) { const all = ambil("todo", {}); all[kunciTgl(new Date())] = list; simpan("todo", all); }
+function renderTodo() {
+  const list = todoHariIni().slice().sort((a, b) => (a.t || "99") < (b.t || "99") ? -1 : 1);
+  const ul = $("#todo"); ul.innerHTML = "";
+  if (!list.length) ul.innerHTML = `<li class="kosong">Belum ada tugas. Ketik di atas, awali dengan jam (mis. 19:00) agar jadi agenda.</li>`;
+  list.forEach(it => {
+    const li = document.createElement("li"); if (it.ok) li.className = "ok";
+    li.innerHTML = `<button class="cek">${it.ok ? "✓" : ""}</button><span class="t">${it.t || ""}</span><span class="teks"></span><button class="x" title="hapus">×</button>`;
+    li.querySelector(".teks").textContent = it.s;
+    li.querySelector(".cek").onclick = () => { const L = todoHariIni(); const f = L.find(z => z.id === it.id); f.ok = !f.ok; setTodo(L); renderTodo(); renderKal(); };
+    li.querySelector(".x").onclick = () => { setTodo(todoHariIni().filter(z => z.id !== it.id)); renderTodo(); renderKal(); };
+    ul.appendChild(li);
+  });
+  const sisa = list.filter(x => !x.ok).length;
+  $("#todoHitung").textContent = list.length ? `${list.length - sisa}/${list.length} selesai` : "";
+}
+$("#todoForm").onsubmit = e => {
+  e.preventDefault();
+  const v = $("#todoIn").value.trim(); if (!v) return;
+  const m = v.match(/^(\d{1,2})[:.](\d{2})\s+(.*)$/);
+  const it = { id: Date.now(), ok: false, t: m ? pad(m[1]) + ":" + m[2] : "", s: m ? m[3] : v };
+  const L = todoHariIni(); L.push(it); setTodo(L);
+  $("#todoIn").value = ""; renderTodo(); renderKal();
+};
+
+/* ---------- rumus hari ini (berganti tiap hari) ---------- */
+const RUMUS = [
+  { p: "H", r: "a² + b² = c²", k: "Teorema Pythagoras. Tablet Babilonia Plimpton 322 (±1800 SM) sudah memuat daftar tripel Pythagoras, lebih dari seribu tahun sebelum Pythagoras lahir." },
+  { p: "S", r: "v = <i>Δ</i>x / <i>Δ</i>t", k: "Kecepatan = perubahan posisi dibagi perubahan waktu. Δ (delta) artinya perubahan — makna yang sama dengan logo UDcation." },
+  { p: "H", r: "e<sup>iπ</sup> + 1 = 0", k: "Identitas Euler: lima bilangan terpenting (0, 1, e, i, π) dalam satu persamaan." },
+  { p: "N", r: "KPK(7, 5) = 35", k: "Tujuh hari dan lima pasaran Jawa bertemu kembali tiap 35 hari. Itulah siklus weton." },
+  { p: "S", r: "F = m · a", k: "Hukum II Newton: gaya sebanding dengan massa kali percepatan." },
+  { p: "H", r: "φ = (1 + √5) / 2 ≈ 1,618", k: "Rasio emas. Perbandingan dua suku Fibonacci berurutan makin lama makin mendekati φ." },
+  { p: "S", r: "E = m · c²", k: "Kesetaraan massa–energi Einstein (1905). Massa kecil menyimpan energi yang sangat besar." },
+  { p: "N", r: "60° · 6 = 360°", k: "Segi enam beraturan mengisi bidang tanpa celah — bentuk yang juga muncul di sarang lebah dan anyaman tradisional." },
+  { p: "H", r: "L = π · r²", k: "Luas lingkaran. Archimedes menaksir π di antara 3 10/71 dan 3 1/7 dengan segi-96." },
+  { p: "S", r: "λ = v / f", k: "Panjang gelombang = cepat rambat dibagi frekuensi. Bunyi di udara (±20 °C) merambat ±343 m/s." },
+  { p: "H", r: "1 + 2 + … + n = n(n+1)/2", k: "Rumus deret aritmetika. Konon Gauss kecil menemukannya saat disuruh menjumlahkan 1 sampai 100." },
+  { p: "S", r: "T² ∝ a³", k: "Hukum III Kepler: kuadrat periode orbit planet sebanding dengan pangkat tiga jarak rata-ratanya ke Matahari." },
+  { p: "N", r: "Kawung = simetri lipat-4", k: "Motif kawung berulang dengan simetri putar 90° dan cermin — dalam teori grup disebut pola p4m." },
+  { p: "S", r: "g ≈ 9,8 m/s²", k: "Percepatan gravitasi di permukaan Bumi. Tanpa hambatan udara, bulu dan palu jatuh bersamaan." },
+  { p: "H", r: "Σ sudut segitiga = 180°", k: "Berlaku di bidang datar. Di permukaan bola (geometri sferis), jumlahnya bisa lebih dari 180°." },
+  { p: "S", r: "n₁ sin θ₁ = n₂ sin θ₂", k: "Hukum Snellius: cahaya membelok saat pindah medium. Itu sebabnya sedotan tampak patah di gelas air." },
+  { p: "N", r: "Pinisi: 2 tiang · 7 layar", k: "Kapal pinisi Bugis–Makassar umumnya bertiang dua dengan tujuh layar. Seni pembuatannya diakui UNESCO (2017)." },
+  { p: "H", r: "π ≈ 3,14159…", k: "Perbandingan keliling dan diameter lingkaran — irasional, desimalnya tak pernah berulang." }
+];
+const PILAR = { H: ["Ruang Hitung", "#6A1A25", "#EDB53D"], S: ["Ruang Semesta", "#1F6B55", "#E07A3A"], N: ["Ruang Nusantara", "#7A4B2A", "#3B4A8C"] };
+let rumusHariIni = RUMUS[0];
+function renderRumus(doy) {
+  rumusHariIni = RUMUS[doy % RUMUS.length];
+  const P = PILAR[rumusHariIni.p];
+  $("#rumusChip").innerHTML = `<span class="chip" style="color:#F1E6D0;background:${P[1]};border-color:${P[2]}">${P[0]}</span>`;
+  $("#rumusIsi").innerHTML = rumusHariIni.r;
+  $("#rumusKet").textContent = rumusHariIni.k;
+}
+
+/* ---------- pomodoro ---------- */
+const DURASI = { fokus: 25 * 60, rehat: 5 * 60, panjang: 15 * 60 };
+let pomo = ambil("pomo", { mode: "fokus", akhir: 0, sisa: DURASI.fokus, jalan: false });
+function renderSesi() {
+  const n = ambil("sesi", {})[kunciTgl(new Date())] || 0;
+  let s = ""; for (let i = 0; i < Math.max(4, n); i++) s += i < n ? "●" : "○";
+  $("#pomoSesi").textContent = s + (n ? `  (${n})` : "");
+}
+function bip() {
+  try {
+    const a = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .25, .5].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination);
+      g.gain.setValueAtTime(.15, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + t + .2); o.start(a.currentTime + t); o.stop(a.currentTime + t + .22); });
+  } catch (e) {}
+}
+function tikPomo() {
+  let sisa = pomo.jalan ? Math.max(0, Math.round((pomo.akhir - Date.now()) / 1000)) : pomo.sisa;
+  if (pomo.jalan && sisa === 0) {
+    pomo.jalan = false; bip();
+    if (pomo.mode === "fokus") { const S = ambil("sesi", {}); const k = kunciTgl(new Date()); S[k] = (S[k] || 0) + 1; simpan("sesi", S); renderSesi(); pomo.mode = "rehat"; }
+    else pomo.mode = "fokus";
+    pomo.sisa = DURASI[pomo.mode]; sisa = pomo.sisa; simpan("pomo", pomo);
+  }
+  $("#pomoWaktu").textContent = pad(Math.floor(sisa / 60)) + ":" + pad(sisa % 60);
+  $("#pomoBar").style.width = (100 * (1 - sisa / DURASI[pomo.mode])) + "%";
+  $("#pomoMulai").textContent = pomo.jalan ? "Jeda" : "Mulai";
+  $("#pomoStatus").textContent = pomo.jalan ? (pomo.mode === "fokus" ? "sedang fokus…" : "istirahat dulu") : "siap " + (pomo.mode === "fokus" ? "fokus" : "rehat");
+  document.querySelectorAll("#pomo .mode button").forEach(b => b.classList.toggle("on", b.dataset.m === pomo.mode));
+}
+$("#pomoMulai").onclick = () => {
+  if (pomo.jalan) { pomo.sisa = Math.max(0, Math.round((pomo.akhir - Date.now()) / 1000)); pomo.jalan = false; }
+  else { pomo.akhir = Date.now() + pomo.sisa * 1000; pomo.jalan = true; }
+  simpan("pomo", pomo); tikPomo();
+};
+$("#pomoUlang").onclick = () => { pomo.jalan = false; pomo.sisa = DURASI[pomo.mode]; simpan("pomo", pomo); tikPomo(); };
+document.querySelectorAll("#pomo .mode button").forEach(b => b.onclick = () => { pomo = { mode: b.dataset.m, jalan: false, sisa: DURASI[b.dataset.m], akhir: 0 }; simpan("pomo", pomo); tikPomo(); });
+
+/* ---------- countdown posting ---------- */
+(function () {
+  let p = ambil("post", null);
+  if (!p) { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(19, 0, 0, 0);
+    p = { nama: "Part berikutnya · Ruang Hitung", waktu: kunciTgl(d) + "T19:00" }; simpan("post", p); }
+  $("#postNama").value = p.nama; $("#postWaktu").value = p.waktu;
+  $("#postNama").oninput = () => { p.nama = $("#postNama").value; simpan("post", p); };
+  $("#postWaktu").onchange = () => { p.waktu = $("#postWaktu").value; simpan("post", p); tikPost(); };
+})();
+function tikPost() {
+  const v = $("#postWaktu").value; if (!v) { $("#postCd").textContent = "—"; return; }
+  let s = Math.round((new Date(v) - new Date()) / 1000);
+  if (s <= 0) { $("#postCd").innerHTML = "WAKTUNYA POSTING! <small>🎬</small>"; return; }
+  const h = Math.floor(s / 86400); s %= 86400;
+  $("#postCd").innerHTML = (h ? `${h} <small>HARI</small> ` : "") + `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+}
+
+/* ---------- jurnal ---------- */
+let jurnalKey = "";
+function muatJurnal() {
+  const d = new Date(); jurnalKey = kunciTgl(d);
+  $("#jurnalTgl").textContent = `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+  $("#jurnalIn").value = (ambil("jurnal", {}))[jurnalKey] || "";
+  hitungKata();
+}
+function hitungKata() { const n = ($("#jurnalIn").value.trim().match(/\S+/g) || []).length; $("#jurnalHitung").textContent = n + " kata"; }
+let tJ;
+$("#jurnalIn").oninput = () => {
+  hitungKata(); $("#jurnalSimpan").textContent = "menyimpan…"; clearTimeout(tJ);
+  tJ = setTimeout(() => { const J = ambil("jurnal", {}); J[jurnalKey] = $("#jurnalIn").value; simpan("jurnal", J); $("#jurnalSimpan").textContent = "tersimpan otomatis ✓"; }, 400);
+};
+
+/* ---------- sticky notes (bisa digeser) ---------- */
+let notes = ambil("notes", [
+  { id: 1, x: 205, y: 830, w: "kuning", s: "Ide konten:\nkenapa sarang lebah bentuknya heksagon?" },
+  { id: 2, x: 1190, y: 520, w: "pink", s: "backup file\nproyek tiap Jumat!" }
+]);
+const WARNA = ["kuning", "pink", "hijau"];
+function renderNotes() {
+  document.querySelectorAll(".note").forEach(n => n.remove());
+  notes.forEach(n => {
+    const el = document.createElement("div");
+    el.className = "note " + (n.w === "kuning" ? "" : n.w);
+    el.style.left = n.x + "px"; el.style.top = n.y + "px";
+    el.innerHTML = `<div class="top"><button class="w" title="ganti warna">◐</button><span>CATATAN</span><button class="h" title="hapus">×</button></div><div class="txt" contenteditable="true" spellcheck="false"></div>`;
+    el.querySelector(".txt").textContent = n.s;
+    el.querySelector(".txt").oninput = e => { n.s = e.target.innerText; simpan("notes", notes); };
+    el.querySelector(".h").onclick = () => { notes = notes.filter(z => z.id !== n.id); simpan("notes", notes); renderNotes(); };
+    el.querySelector(".w").onclick = () => { n.w = WARNA[(WARNA.indexOf(n.w) + 1) % 3]; simpan("notes", notes); renderNotes(); };
+    el.querySelector(".top").onpointerdown = e => {
+      if (e.target.tagName === "BUTTON") return;
+      const sx = e.clientX, sy = e.clientY, ox = n.x, oy = n.y;
+      const mv = ev => { n.x = Math.max(0, Math.min(1690, ox + (ev.clientX - sx) / SK)); n.y = Math.max(0, Math.min(920, oy + (ev.clientY - sy) / SK)); el.style.left = n.x + "px"; el.style.top = n.y + "px"; };
+      const up = () => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); simpan("notes", notes); };
+      addEventListener("pointermove", mv); addEventListener("pointerup", up);
+    };
+    $("#stage").appendChild(el);
+  });
+}
+$("#tambahNote").onclick = () => { notes.push({ id: Date.now(), x: 900 + Math.random() * 120, y: 300 + Math.random() * 120, w: WARNA[notes.length % 3], s: "Catatan baru…" }); simpan("notes", notes); renderNotes(); };
+
+/* ---------- cuaca (Open-Meteo, tanpa API key) ---------- */
+let cuaca = ambil("cuaca", null); // {t, kode, siang, rh, angin, hujan, max, min, terbit, terbenam, ts}
+function infoKode(k) {
+  if (k === 0) return ["Cerah", "cerah"];
+  if (k === 1) return ["Cerah berawan", "cerah"];
+  if (k === 2) return ["Berawan", "awan"];
+  if (k === 3) return ["Mendung", "mendung"];
+  if (k === 45 || k === 48) return ["Berkabut", "kabut"];
+  if (k >= 51 && k <= 57) return ["Gerimis", "hujan"];
+  if (k === 61 || k === 80) return ["Hujan ringan", "hujan"];
+  if (k === 63 || k === 81) return ["Hujan sedang", "hujan"];
+  if (k === 65 || k === 82 || (k >= 66 && k <= 67)) return ["Hujan lebat", "lebat"];
+  if (k >= 95) return ["Hujan badai petir", "petir"];
+  return ["—", "awan"];
+}
+function renderCuaca() {
+  if (!cuaca) { $("#cuacaKet").textContent = "Cuaca belum tersedia"; $("#cuacaDetail").textContent = CONFIG.kota + " · cek koneksi"; return; }
+  const [ket] = infoKode(cuaca.kode);
+  $("#cuacaSuhu").textContent = Math.round(cuaca.t) + "°";
+  $("#cuacaKet").textContent = ket;
+  $("#cuacaDetail").textContent = `${CONFIG.kota} · ${Math.round(cuaca.min)}–${Math.round(cuaca.max)}° · lembap ${cuaca.rh}% · hujan ${cuaca.hujan ?? "–"}%`;
+  $("#lblKota").textContent = `${CONFIG.kota} · ${Math.round(cuaca.t)}°C ${ket.toLowerCase()}`;
+  gambarIkon();
+}
+async function ambilCuaca() {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${CONFIG.lat}&longitude=${CONFIG.lon}` +
+    `&current=temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m` +
+    `&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+    `&timezone=${encodeURIComponent(CONFIG.zonaWaktu)}&forecast_days=1`;
+  try {
+    const r = await fetch(url); const j = await r.json();
+    const jam = s => { const d = new Date(s); return d.getHours() + d.getMinutes() / 60; };
+    cuaca = { t: j.current.temperature_2m, kode: j.current.weather_code, siang: j.current.is_day, rh: j.current.relative_humidity_2m,
+      angin: j.current.wind_speed_10m, hujan: j.daily.precipitation_probability_max[0], max: j.daily.temperature_2m_max[0], min: j.daily.temperature_2m_min[0],
+      terbit: jam(j.daily.sunrise[0]), terbenam: jam(j.daily.sunset[0]), ts: Date.now() };
+    simpan("cuaca", cuaca);
+  } catch (e) { /* offline: pakai data terakhir */ }
+  renderCuaca();
+}
+
+/* =========================================================
+   RUANG BELAJAR — pixel art digambar dengan kode
+   ========================================================= */
+const S = 4, W = 240, H = 160;
+const cv = $("#scene"); cv.width = W * S; cv.height = H * S;
+const c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
+function R(x, y, w, h, col) { c.fillStyle = col; c.fillRect(Math.round(x) * S, Math.round(y) * S, Math.round(w) * S, Math.round(h) * S); }
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function mix(a, b, t) { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b); return "#" + A.map((v, i) => pad(Math.round(v + (B[i] - v) * t).toString(16))).join(""); }
+
+// jendela kaca
+const WX = 72, WY = 14, WW = 96, WH = 66;
+// gedung-gedung Tangerang (seed tetap)
+const kota = (() => {
+  const r = rng(11), g = []; let x = WX - 4;
+  while (x < WX + WW + 4) {
+    const w = 8 + Math.floor(r() * 12), h = 14 + Math.floor(r() * 32);
+    const win = []; for (let yy = 3; yy < h - 2; yy += 4) for (let xx = 2; xx < w - 2; xx += 3) win.push([xx, yy, r()]);
+    g.push({ x, w, h, shade: r(), win }); x += w + (r() < .3 ? 2 : 0);
+  }
+  return g;
+})();
+const bintang = (() => { const r = rng(5); return Array.from({ length: 34 }, () => [WX + r() * WW, WY + r() * 38, r() * 6]); })();
+const awanR = rng(9); const awan = Array.from({ length: 6 }, () => ({ x: WX + awanR() * WW, y: WY + 4 + awanR() * 22, w: 14 + awanR() * 16, v: .04 + awanR() * .05 }));
+const hujanR = rng(3); const tetes = Array.from({ length: 70 }, () => [hujanR() * WW, hujanR() * WH]);
+
+function langit(jam) {
+  const terbit = cuaca?.terbit ?? 5.6, terbenam = cuaca?.terbenam ?? 17.9;
+  const C = { malam: ["#0B0F2A", "#252B52"], fajar: ["#3A2F63", "#E8915A"], siang: ["#3F7CC4", "#A8D3F0"], senja: ["#2E2A5E", "#E7834E"] };
+  let fase = "malam";
+  if (jam > terbit - .7 && jam < terbit + .8) fase = "fajar";
+  else if (jam >= terbit + .8 && jam < terbenam - .7) fase = "siang";
+  else if (jam >= terbenam - .7 && jam < terbenam + .7) fase = "senja";
+  return { fase, warna: C[fase], terbit, terbenam };
+}
+function lingkaran(cx, cy, r, col) { for (let y = -r; y <= r; y++) { const w = Math.round(Math.sqrt(r * r - y * y)); R(cx - w, cy + y, w * 2 + 1, 1, col); } }
+
+const kucing = {
+  A: ["..............k...k.", ".............kok.kok", ".............koooook", ".k...........kogoogk", "kok..........koowpwk",
+      ".kok..kkkkkkkkoowwk.", "..kooddooddoooooook.", "...kooooooooooooook.", "...koddooddoowwwwk..", "...kwoooooooowwwk...",
+      "...kok.kok...kok.kok", "...kk..kk....kk..kk."],
+  B: ["..............k...k.", ".............kok.kok", ".............koooook", "k............kogoogk", "kok..........koowpwk",
+      ".kok..kkkkkkkkoowwk.", "..kooddooddoooooook.", "...kooooooooooooook.", "...koddooddoowwwwk..", "...kwoooooooowwwk...",
+      "....kok.kok.kok.kok.", "....kk..kk..kk..kk.."],
+  duduk: ["...k...k.....", "..kok.kok....", "..kooooook...", "..kogoogok...", "..koowpwok...", "...kooook....", "..kowwwook...",
+      ".kowwwwoodk..", ".kowwwwooodk.", ".kowwwwooook.", ".koowwoooook.k", ".kooooooooookok", "..kwk.kwk.kkkk."],
+  tidur: ["......k..k........", ".....kokkok.......", "...kkooooookkkk...", "..koookkooooddok..", ".koowpwooooddoook.",
+      ".kooooooooooooook.", ".kdooooooooooooodk", "..kkkkkkkkkkkkkkk."]
+};
+const KW = { o: "#E8913A", d: "#B5651D", w: "#F6E7CF", k: "#2B1A10", g: "#1B1B1B", p: "#E79AA2" };
+function sprite(rows, x, y, flip) {
+  const w = Math.max(...rows.map(r => r.length));
+  rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch === ".") continue; R(x + (flip ? w - 1 - i : i), y + j, 1, 1, KW[ch]); } });
+  return w;
+}
+const oyen = { x: 60, arah: 1, state: "jalan", target: 150, tunggu: 0, f: 0, meong: 0 };
+const LANTAI = 150;
+function updateOyen(jam) {
+  const ngantuk = jam >= 22 || jam < 5;
+  if (oyen.meong > 0) { oyen.meong--; return; }
+  if (oyen.state === "jalan") {
+    oyen.x += .6 * oyen.arah; oyen.f++;
+    if (Math.abs(oyen.x - oyen.target) < 1) { oyen.state = ngantuk || Math.random() < .25 ? "tidur" : "duduk"; oyen.tunggu = (oyen.state === "tidur" ? 260 : 70) + Math.random() * 90; }
+  } else if (--oyen.tunggu <= 0) {
+    oyen.state = "jalan"; oyen.target = 14 + Math.random() * 196; oyen.arah = oyen.target > oyen.x ? 1 : -1;
+  }
+}
+function gambarOyen() {
+  let rows = oyen.state === "jalan" ? (Math.floor(oyen.f / 6) % 2 ? kucing.A : kucing.B) : oyen.state === "tidur" && oyen.meong <= 0 ? kucing.tidur : kucing.duduk;
+  const h = rows.length, w = Math.max(...rows.map(r => r.length));
+  R(oyen.x - w / 2 + 2, LANTAI, w - 3, 1, "rgba(0,0,0,.35)");
+  sprite(rows, Math.round(oyen.x - w / 2), LANTAI - h, oyen.arah < 0);
+  if (oyen.state === "tidur" && oyen.meong <= 0) { // zzz
+    c.fillStyle = "rgba(241,230,208,.8)"; c.font = "bold 22px Plex";
+    const z = (Date.now() / 600) % 3; c.fillText("z", (oyen.x + 6 + z * 2) * S, (LANTAI - 9 - z * 3) * S);
+  }
+  if (oyen.meong > 0) { R(oyen.x - 1, LANTAI - h - 6, 1, 1, "#E79AA2"); R(oyen.x + 1, LANTAI - h - 6, 1, 1, "#E79AA2"); R(oyen.x - 1, LANTAI - h - 5, 3, 1, "#E79AA2"); R(oyen.x, LANTAI - h - 4, 1, 1, "#E79AA2"); }
+}
+const MEONG = ["Meong!", "Sudah minum air?", "Istirahat 5 menit, yuk", "Rekam VO-nya kapan?", "Meong… (artinya: semangat!)", "Jangan lupa sumber di akhir video", "Purr…"];
+cv.addEventListener("pointerdown", e => {
+  const r = cv.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W, py = (e.clientY - r.top) / r.height * H;
+  if (Math.abs(px - oyen.x) < 12 && py > LANTAI - 16 && py < LANTAI + 3) {
+    oyen.meong = 40; oyen.state = "duduk"; oyen.tunggu = 60;
+    const m = $("#meong"); m.textContent = MEONG[Math.floor(Math.random() * MEONG.length)];
+    m.style.left = (oyen.x * S) + "px"; m.style.top = ((LANTAI - 18) * S) + "px"; m.style.opacity = 1;
+    clearTimeout(m._t); m._t = setTimeout(() => m.style.opacity = 0, 2200);
+  }
+});
+
+let pesawat = { x: -50, t: 0 };
+const logoPath = ["M7.79,-86.5 A1120.96,1120.96 0 0 1 78.81,36.5 A144.15,144.15 0 0 1 7.79,-86.5 Z", "M71.01,50 A1120.96,1120.96 0 0 1 -71.01,50 A144.15,144.15 0 0 1 71.01,50 Z", "M-78.81,36.5 A1120.96,1120.96 0 0 1 -7.79,-86.5 A144.15,144.15 0 0 1 -78.81,36.5 Z"].map(p => new Path2D(p));
+
+function gambar() {
+  const now = new Date(), jam = now.getHours() + now.getMinutes() / 60, t = Date.now() / 1000;
+  const L = langit(jam), [, gaya] = cuaca ? infoKode(cuaca.kode) : ["", "cerah"];
+  const gelap = L.fase === "malam" ? 1 : L.fase === "siang" ? 0 : .5;
+  const muram = ["mendung", "hujan", "lebat", "petir", "kabut"].includes(gaya);
+
+  /* ---- langit di jendela ---- */
+  for (let y = 0; y < WH; y += 2) {
+    let col = mix(L.warna[0], L.warna[1], y / WH);
+    if (muram) col = mix(col, gelap > .5 ? "#1A1D2E" : "#7D8796", .55);
+    R(WX, WY + y, WW, 2, col);
+  }
+  if (gelap > .5 && !muram) bintang.forEach(([x, y, p]) => { if (Math.sin(t * 1.5 + p) > -.3) R(x, y, 1, 1, "#F1E6D0"); });
+  if (!muram) {
+    if (L.fase === "malam") { lingkaran(WX + 74, WY + 12, 5, "#F1E6D0"); lingkaran(WX + 76, WY + 11, 4, mix(L.warna[0], L.warna[1], .15)); }
+    else { const k = (jam - L.terbit) / (L.terbenam - L.terbit); lingkaran(WX + 8 + k * 80, WY + 40 - Math.sin(k * Math.PI) * 30, 5, L.fase === "siang" ? "#FFE08A" : "#F6A25A"); }
+  }
+  // awan
+  const nAwan = { cerah: 1, awan: 4, mendung: 6, hujan: 6, lebat: 6, petir: 6, kabut: 3 }[gaya] || 2;
+  awan.slice(0, nAwan).forEach(a => {
+    a.x += a.v; if (a.x > WX + WW + 10) a.x = WX - a.w - 10;
+    const col = muram ? (gelap > .5 ? "#2E3248" : "#B4BAC4") : (gelap > .5 ? "#3A3F66" : "#F2F4F7");
+    R(a.x, a.y, a.w, 4, col); R(a.x + 3, a.y - 2, a.w * .5, 2, col); R(a.x + a.w * .4, a.y - 4, a.w * .35, 2, col);
+  });
+  // pesawat menuju Soekarno-Hatta
+  pesawat.x -= .45; if (pesawat.x < WX - 30) { pesawat.t += 1; if (Math.random() < .004) pesawat.x = WX + WW + 20; }
+  if (pesawat.x > WX - 20 && pesawat.x < WX + WW + 20) {
+    const py = WY + 18 + (WX + WW - pesawat.x) * .12;
+    R(pesawat.x, py, 9, 2, "#D9DEE6"); R(pesawat.x + 3, py - 2, 3, 2, "#C3C9D3"); R(pesawat.x + 7, py - 2, 2, 2, "#C3C9D3"); R(pesawat.x + 4, py + 2, 3, 1, "#AEB5C1");
+    if (Math.floor(t * 2) % 2) R(pesawat.x - 1, py, 1, 1, "#FF4A4A");
+  }
+  // gedung kota + masjid
+  kota.forEach(b => {
+    const base = WY + WH, col = mix(gelap > .5 ? "#141833" : "#4B5578", gelap > .5 ? "#1E2346" : "#6A7598", b.shade);
+    R(b.x, base - b.h, b.w, b.h, col);
+    b.win.forEach(([xx, yy, r]) => {
+      const nyala = gelap > .2 && r > .45 && !(r > .93 && Math.floor(t / 3 + r * 10) % 4 === 0);
+      R(b.x + xx, base - b.h + yy, 1, 2, nyala ? (r > .8 ? "#FFE3A0" : "#EDB53D") : (gelap > .5 ? "#262B4A" : "#8592B4"));
+    });
+  });
+  const mq = WX + 60, mb = WY + WH; const mc = gelap > .5 ? "#0F1229" : "#3E476B";
+  R(mq - 8, mb - 10, 18, 10, mc); lingkaran(mq + 1, mb - 12, 6, mc); R(mq, mb - 21, 2, 4, mc); R(mq + 14, mb - 28, 3, 28, mc); R(mq + 14, mb - 30, 3, 2, "#EDB53D");
+  // hujan & petir
+  if (["hujan", "lebat", "petir"].includes(gaya)) {
+    const n = gaya === "hujan" ? 35 : 70;
+    tetes.slice(0, n).forEach(d => { d[1] = (d[1] + 3.2) % WH; d[0] = (d[0] + .6) % WW; R(WX + d[0], WY + d[1], 1, 3, "rgba(190,210,240,.55)"); });
+  }
+  if (gaya === "petir" && Math.random() < .006) R(WX, WY, WW, WH, "rgba(255,255,255,.75)");
+  if (gaya === "kabut") R(WX, WY, WW, WH, "rgba(210,215,225,.35)");
+
+  /* ---- dinding ---- */
+  const dinding = mix("#2E3460", "#1E2242", gelap);
+  R(0, 0, W, WY, dinding); R(0, WY, WX, WH, dinding); R(WX + WW, WY, W - WX - WW, WH, dinding); R(0, WY + WH, W, 112 - WY - WH, dinding);
+  for (let x = 0; x < W; x += 12) for (let y = 4; y < 110; y += 12) { if ((x > WX - 18 && x < WX + WW + 14 && y > WY - 6 && y < WY + WH + 8)) continue; R(x + 6, y, 1, 1, "rgba(237,181,61,.16)"); }
+  R(0, 110, W, 3, mix("#4A3628", "#2E2018", gelap));
+  // bingkai jendela
+  const kayu = mix("#8C6239", "#5A3D24", gelap);
+  R(WX - 4, WY - 4, WW + 8, 4, kayu); R(WX - 4, WY + WH, WW + 8, 4, kayu); R(WX - 4, WY, 4, WH, kayu); R(WX + WW, WY, 4, WH, kayu);
+  R(WX + WW / 2 - 1, WY, 2, WH, kayu); R(WX, WY + 30, WW, 2, kayu); R(WX - 7, WY + WH + 4, WW + 14, 3, mix("#A27A4A", "#6B4A2C", gelap));
+  // gorden batik kawung (marun + emas)
+  R(WX - 20, 4, WW + 40, 2, "#B07A26");
+  [[WX - 18, 0], [WX + WW + 4, 1]].forEach(([gx]) => {
+    R(gx, 6, 14, 98, mix("#7D2230", "#561520", gelap));
+    for (let y = 9; y < 102; y += 6) for (let x = 2; x < 13; x += 6) { R(gx + x, y, 2, 1, "#C9973F"); R(gx + x, y + 2, 2, 1, "#C9973F"); R(gx + x - 1, y + 1, 1, 1, "#C9973F"); R(gx + x + 2, y + 1, 1, 1, "#C9973F"); }
+    for (let y = 6; y < 104; y += 1) if (y % 7 === 0) R(gx + 4, y, 1, 3, "rgba(0,0,0,.18)");
+  });
+  // papan tulis kiri — rumus hari ini
+  R(6, 20, 40, 34, "#6B4A2E"); R(8, 22, 36, 30, "#1F3A31"); R(8, 50, 36, 2, "#2B4C40"); R(30, 52, 6, 1, "#F1E6D0");
+  c.fillStyle = "#EDE6D6"; c.textAlign = "center";
+  const tulis = rumusHariIni.r.replace(/<[^>]+>/g, "");
+  const ukuran = tulis.length > 14 ? 16 : tulis.length > 9 ? 20 : 26;
+  c.font = `bold ${ukuran}px Plex`; c.fillText(tulis.length > 22 ? tulis.slice(0, 20) + "…" : tulis, 26 * S, 39 * S);
+  c.font = "18px Hand"; c.fillStyle = "#EDB53D"; c.fillText("rumus hari ini", 26 * S, 29 * S); c.textAlign = "left";
+  // bingkai logo Δ di kanan
+  R(192, 18, 34, 30, "#B07A26"); R(194, 20, 30, 26, "#262B4A");
+  c.save(); c.translate(209 * S, 34 * S); c.scale(.42, .42); c.strokeStyle = "#EDB53D"; c.lineWidth = 9; logoPath.forEach(p => c.stroke(p));
+  c.fillStyle = "#F1E6D0"; c.beginPath(); c.arc(0, 0, 14, 0, 7); c.fill(); c.restore();
+  // rak buku
+  R(188, 64, 44, 3, "#6B4A2E");
+  [["#6A1A25", 9], ["#1F6B55", 11], ["#EDB53D", 8], ["#3B4A8C", 10], ["#7A4B2A", 9], ["#E07A3A", 7]].forEach(([col, h], i) => R(190 + i * 4, 64 - h, 3, h, col));
+  R(216, 58, 8, 6, "#8C5A3A"); R(217, 52, 2, 6, "#3E8A5C"); R(219, 50, 2, 8, "#4FA06B"); R(221, 53, 2, 5, "#3E8A5C"); // tanaman
+  R(226, 60, 4, 4, "#F1E6D0"); // jam pasir
+  // jam dinding analog
+  lingkaran(209, 84, 7, "#B07A26"); lingkaran(209, 84, 6, "#F1E6D0");
+  const am = now.getMinutes() / 60 * Math.PI * 2, ah = (now.getHours() % 12 + now.getMinutes() / 60) / 12 * Math.PI * 2;
+  c.strokeStyle = "#262B4A"; c.lineWidth = 6; c.beginPath(); c.moveTo(209.5 * S, 84.5 * S); c.lineTo((209.5 + Math.sin(ah) * 3.5) * S, (84.5 - Math.cos(ah) * 3.5) * S); c.stroke();
+  c.lineWidth = 4; c.beginPath(); c.moveTo(209.5 * S, 84.5 * S); c.lineTo((209.5 + Math.sin(am) * 5) * S, (84.5 - Math.cos(am) * 5) * S); c.stroke();
+
+  /* ---- lantai + karpet kawung ---- */
+  for (let y = 113; y < H; y += 6) { R(0, y, W, 6, mix(y % 12 ? "#4A3324" : "#553B29", "#2A1D15", gelap * .8)); for (let x = (y * 7) % 40; x < W; x += 40) R(x, y, 1, 6, "rgba(0,0,0,.25)"); }
+  R(24, 136, 192, 20, mix("#6A1A25", "#4A1019", gelap)); R(26, 138, 188, 16, "transparent");
+  R(24, 136, 192, 1, "#B07A26"); R(24, 155, 192, 1, "#B07A26"); R(24, 136, 1, 20, "#B07A26"); R(215, 136, 1, 20, "#B07A26");
+  for (let x = 32; x < 212; x += 10) for (let y = 140; y < 154; y += 7) { R(x, y, 2, 1, "#C9973F"); R(x, y + 3, 2, 1, "#C9973F"); R(x - 1, y + 1, 1, 2, "#C9973F"); R(x + 2, y + 1, 1, 2, "#C9973F"); }
+
+  /* ---- meja & perangkat ---- */
+  const mj = mix("#7A5232", "#4F3420", gelap);
+  R(70, 96, 104, 5, mj); R(70, 96, 104, 1, mix("#9C7046", "#6B4A2E", gelap));
+  R(73, 101, 3, 30, mj); R(168, 101, 3, 30, mj); R(140, 101, 28, 14, mix("#6B4629", "#432C1A", gelap)); R(152, 107, 4, 1, "#EDB53D");
+  // monitor + kode
+  R(94, 72, 36, 22, "#15161F"); R(96, 74, 32, 18, "#0E1E33"); R(110, 94, 4, 2, "#15161F"); R(104, 95, 16, 1, "#15161F");
+  const kodeR = rng(Math.floor(t / 1.2)); const warnaKode = ["#EDB53D", "#7FC8A9", "#E07A3A", "#9FB4FF", "#F1E6D0"];
+  for (let i = 0; i < 7; i++) { const ind = Math.floor(kodeR() * 3) * 2; R(98 + ind, 76 + i * 2, 4 + Math.floor(kodeR() * 18), 1, warnaKode[Math.floor(kodeR() * 5)]); }
+  if (Math.floor(t * 2) % 2) R(98, 90, 2, 1, "#F1E6D0");
+  // lampu meja
+  R(78, 94, 10, 2, "#B07A26"); R(82, 84, 2, 10, "#B07A26"); R(77, 80, 12, 4, "#EDB53D"); R(78, 79, 10, 1, "#F5C95A"); R(79, 84, 8, 1, "#FFE9A8");
+  // gelas kopi + uap
+  R(150, 89, 6, 7, "#F1E6D0"); R(156, 91, 2, 3, "#F1E6D0"); R(151, 90, 4, 1, "#5A3A22");
+  for (let i = 0; i < 3; i++) { const y = 86 - ((t * 6 + i * 4) % 10); R(151 + Math.sin(t * 2 + i) * 1.5 + i, y, 1, 1, "rgba(241,230,208,.5)"); }
+  // tumpukan buku
+  R(158, 92, 12, 2, "#1F6B55"); R(159, 90, 10, 2, "#6A1A25"); R(158, 88, 11, 2, "#3B4A8C");
+
+  /* ---- orang berpeci dari belakang ---- */
+  const bob = Math.floor(t * 3) % 2 ? 0 : 1;
+  R(122, 86 + bob, 6, 3, "#C58B5E"); R(150, 86 + bob, 6, 3, "#C58B5E"); // tangan
+  R(126, 76, 26, 22, "#6A1A25"); // baju batik marun
+  for (let y = 78; y < 98; y += 4) for (let x = 128 + (y % 8 ? 2 : 0); x < 151; x += 5) R(x, y, 1, 1, "#C9973F");
+  R(124, 80, 4, 8, "#6A1A25"); R(150, 80, 4, 8, "#6A1A25");
+  R(134, 73, 10, 4, "#B9805A"); // leher
+  R(131, 62 + bob, 16, 12, "#1E1612"); // kepala/rambut
+  R(130, 60 + bob, 18, 5, "#111111"); R(131, 59 + bob, 16, 1, "#111111"); R(130, 63 + bob, 18, 1, "#2B2B2B"); // peci
+  R(129, 67 + bob, 2, 4, "#B9805A"); R(147, 67 + bob, 2, 4, "#B9805A"); // telinga
+  // kursi
+  R(127, 92, 24, 16, "#2A2C3A"); R(127, 92, 24, 1, "#3A3D52"); R(137, 108, 4, 14, "#1E2030"); R(129, 122, 20, 2, "#1E2030"); R(128, 124, 3, 2, "#111"); R(147, 124, 3, 2, "#111");
+
+  /* ---- Oyen ---- */
+  updateOyen(jam); gambarOyen();
+
+  /* ---- pencahayaan ---- */
+  if (gelap > 0) {
+    c.fillStyle = `rgba(6,8,24,${.32 * gelap})`; c.fillRect(0, 0, W * S, H * S);
+    c.globalCompositeOperation = "lighter";
+    const g1 = c.createRadialGradient(83 * S, 92 * S, 4, 83 * S, 92 * S, 60 * S);
+    g1.addColorStop(0, `rgba(237,181,61,${.28 * gelap})`); g1.addColorStop(1, "rgba(237,181,61,0)"); c.fillStyle = g1; c.fillRect(0, 0, W * S, H * S);
+    const g2 = c.createRadialGradient(112 * S, 83 * S, 4, 112 * S, 83 * S, 34 * S);
+    g2.addColorStop(0, `rgba(110,160,255,${.16 * gelap})`); g2.addColorStop(1, "rgba(110,160,255,0)"); c.fillStyle = g2; c.fillRect(0, 0, W * S, H * S);
+    c.globalCompositeOperation = "source-over";
+  }
+}
+function gambarIkon() { // ikon cuaca pixel 14×14
+  const k = $("#ikonCuaca").getContext("2d"); k.clearRect(0, 0, 14, 14);
+  const [, g] = cuaca ? infoKode(cuaca.kode) : ["", "cerah"]; const malam = cuaca && !cuaca.siang;
+  const px = (x, y, w, h, col) => { k.fillStyle = col; k.fillRect(x, y, w, h); };
+  if (g === "cerah") { if (malam) { px(4, 3, 6, 8, "#F1E6D0"); px(7, 3, 4, 6, "#262B4A"); } else { px(4, 4, 6, 6, "#EDB53D"); px(6, 1, 2, 2, "#EDB53D"); px(6, 11, 2, 2, "#EDB53D"); px(1, 6, 2, 2, "#EDB53D"); px(11, 6, 2, 2, "#EDB53D"); } }
+  else { if (g === "awan") px(8, 2, 5, 5, malam ? "#F1E6D0" : "#EDB53D"); px(2, 6, 10, 4, "#D8DCE6"); px(4, 4, 5, 2, "#D8DCE6");
+    if (["hujan", "lebat", "petir"].includes(g)) { px(3, 11, 1, 2, "#8FB8FF"); px(6, 11, 1, 2, "#8FB8FF"); px(9, 11, 1, 2, "#8FB8FF"); }
+    if (g === "petir") { px(7, 10, 2, 2, "#EDB53D"); px(6, 12, 2, 2, "#EDB53D"); } }
+}
+
+/* ---------- jalankan ---------- */
+let terakhir = 0;
+function loop(ts) {
+  requestAnimationFrame(loop);
+  if (document.hidden || ts - terakhir < 1000 / CONFIG.fps) return;
+  terakhir = ts; gambar();
+}
+$("#lblKota").textContent = CONFIG.kota;
+renderNotes(); tikJam(); renderCuaca(); ambilCuaca();
+setInterval(tikJam, 1000);
+setInterval(ambilCuaca, 15 * 60 * 1000);
+document.fonts.ready.then(() => requestAnimationFrame(loop));
+</script>
+</body>
+</html>
