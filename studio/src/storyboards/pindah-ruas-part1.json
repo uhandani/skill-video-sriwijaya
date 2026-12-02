@@ -1,0 +1,292 @@
+{
+ "id": "PindahRuasPart1",
+ "judul": "Rahasia Pindah Ruas · Part 1: Aku Bisa Buktikan 2 = 1",
+ "pilar": "Ruang Hitung",
+ "kurikulum": "SMP Kelas 7 — Persamaan Linear Satu Variabel; SMP Kelas 8 — Faktorisasi",
+ "rasio": "9:16",
+ "sumber": [
+  "Buku Siswa Matematika SMP/MTs Kelas VII (Kemendikbud) — Persamaan Linear Satu Variabel",
+  "Wikipedia, “Mathematical fallacy” — bagian Division by zero (bukti palsu 1 = 2)",
+  "E. A. Maxwell, Fallacies in Mathematics (Cambridge University Press, 1959)",
+  "Wikipedia, “Cancellation property” — a·c = b·c ⇒ a = b bila c ≠ 0"
+ ],
+ "thumbnail": {
+  "hook": "Aku Bisa\nBuktikan *2 = 1*",
+  "sub": "Rahasia Pindah Ruas · Part 1",
+  "tex": "\\g{2 = 1}\\;?",
+  "elemen": [
+   {
+    "jenis": "timbangan",
+    "x": 250,
+    "y": 930,
+    "skala": 1.3
+   },
+   {
+    "jenis": "buku",
+    "x": 780,
+    "y": 930,
+    "skala": 1.2
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "title",
+   "durasi": 5,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "iris",
+   "narasi": "Aku bisa buktikan dua sama dengan satu. Pakai aljabar SMP.",
+   "tts": "Aku bisa buktikan, dua sama dengan satu. Pakai aljabar SMP.",
+   "props": {
+    "kicker": "Rahasia Pindah Ruas · Part 1",
+    "judul": "2 = 1 ?!",
+    "sub": "Pakai aljabar SMP",
+    "tandaTanya": true
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "buku",
+      "x": 200,
+      "y": 1700,
+      "skala": 1.0,
+      "gerak": "melayang",
+      "at": 0.3
+     },
+     {
+      "jenis": "timbangan",
+      "x": 790,
+      "y": 1720,
+      "skala": 0.95,
+      "at": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "bukti-1",
+   "type": "equation",
+   "durasi": 9,
+   "bg": "navy",
+   "transisi": "fade",
+   "narasi": "Misalkan a sama dengan b. Kalikan a di kedua ruas. Kurangi b kuadrat di kedua ruas. Lalu faktorkan.",
+   "tts": "Misalkan a, sama dengan be. Kalikan a di kedua ruas. Kurangi be kuadrat di kedua ruas. Lalu, faktorkan.",
+   "props": {
+    "judul": "Bukti",
+    "size": 72,
+    "finalEmas": false,
+    "langkah": [
+     {
+      "tex": "a = b",
+      "kata": "Misalkan"
+     },
+     {
+      "tex": "a^2 = ab",
+      "kata": "Kalikan"
+     },
+     {
+      "tex": "a^2 - b^2 = ab - b^2",
+      "kata": "Kurangi"
+     },
+     {
+      "tex": "(a+b)(a-b) = b(a-b)",
+      "kata": "faktorkan."
+     }
+    ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "gulungan",
+      "x": 500,
+      "y": 1720,
+      "skala": 0.9,
+      "gerak": "melayang",
+      "at": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "bukti-2",
+   "type": "equation",
+   "durasi": 9,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Coret a min b di kedua ruas. Karena a sama dengan b, maka dua b sama dengan b. Jadi, dua sama dengan satu!",
+   "tts": "Coret, a min be, di kedua ruas. Karena a sama dengan be, maka dua be, sama dengan be. Jadi, dua sama dengan satu!",
+   "props": {
+    "judul": "Bukti",
+    "size": 72,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "(a+b)\\cancel{(a-b)} = b\\cancel{(a-b)}",
+      "kata": "Coret"
+     },
+     {
+      "tex": "a + b = b",
+      "kata": "Karena"
+     },
+     {
+      "tex": "2b = b",
+      "kata": "dua",
+      "kataKe": 1
+     },
+     {
+      "tex": "\\g{2 = 1}",
+      "kata": "Jadi,"
+     }
+    ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "timbangan",
+      "x": 500,
+      "y": 1720,
+      "skala": 0.9,
+      "at": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "salahnya",
+   "type": "title",
+   "durasi": 4.5,
+   "bg": "cokelat",
+   "transisi": "iris",
+   "narasi": "Semua langkah kelihatan benar. Di mana salahnya?",
+   "props": {
+    "kicker": "Coba tebak dulu",
+    "judul": "Di mana salahnya?",
+    "tandaTanya": true
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "orang",
+      "x": 500,
+      "y": 1720,
+      "skala": 1.1,
+      "gerak": "melayang",
+      "at": 0.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "jawaban",
+   "type": "equation",
+   "durasi": 10,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Karena a sama dengan b, a min b itu nol. Jadi langkah coret tadi sama saja dengan membagi dengan nol. Dan membagi dengan nol itu dilarang.",
+   "tts": "Karena a sama dengan be, a min be, itu nol. Jadi langkah coret tadi, sama saja dengan membagi dengan nol. Dan membagi dengan nol, itu dilarang.",
+   "props": {
+    "judul": "Jawabannya",
+    "size": 72,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "a = b \\;\\Rightarrow\\; a - b = \\g{0}",
+      "kata": "nol.",
+      "kataKe": 1
+     },
+     {
+      "tex": "(a+b)\\cdot \\g{0} = b \\cdot \\g{0}",
+      "kata": "coret"
+     },
+     {
+      "tex": "\\text{coret} = \\div\\, \\g{0}",
+      "kata": "membagi"
+     },
+     {
+      "tex": "\\g{\\div\\, 0 \\text{ dilarang!}}",
+      "kata": "dilarang."
+     }
+    ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "buku",
+      "x": 500,
+      "y": 1720,
+      "skala": 0.9,
+      "gerak": "melayang",
+      "at": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "aturan",
+   "type": "equation",
+   "durasi": 8,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Inilah hukum pembatalan. Mencoret atau memindah ruas perkalian, hanya boleh kalau angkanya bukan nol.",
+   "tts": "Inilah, hukum pembatalan. Mencoret, atau memindah ruas perkalian, hanya boleh kalau angkanya bukan nol.",
+   "props": {
+    "judul": "Hukum pembatalan",
+    "size": 76,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "a \\cdot c = b \\cdot c",
+      "kata": "hukum"
+     },
+     {
+      "tex": "\\Rightarrow\\; a = b \\quad \\g{\\text{jika } c \\neq 0}",
+      "kata": "hanya"
+     }
+    ]
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "timbangan",
+      "x": 500,
+      "y": 1720,
+      "skala": 1.0,
+      "at": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "penutup",
+   "type": "outro",
+   "durasi": 8,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "fade",
+   "narasi": "Jadi ini bukti palsu. Di part berikutnya, kenapa pindah ruas bisa ganti tanda?",
+   "props": {
+    "kesimpulan": "Bukti palsu: diam-diam membagi dengan nol",
+    "tex": "\\g{c \\neq 0}",
+    "ajakan": "Part 2: kenapa pindah ruas ganti tanda? →"
+   }
+  },
+  {
+   "id": "sumber",
+   "type": "sumber",
+   "durasi": 6,
+   "bg": "navy",
+   "narasi": "Sumber riset ada di layar.",
+   "props": {
+    "daftar": [
+     "Buku Siswa Matematika SMP/MTs Kelas VII (Kemendikbud) — Persamaan Linear Satu Variabel",
+     "Wikipedia, “Mathematical fallacy” — bagian Division by zero (bukti palsu 1 = 2)",
+     "E. A. Maxwell, Fallacies in Mathematics (Cambridge University Press, 1959)",
+     "Wikipedia, “Cancellation property” — a·c = b·c ⇒ a = b bila c ≠ 0"
+    ],
+    "catatan": "Ini bukti palsu (fallacy) yang terkenal; kesalahannya ada pada pembagian dengan nol."
+   }
+  }
+ ]
+}

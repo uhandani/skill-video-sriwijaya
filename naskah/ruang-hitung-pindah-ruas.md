@@ -44,12 +44,11 @@ dan seri membuat penonton follow untuk part berikutnya.
 
 | Video | Judul kerja | Durasi | Fungsi |
 |---|---|---|---|
-| 1 | **"Pindah Ruas" Itu Sebenarnya Nggak Ada?!** | ±45 dtk | konsep timbangan + invers |
-| 2 | **Level 1 sampai Level 5: Kamu Sampai Mana?** | ±55 dtk | tantangan soal bertingkat |
-| 3 | **Aku Bisa Buktikan 2 = 1** | ±40 dtk | paradoks pembagian nol (paling berpotensi viral) |
+| Part 1 | **Aku Bisa Buktikan 2 = 1** | ±40 dtk | paradoks pembagian nol (paling berpotensi viral) |
+| Part 2 | **"Pindah Ruas" Itu Sebenarnya Nggak Ada?!** | ±45 dtk | konsep timbangan + invers |
+| Part 3 | **Level 1 sampai Level 5: Kamu Sampai Mana?** | ±55 dtk | tantangan soal bertingkat |
 
-> Saran urutan posting: **Video 3 dulu** (hook paling kuat, mendatangkan penonton baru) → Video 1 → Video 2.
-> Video 3 berakhir dengan "kenapa ini salah? jawabannya di aturan pindah ruas" → mengarah ke Video 1.
+> Nomor part = urutan posting. Part 1 (2 = 1) berakhir dengan ajakan ke Part 2 (kenapa pindah ruas ganti tanda).
 
 ---
 
@@ -75,7 +74,7 @@ dan seri membuat penonton follow untuk part berikutnya.
 
 ---
 
-## 4. NASKAH VIDEO 1 — "Pindah Ruas Itu Sebenarnya Nggak Ada?!" (±45 detik)
+## 4. NASKAH PART 2 — "Pindah Ruas Itu Sebenarnya Nggak Ada?!" (±45 detik)
 
 | # | Visual / animasi | Narasi (voice-over) | Teks layar |
 |---|---|---|---|
@@ -92,7 +91,7 @@ Ilustrasi: `timbangan` (sudah ada di pustaka; perlu varian berisi kotak x dan ba
 
 ---
 
-## 5. NASKAH VIDEO 2 — "Level 1 sampai Level 5" (±55 detik)
+## 5. NASKAH PART 3 — "Level 1 sampai Level 5" (±55 detik)
 
 Format: tiap level muncul soal → **jeda 2 detik** (timer kecil, penonton menebak) → langkah singkat → jawaban emas.
 
@@ -112,7 +111,7 @@ L1 7+8=15 ✓ · L2 4·7=28 ✓ · L3 15/3=5 ✓ · L4 2·4+3=11 ✓ · L5 5·8�
 
 ---
 
-## 6. NASKAH VIDEO 3 — "Aku Bisa Buktikan 2 = 1" (±40 detik, kandidat viral)
+## 6. NASKAH PART 1 — "Aku Bisa Buktikan 2 = 1" (±40 detik, kandidat viral)
 
 | # | Visual | Narasi | Teks layar |
 |---|---|---|---|
