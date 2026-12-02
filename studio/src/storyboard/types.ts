@@ -80,7 +80,7 @@ export type DiagramProps = {
   height?: number;
 };
 
-export type EquationStep = Isyarat & { tex: string; at?: number; catatan?: string };
+export type EquationStep = Isyarat & { tex: string; at?: number; catatan?: string; /** label operasi (TeX) di atas langkah, mis. "\\times a \\text{ di kedua ruas}" */ operasi?: string };
 export type EquationProps = { judul?: string; langkah: EquationStep[]; finalEmas?: boolean; size?: number };
 
 export type GraphCurve = Isyarat & { expr: string; color?: string; at: number; dur?: number; label?: string; labelAt?: number };

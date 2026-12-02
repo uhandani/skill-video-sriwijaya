@@ -142,17 +142,20 @@
      {
       "tex": "a^2 = ab",
       "kata": "Kalikan",
-      "at": 4.02
+      "at": 4.02,
+      "operasi": "\\text{kalikan } a \\text{ di kedua ruas}"
      },
      {
       "tex": "a^2 - b^2 = ab - b^2",
       "kata": "Kurangi",
-      "at": 7.04
+      "at": 7.04,
+      "operasi": "\\text{kurangi } b^2 \\text{ di kedua ruas}"
      },
      {
       "tex": "(a+b)(a-b) = b(a-b)",
       "kata": "faktorkan.",
-      "at": 11.26
+      "at": 11.26,
+      "operasi": "\\text{faktorkan kedua ruas}"
      }
     ]
    },
@@ -281,7 +284,8 @@
      {
       "tex": "(a+b)\\cancel{(a-b)} = b\\cancel{(a-b)}",
       "kata": "Coret",
-      "at": 0.2
+      "at": 0.2,
+      "operasi": "\\text{bagi } (a-b) \\text{ di kedua ruas}"
      },
      {
       "tex": "a + b = b",
@@ -292,12 +296,14 @@
       "tex": "2b = b",
       "kata": "dua",
       "kataKe": 1,
-      "at": 7.76
+      "at": 7.76,
+      "operasi": "a \\text{ diganti } b"
      },
      {
       "tex": "\\g{2 = 1}",
       "kata": "Jadi,",
-      "at": 10.86
+      "at": 10.86,
+      "operasi": "\\text{bagi } b \\text{ di kedua ruas}"
      }
     ]
    },
@@ -522,7 +528,8 @@
      {
       "tex": "(a+b)\\cdot \\g{0} = b \\cdot \\g{0}",
       "kata": "coret",
-      "at": 6.22
+      "at": 6.22,
+      "operasi": "(a-b) \\text{ diganti } 0"
      },
      {
       "tex": "\\text{coret} = \\div\\, \\g{0}",

@@ -29,7 +29,7 @@ export const EquationScene: React.FC<EquationProps & { durasi: number }> = ({ ju
         const fromLatest = Math.max(0, shown - 1 - i);
         // geser ke atas sejumlah tinggi baris-baris setelahnya
         let shift = 0;
-        for (let j = i + 1; j < shown; j++) shift += rowH * (tall(langkah[j].tex) || tall(langkah[j - 1].tex) ? 1.25 : 0.95);
+        for (let j = i + 1; j < shown; j++) shift += rowH * (tall(langkah[j].tex) || tall(langkah[j - 1].tex) ? 1.25 : 0.95) + (langkah[j].operasi ? rowH * 0.35 : 0);
         const y = centerY - shift + (1 - p) * 40 * s;
         // langkah lama memudar sebelum menabrak judul adegan
         const topLimit = judul ? height * 0.2 : height * 0.08;
@@ -53,6 +53,11 @@ export const EquationScene: React.FC<EquationProps & { durasi: number }> = ({ ju
               scale: fromLatest === 0 ? "1" : "0.82",
             }}
           >
+            {l.operasi ? (
+              <div style={{ marginBottom: 6 * s, padding: `${4 * s}px ${22 * s}px`, border: `${2 * s}px solid ${C.emas}`, borderRadius: 999, background: "rgba(237,181,61,0.12)", opacity: interpolate(frame, [starts[i] - 6, starts[i] + 6], [0, 1], clamp) }}>
+                <Tex tex={l.operasi} size={size * 0.62 * s} color={C.emas} />
+              </div>
+            ) : null}
             <div
               style={{
                 position: "relative",
