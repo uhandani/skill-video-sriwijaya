@@ -33,7 +33,7 @@
   {
    "id": "hook",
    "type": "title",
-   "durasi": 5,
+   "durasi": 6.5,
    "bg": "navy",
    "bingkai": true,
    "transisi": "iris",
@@ -63,12 +63,68 @@
       "at": 0.6
      }
     ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/1-hook.mp3",
+    "durasi": 5.146,
+    "words": [
+     {
+      "w": "Aku",
+      "start": 0.0,
+      "end": 0.41
+     },
+     {
+      "w": "bisa",
+      "start": 0.41,
+      "end": 0.82
+     },
+     {
+      "w": "buktikan",
+      "start": 0.82,
+      "end": 1.722
+     },
+     {
+      "w": "dua",
+      "start": 1.722,
+      "end": 1.927
+     },
+     {
+      "w": "sama",
+      "start": 1.927,
+      "end": 2.337
+     },
+     {
+      "w": "dengan",
+      "start": 2.337,
+      "end": 2.747
+     },
+     {
+      "w": "satu.",
+      "start": 2.747,
+      "end": 3.458
+     },
+     {
+      "w": "Pakai",
+      "start": 3.458,
+      "end": 4.025
+     },
+     {
+      "w": "aljabar",
+      "start": 4.025,
+      "end": 4.766
+     },
+     {
+      "w": "SMP.",
+      "start": 4.766,
+      "end": 5.146
+     }
+    ]
    }
   },
   {
    "id": "bukti-1",
    "type": "equation",
-   "durasi": 9,
+   "durasi": 9.7,
    "bg": "navy",
    "transisi": "fade",
    "narasi": "Misalkan a sama dengan b. Kalikan a di kedua ruas. Kurangi b kuadrat di kedua ruas. Lalu faktorkan.",
@@ -80,19 +136,23 @@
     "langkah": [
      {
       "tex": "a = b",
-      "kata": "Misalkan"
+      "kata": "Misalkan",
+      "at": 0.2
      },
      {
       "tex": "a^2 = ab",
-      "kata": "Kalikan"
+      "kata": "Kalikan",
+      "at": 2.47
      },
      {
       "tex": "a^2 - b^2 = ab - b^2",
-      "kata": "Kurangi"
+      "kata": "Kurangi",
+      "at": 4.94
      },
      {
       "tex": "(a+b)(a-b) = b(a-b)",
-      "kata": "faktorkan."
+      "kata": "faktorkan.",
+      "at": 8.02
      }
     ]
    },
@@ -107,12 +167,108 @@
       "at": 0.5
      }
     ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/2-bukti-1.mp3",
+    "durasi": 8.594,
+    "words": [
+     {
+      "w": "Misalkan",
+      "start": 0.0,
+      "end": 0.64
+     },
+     {
+      "w": "a",
+      "start": 0.64,
+      "end": 1.037
+     },
+     {
+      "w": "sama",
+      "start": 1.037,
+      "end": 1.635
+     },
+     {
+      "w": "dengan",
+      "start": 1.635,
+      "end": 2.061
+     },
+     {
+      "w": "b.",
+      "start": 2.061,
+      "end": 2.275
+     },
+     {
+      "w": "Kalikan",
+      "start": 2.275,
+      "end": 3.347
+     },
+     {
+      "w": "a",
+      "start": 3.347,
+      "end": 3.561
+     },
+     {
+      "w": "di",
+      "start": 3.561,
+      "end": 3.774
+     },
+     {
+      "w": "kedua",
+      "start": 3.774,
+      "end": 4.2
+     },
+     {
+      "w": "ruas.",
+      "start": 4.2,
+      "end": 4.736
+     },
+     {
+      "w": "Kurangi",
+      "start": 4.736,
+      "end": 5.376
+     },
+     {
+      "w": "b",
+      "start": 5.376,
+      "end": 5.589
+     },
+     {
+      "w": "kuadrat",
+      "start": 5.589,
+      "end": 6.016
+     },
+     {
+      "w": "di",
+      "start": 6.016,
+      "end": 6.229
+     },
+     {
+      "w": "kedua",
+      "start": 6.229,
+      "end": 6.656
+     },
+     {
+      "w": "ruas.",
+      "start": 6.656,
+      "end": 7.239
+     },
+     {
+      "w": "Lalu",
+      "start": 7.239,
+      "end": 7.817
+     },
+     {
+      "w": "faktorkan.",
+      "start": 7.817,
+      "end": 8.594
+     }
+    ]
    }
   },
   {
    "id": "bukti-2",
    "type": "equation",
-   "durasi": 9,
+   "durasi": 11.1,
    "bg": "navy",
    "transisi": "iris",
    "narasi": "Coret a min b di kedua ruas. Karena a sama dengan b, maka dua b sama dengan b. Jadi, dua sama dengan satu!",
@@ -124,20 +280,24 @@
     "langkah": [
      {
       "tex": "(a+b)\\cancel{(a-b)} = b\\cancel{(a-b)}",
-      "kata": "Coret"
+      "kata": "Coret",
+      "at": 0.2
      },
      {
       "tex": "a + b = b",
-      "kata": "Karena"
+      "kata": "Karena",
+      "at": 2.68
      },
      {
       "tex": "2b = b",
       "kata": "dua",
-      "kataKe": 1
+      "kataKe": 1,
+      "at": 5.7
      },
      {
       "tex": "\\g{2 = 1}",
-      "kata": "Jadi,"
+      "kata": "Jadi,",
+      "at": 7.64
      }
     ]
    },
@@ -151,12 +311,133 @@
       "at": 0.5
      }
     ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/3-bukti-2.mp3",
+    "durasi": 9.718,
+    "words": [
+     {
+      "w": "Coret",
+      "start": 0.0,
+      "end": 0.767
+     },
+     {
+      "w": "a",
+      "start": 0.767,
+      "end": 0.982
+     },
+     {
+      "w": "min",
+      "start": 0.982,
+      "end": 1.197
+     },
+     {
+      "w": "b",
+      "start": 1.197,
+      "end": 1.412
+     },
+     {
+      "w": "di",
+      "start": 1.412,
+      "end": 1.835
+     },
+     {
+      "w": "kedua",
+      "start": 1.835,
+      "end": 2.265
+     },
+     {
+      "w": "ruas.",
+      "start": 2.265,
+      "end": 2.48
+     },
+     {
+      "w": "Karena",
+      "start": 2.48,
+      "end": 3.571
+     },
+     {
+      "w": "a",
+      "start": 3.571,
+      "end": 3.786
+     },
+     {
+      "w": "sama",
+      "start": 3.786,
+      "end": 4.217
+     },
+     {
+      "w": "dengan",
+      "start": 4.217,
+      "end": 4.849
+     },
+     {
+      "w": "b,",
+      "start": 4.849,
+      "end": 5.064
+     },
+     {
+      "w": "maka",
+      "start": 5.064,
+      "end": 5.495
+     },
+     {
+      "w": "dua",
+      "start": 5.495,
+      "end": 5.71
+     },
+     {
+      "w": "b",
+      "start": 5.71,
+      "end": 5.925
+     },
+     {
+      "w": "sama",
+      "start": 5.925,
+      "end": 6.502
+     },
+     {
+      "w": "dengan",
+      "start": 6.502,
+      "end": 6.932
+     },
+     {
+      "w": "b.",
+      "start": 6.932,
+      "end": 7.436
+     },
+     {
+      "w": "Jadi,",
+      "start": 7.436,
+      "end": 8.025
+     },
+     {
+      "w": "dua",
+      "start": 8.025,
+      "end": 8.24
+     },
+     {
+      "w": "sama",
+      "start": 8.24,
+      "end": 8.67
+     },
+     {
+      "w": "dengan",
+      "start": 8.67,
+      "end": 9.101
+     },
+     {
+      "w": "satu!",
+      "start": 9.101,
+      "end": 9.718
+     }
+    ]
    }
   },
   {
    "id": "salahnya",
    "type": "title",
-   "durasi": 4.5,
+   "durasi": 4.7,
    "bg": "cokelat",
    "transisi": "iris",
    "narasi": "Semua langkah kelihatan benar. Di mana salahnya?",
@@ -176,12 +457,53 @@
       "at": 0.3
      }
     ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/4-salahnya.mp3",
+    "durasi": 3.318,
+    "words": [
+     {
+      "w": "Semua",
+      "start": 0.0,
+      "end": 0.352
+     },
+     {
+      "w": "langkah",
+      "start": 0.352,
+      "end": 0.703
+     },
+     {
+      "w": "kelihatan",
+      "start": 0.703,
+      "end": 1.407
+     },
+     {
+      "w": "benar.",
+      "start": 1.407,
+      "end": 2.082
+     },
+     {
+      "w": "Di",
+      "start": 2.082,
+      "end": 2.258
+     },
+     {
+      "w": "mana",
+      "start": 2.258,
+      "end": 2.61
+     },
+     {
+      "w": "salahnya?",
+      "start": 2.61,
+      "end": 3.318
+     }
+    ]
    }
   },
   {
    "id": "jawaban",
    "type": "equation",
-   "durasi": 10,
+   "durasi": 12.2,
    "bg": "navy",
    "transisi": "iris",
    "narasi": "Karena a sama dengan b, a min b itu nol. Jadi langkah coret tadi sama saja dengan membagi dengan nol. Dan membagi dengan nol itu dilarang.",
@@ -194,19 +516,23 @@
      {
       "tex": "a = b \\;\\Rightarrow\\; a - b = \\g{0}",
       "kata": "nol.",
-      "kataKe": 1
+      "kataKe": 1,
+      "at": 3.6
      },
      {
       "tex": "(a+b)\\cdot \\g{0} = b \\cdot \\g{0}",
-      "kata": "coret"
+      "kata": "coret",
+      "at": 4.92
      },
      {
       "tex": "\\text{coret} = \\div\\, \\g{0}",
-      "kata": "membagi"
+      "kata": "membagi",
+      "at": 6.86
      },
      {
       "tex": "\\g{\\div\\, 0 \\text{ dilarang!}}",
-      "kata": "dilarang."
+      "kata": "dilarang.",
+      "at": 10.26
      }
     ]
    },
@@ -221,12 +547,148 @@
       "at": 0.5
      }
     ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/5-jawaban.mp3",
+    "durasi": 10.841,
+    "words": [
+     {
+      "w": "Karena",
+      "start": 0.0,
+      "end": 0.742
+     },
+     {
+      "w": "a",
+      "start": 0.742,
+      "end": 0.936
+     },
+     {
+      "w": "sama",
+      "start": 0.936,
+      "end": 1.324
+     },
+     {
+      "w": "dengan",
+      "start": 1.324,
+      "end": 1.712
+     },
+     {
+      "w": "b,",
+      "start": 1.712,
+      "end": 2.237
+     },
+     {
+      "w": "a",
+      "start": 2.237,
+      "end": 2.431
+     },
+     {
+      "w": "min",
+      "start": 2.431,
+      "end": 2.625
+     },
+     {
+      "w": "b",
+      "start": 2.625,
+      "end": 2.819
+     },
+     {
+      "w": "itu",
+      "start": 2.819,
+      "end": 3.396
+     },
+     {
+      "w": "nol.",
+      "start": 3.396,
+      "end": 3.59
+     },
+     {
+      "w": "Jadi",
+      "start": 3.59,
+      "end": 4.336
+     },
+     {
+      "w": "langkah",
+      "start": 4.336,
+      "end": 4.724
+     },
+     {
+      "w": "coret",
+      "start": 4.724,
+      "end": 5.112
+     },
+     {
+      "w": "tadi",
+      "start": 5.112,
+      "end": 5.5
+     },
+     {
+      "w": "sama",
+      "start": 5.5,
+      "end": 5.888
+     },
+     {
+      "w": "saja",
+      "start": 5.888,
+      "end": 6.276
+     },
+     {
+      "w": "dengan",
+      "start": 6.276,
+      "end": 6.664
+     },
+     {
+      "w": "membagi",
+      "start": 6.664,
+      "end": 7.246
+     },
+     {
+      "w": "dengan",
+      "start": 7.246,
+      "end": 7.634
+     },
+     {
+      "w": "nol.",
+      "start": 7.634,
+      "end": 8.129
+     },
+     {
+      "w": "Dan",
+      "start": 8.129,
+      "end": 8.323
+     },
+     {
+      "w": "membagi",
+      "start": 8.323,
+      "end": 8.905
+     },
+     {
+      "w": "dengan",
+      "start": 8.905,
+      "end": 9.293
+     },
+     {
+      "w": "nol",
+      "start": 9.293,
+      "end": 9.487
+     },
+     {
+      "w": "itu",
+      "start": 9.487,
+      "end": 10.057
+     },
+     {
+      "w": "dilarang.",
+      "start": 10.057,
+      "end": 10.841
+     }
+    ]
    }
   },
   {
    "id": "aturan",
    "type": "equation",
-   "durasi": 8,
+   "durasi": 9.0,
    "bg": "navy",
    "transisi": "iris",
    "narasi": "Inilah hukum pembatalan. Mencoret atau memindah ruas perkalian, hanya boleh kalau angkanya bukan nol.",
@@ -238,11 +700,13 @@
     "langkah": [
      {
       "tex": "a \\cdot c = b \\cdot c",
-      "kata": "hukum"
+      "kata": "hukum",
+      "at": 1.15
      },
      {
       "tex": "\\Rightarrow\\; a = b \\quad \\g{\\text{jika } c \\neq 0}",
-      "kata": "hanya"
+      "kata": "hanya",
+      "at": 5.42
      }
     ]
    },
@@ -254,6 +718,82 @@
       "y": 1720,
       "skala": 1.0,
       "at": 0.5
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/6-aturan.mp3",
+    "durasi": 7.706,
+    "words": [
+     {
+      "w": "Inilah",
+      "start": 0.0,
+      "end": 0.95
+     },
+     {
+      "w": "hukum",
+      "start": 0.95,
+      "end": 1.334
+     },
+     {
+      "w": "pembatalan.",
+      "start": 1.334,
+      "end": 2.505
+     },
+     {
+      "w": "Mencoret",
+      "start": 2.505,
+      "end": 3.339
+     },
+     {
+      "w": "atau",
+      "start": 3.339,
+      "end": 3.722
+     },
+     {
+      "w": "memindah",
+      "start": 3.722,
+      "end": 4.298
+     },
+     {
+      "w": "ruas",
+      "start": 4.298,
+      "end": 4.49
+     },
+     {
+      "w": "perkalian,",
+      "start": 4.49,
+      "end": 5.223
+     },
+     {
+      "w": "hanya",
+      "start": 5.223,
+      "end": 5.607
+     },
+     {
+      "w": "boleh",
+      "start": 5.607,
+      "end": 5.991
+     },
+     {
+      "w": "kalau",
+      "start": 5.991,
+      "end": 6.375
+     },
+     {
+      "w": "angkanya",
+      "start": 6.375,
+      "end": 6.95
+     },
+     {
+      "w": "bukan",
+      "start": 6.95,
+      "end": 7.334
+     },
+     {
+      "w": "nol.",
+      "start": 7.334,
+      "end": 7.706
      }
     ]
    }
@@ -270,6 +810,77 @@
     "kesimpulan": "Bukti palsu: diam-diam membagi dengan nol",
     "tex": "\\g{c \\neq 0}",
     "ajakan": "Part 2: kenapa pindah ruas ganti tanda? →"
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/7-penutup.mp3",
+    "durasi": 5.486,
+    "words": [
+     {
+      "w": "Jadi",
+      "start": 0.0,
+      "end": 0.363
+     },
+     {
+      "w": "ini",
+      "start": 0.363,
+      "end": 0.726
+     },
+     {
+      "w": "bukti",
+      "start": 0.726,
+      "end": 1.089
+     },
+     {
+      "w": "palsu.",
+      "start": 1.089,
+      "end": 1.452
+     },
+     {
+      "w": "Di",
+      "start": 1.452,
+      "end": 1.633
+     },
+     {
+      "w": "part",
+      "start": 1.633,
+      "end": 2.192
+     },
+     {
+      "w": "berikutnya,",
+      "start": 2.192,
+      "end": 2.918
+     },
+     {
+      "w": "kenapa",
+      "start": 2.918,
+      "end": 3.689
+     },
+     {
+      "w": "pindah",
+      "start": 3.689,
+      "end": 4.052
+     },
+     {
+      "w": "ruas",
+      "start": 4.052,
+      "end": 4.234
+     },
+     {
+      "w": "bisa",
+      "start": 4.234,
+      "end": 4.596
+     },
+     {
+      "w": "ganti",
+      "start": 4.596,
+      "end": 4.959
+     },
+     {
+      "w": "tanda?",
+      "start": 4.959,
+      "end": 5.486
+     }
+    ]
    }
   },
   {
@@ -286,6 +897,37 @@
      "Wikipedia, “Cancellation property” — a·c = b·c ⇒ a = b bila c ≠ 0"
     ],
     "catatan": "Ini bukti palsu (fallacy) yang terkenal; kesalahannya ada pada pembagian dengan nol."
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part1/8-sumber.mp3",
+    "durasi": 1.802,
+    "words": [
+     {
+      "w": "Sumber",
+      "start": 0.0,
+      "end": 0.359
+     },
+     {
+      "w": "riset",
+      "start": 0.359,
+      "end": 0.718
+     },
+     {
+      "w": "ada",
+      "start": 0.718,
+      "end": 1.077
+     },
+     {
+      "w": "di",
+      "start": 1.077,
+      "end": 1.256
+     },
+     {
+      "w": "layar.",
+      "start": 1.256,
+      "end": 1.802
+     }
+    ]
    }
   }
  ]
