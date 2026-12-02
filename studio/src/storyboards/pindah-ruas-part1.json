@@ -124,7 +124,7 @@
   {
    "id": "bukti-1",
    "type": "equation",
-   "durasi": 9.7,
+   "durasi": 13.0,
    "bg": "navy",
    "transisi": "fade",
    "narasi": "Misalkan a sama dengan b. Kalikan a di kedua ruas. Kurangi b kuadrat di kedua ruas. Lalu faktorkan.",
@@ -142,17 +142,17 @@
      {
       "tex": "a^2 = ab",
       "kata": "Kalikan",
-      "at": 2.47
+      "at": 4.02
      },
      {
       "tex": "a^2 - b^2 = ab - b^2",
       "kata": "Kurangi",
-      "at": 4.94
+      "at": 7.04
      },
      {
       "tex": "(a+b)(a-b) = b(a-b)",
       "kata": "faktorkan.",
-      "at": 8.02
+      "at": 11.26
      }
     ]
    },
@@ -170,97 +170,97 @@
    },
    "vo": {
     "file": "audio/pindah-ruas-part1/2-bukti-1.mp3",
-    "durasi": 8.594,
+    "durasi": 11.912,
     "words": [
      {
       "w": "Misalkan",
       "start": 0.0,
-      "end": 0.64
+      "end": 0.641
      },
      {
       "w": "a",
-      "start": 0.64,
-      "end": 1.037
+      "start": 0.641,
+      "end": 1.038
      },
      {
       "w": "sama",
-      "start": 1.037,
-      "end": 1.635
+      "start": 1.038,
+      "end": 1.637
      },
      {
       "w": "dengan",
-      "start": 1.635,
-      "end": 2.061
+      "start": 1.637,
+      "end": 2.064
      },
      {
       "w": "b.",
-      "start": 2.061,
-      "end": 2.275
+      "start": 2.064,
+      "end": 2.277
      },
      {
       "w": "Kalikan",
-      "start": 2.275,
-      "end": 3.347
+      "start": 2.277,
+      "end": 4.456
      },
      {
       "w": "a",
-      "start": 3.347,
-      "end": 3.561
+      "start": 4.456,
+      "end": 4.669
      },
      {
       "w": "di",
-      "start": 3.561,
-      "end": 3.774
+      "start": 4.669,
+      "end": 4.883
      },
      {
       "w": "kedua",
-      "start": 3.774,
-      "end": 4.2
+      "start": 4.883,
+      "end": 5.31
      },
      {
       "w": "ruas.",
-      "start": 4.2,
-      "end": 4.736
+      "start": 5.31,
+      "end": 6.946
      },
      {
       "w": "Kurangi",
-      "start": 4.736,
-      "end": 5.376
+      "start": 6.946,
+      "end": 7.586
      },
      {
       "w": "b",
-      "start": 5.376,
-      "end": 5.589
+      "start": 7.586,
+      "end": 7.8
      },
      {
       "w": "kuadrat",
-      "start": 5.589,
-      "end": 6.016
+      "start": 7.8,
+      "end": 8.227
      },
      {
       "w": "di",
-      "start": 6.016,
-      "end": 6.229
+      "start": 8.227,
+      "end": 8.44
      },
      {
       "w": "kedua",
-      "start": 6.229,
-      "end": 6.656
+      "start": 8.44,
+      "end": 8.868
      },
      {
       "w": "ruas.",
-      "start": 6.656,
-      "end": 7.239
+      "start": 8.868,
+      "end": 10.554
      },
      {
       "w": "Lalu",
-      "start": 7.239,
-      "end": 7.817
+      "start": 10.554,
+      "end": 11.133
      },
      {
       "w": "faktorkan.",
-      "start": 7.817,
-      "end": 8.594
+      "start": 11.133,
+      "end": 11.912
      }
     ]
    }
@@ -268,7 +268,7 @@
   {
    "id": "bukti-2",
    "type": "equation",
-   "durasi": 11.1,
+   "durasi": 14.3,
    "bg": "navy",
    "transisi": "iris",
    "narasi": "Coret a min b di kedua ruas. Karena a sama dengan b, maka dua b sama dengan b. Jadi, dua sama dengan satu!",
@@ -286,18 +286,18 @@
      {
       "tex": "a + b = b",
       "kata": "Karena",
-      "at": 2.68
+      "at": 4.18
      },
      {
       "tex": "2b = b",
       "kata": "dua",
       "kataKe": 1,
-      "at": 5.7
+      "at": 7.76
      },
      {
       "tex": "\\g{2 = 1}",
       "kata": "Jadi,",
-      "at": 7.64
+      "at": 10.86
      }
     ]
    },
@@ -314,122 +314,122 @@
    },
    "vo": {
     "file": "audio/pindah-ruas-part1/3-bukti-2.mp3",
-    "durasi": 9.718,
+    "durasi": 13.009,
     "words": [
      {
       "w": "Coret",
       "start": 0.0,
-      "end": 0.767
+      "end": 0.774
      },
      {
       "w": "a",
-      "start": 0.767,
-      "end": 0.982
+      "start": 0.774,
+      "end": 0.989
      },
      {
       "w": "min",
-      "start": 0.982,
-      "end": 1.197
+      "start": 0.989,
+      "end": 1.203
      },
      {
       "w": "b",
-      "start": 1.197,
-      "end": 1.412
+      "start": 1.203,
+      "end": 1.418
      },
      {
       "w": "di",
-      "start": 1.412,
-      "end": 1.835
+      "start": 1.418,
+      "end": 1.84
      },
      {
       "w": "kedua",
-      "start": 1.835,
-      "end": 2.265
+      "start": 1.84,
+      "end": 2.268
      },
      {
       "w": "ruas.",
-      "start": 2.265,
-      "end": 2.48
+      "start": 2.268,
+      "end": 2.483
      },
      {
       "w": "Karena",
-      "start": 2.48,
-      "end": 3.571
+      "start": 2.483,
+      "end": 4.672
      },
      {
       "w": "a",
-      "start": 3.571,
-      "end": 3.786
+      "start": 4.672,
+      "end": 4.886
      },
      {
       "w": "sama",
-      "start": 3.786,
-      "end": 4.217
+      "start": 4.886,
+      "end": 5.315
      },
      {
       "w": "dengan",
-      "start": 4.217,
-      "end": 4.849
+      "start": 5.315,
+      "end": 7.046
      },
      {
       "w": "b,",
-      "start": 4.849,
-      "end": 5.064
+      "start": 7.046,
+      "end": 7.26
      },
      {
       "w": "maka",
-      "start": 5.064,
-      "end": 5.495
+      "start": 7.26,
+      "end": 7.689
      },
      {
       "w": "dua",
-      "start": 5.495,
-      "end": 5.71
+      "start": 7.689,
+      "end": 7.903
      },
      {
       "w": "b",
-      "start": 5.71,
-      "end": 5.925
+      "start": 7.903,
+      "end": 8.118
      },
      {
       "w": "sama",
-      "start": 5.925,
-      "end": 6.502
+      "start": 8.118,
+      "end": 8.701
      },
      {
       "w": "dengan",
-      "start": 6.502,
-      "end": 6.932
+      "start": 8.701,
+      "end": 9.129
      },
      {
       "w": "b.",
-      "start": 6.932,
-      "end": 7.436
+      "start": 9.129,
+      "end": 10.732
      },
      {
       "w": "Jadi,",
-      "start": 7.436,
-      "end": 8.025
+      "start": 10.732,
+      "end": 11.322
      },
      {
       "w": "dua",
-      "start": 8.025,
-      "end": 8.24
+      "start": 11.322,
+      "end": 11.536
      },
      {
       "w": "sama",
-      "start": 8.24,
-      "end": 8.67
+      "start": 11.536,
+      "end": 11.965
      },
      {
       "w": "dengan",
-      "start": 8.67,
-      "end": 9.101
+      "start": 11.965,
+      "end": 12.393
      },
      {
       "w": "satu!",
-      "start": 9.101,
-      "end": 9.718
+      "start": 12.393,
+      "end": 13.009
      }
     ]
    }
@@ -503,7 +503,7 @@
   {
    "id": "jawaban",
    "type": "equation",
-   "durasi": 12.2,
+   "durasi": 14.4,
    "bg": "navy",
    "transisi": "iris",
    "narasi": "Karena a sama dengan b, a min b itu nol. Jadi langkah coret tadi sama saja dengan membagi dengan nol. Dan membagi dengan nol itu dilarang.",
@@ -517,22 +517,22 @@
       "tex": "a = b \\;\\Rightarrow\\; a - b = \\g{0}",
       "kata": "nol.",
       "kataKe": 1,
-      "at": 3.6
+      "at": 3.64
      },
      {
       "tex": "(a+b)\\cdot \\g{0} = b \\cdot \\g{0}",
       "kata": "coret",
-      "at": 4.92
+      "at": 6.22
      },
      {
       "tex": "\\text{coret} = \\div\\, \\g{0}",
       "kata": "membagi",
-      "at": 6.86
+      "at": 7.94
      },
      {
       "tex": "\\g{\\div\\, 0 \\text{ dilarang!}}",
       "kata": "dilarang.",
-      "at": 10.26
+      "at": 12.45
      }
     ]
    },
@@ -550,7 +550,7 @@
    },
    "vo": {
     "file": "audio/pindah-ruas-part1/5-jawaban.mp3",
-    "durasi": 10.841,
+    "durasi": 13.035,
     "words": [
      {
       "w": "Karena",
@@ -560,127 +560,127 @@
      {
       "w": "a",
       "start": 0.742,
-      "end": 0.936
+      "end": 0.935
      },
      {
       "w": "sama",
-      "start": 0.936,
-      "end": 1.324
+      "start": 0.935,
+      "end": 1.323
      },
      {
       "w": "dengan",
-      "start": 1.324,
-      "end": 1.712
+      "start": 1.323,
+      "end": 1.711
      },
      {
       "w": "b,",
-      "start": 1.712,
-      "end": 2.237
+      "start": 1.711,
+      "end": 2.235
      },
      {
       "w": "a",
-      "start": 2.237,
-      "end": 2.431
+      "start": 2.235,
+      "end": 2.428
      },
      {
       "w": "min",
-      "start": 2.431,
-      "end": 2.625
+      "start": 2.428,
+      "end": 2.622
      },
      {
       "w": "b",
-      "start": 2.625,
-      "end": 2.819
+      "start": 2.622,
+      "end": 2.816
      },
      {
       "w": "itu",
-      "start": 2.819,
-      "end": 3.396
+      "start": 2.816,
+      "end": 3.394
      },
      {
       "w": "nol.",
-      "start": 3.396,
-      "end": 3.59
+      "start": 3.394,
+      "end": 3.587
      },
      {
       "w": "Jadi",
-      "start": 3.59,
-      "end": 4.336
+      "start": 3.587,
+      "end": 5.432
      },
      {
       "w": "langkah",
-      "start": 4.336,
-      "end": 4.724
+      "start": 5.432,
+      "end": 5.82
      },
      {
       "w": "coret",
-      "start": 4.724,
-      "end": 5.112
+      "start": 5.82,
+      "end": 6.207
      },
      {
       "w": "tadi",
-      "start": 5.112,
-      "end": 5.5
+      "start": 6.207,
+      "end": 6.595
      },
      {
       "w": "sama",
-      "start": 5.5,
-      "end": 5.888
+      "start": 6.595,
+      "end": 6.983
      },
      {
       "w": "saja",
-      "start": 5.888,
-      "end": 6.276
+      "start": 6.983,
+      "end": 7.37
      },
      {
       "w": "dengan",
-      "start": 6.276,
-      "end": 6.664
+      "start": 7.37,
+      "end": 7.758
      },
      {
       "w": "membagi",
-      "start": 6.664,
-      "end": 7.246
+      "start": 7.758,
+      "end": 8.339
      },
      {
       "w": "dengan",
-      "start": 7.246,
-      "end": 7.634
+      "start": 8.339,
+      "end": 8.727
      },
      {
       "w": "nol.",
-      "start": 7.634,
-      "end": 8.129
+      "start": 8.727,
+      "end": 9.226
      },
      {
       "w": "Dan",
-      "start": 8.129,
-      "end": 8.323
+      "start": 9.226,
+      "end": 10.52
      },
      {
       "w": "membagi",
-      "start": 8.323,
-      "end": 8.905
+      "start": 10.52,
+      "end": 11.101
      },
      {
       "w": "dengan",
-      "start": 8.905,
-      "end": 9.293
+      "start": 11.101,
+      "end": 11.489
      },
      {
       "w": "nol",
-      "start": 9.293,
-      "end": 9.487
+      "start": 11.489,
+      "end": 11.683
      },
      {
       "w": "itu",
-      "start": 9.487,
-      "end": 10.057
+      "start": 11.683,
+      "end": 12.252
      },
      {
       "w": "dilarang.",
-      "start": 10.057,
-      "end": 10.841
+      "start": 12.252,
+      "end": 13.035
      }
     ]
    }
@@ -688,7 +688,7 @@
   {
    "id": "aturan",
    "type": "equation",
-   "durasi": 9.0,
+   "durasi": 10.2,
    "bg": "navy",
    "transisi": "iris",
    "narasi": "Inilah hukum pembatalan. Mencoret atau memindah ruas perkalian, hanya boleh kalau angkanya bukan nol.",
@@ -701,12 +701,12 @@
      {
       "tex": "a \\cdot c = b \\cdot c",
       "kata": "hukum",
-      "at": 1.15
+      "at": 1.0
      },
      {
       "tex": "\\Rightarrow\\; a = b \\quad \\g{\\text{jika } c \\neq 0}",
       "kata": "hanya",
-      "at": 5.42
+      "at": 6.5
      }
     ]
    },
@@ -723,77 +723,77 @@
    },
    "vo": {
     "file": "audio/pindah-ruas-part1/6-aturan.mp3",
-    "durasi": 7.706,
+    "durasi": 8.829,
     "words": [
      {
       "w": "Inilah",
       "start": 0.0,
-      "end": 0.95
+      "end": 0.951
      },
      {
       "w": "hukum",
-      "start": 0.95,
-      "end": 1.334
+      "start": 0.951,
+      "end": 1.335
      },
      {
       "w": "pembatalan.",
-      "start": 1.334,
-      "end": 2.505
+      "start": 1.335,
+      "end": 3.607
      },
      {
       "w": "Mencoret",
-      "start": 2.505,
-      "end": 3.339
+      "start": 3.607,
+      "end": 4.442
      },
      {
       "w": "atau",
-      "start": 3.339,
-      "end": 3.722
+      "start": 4.442,
+      "end": 4.826
      },
      {
       "w": "memindah",
-      "start": 3.722,
-      "end": 4.298
+      "start": 4.826,
+      "end": 5.403
      },
      {
       "w": "ruas",
-      "start": 4.298,
-      "end": 4.49
+      "start": 5.403,
+      "end": 5.595
      },
      {
       "w": "perkalian,",
-      "start": 4.49,
-      "end": 5.223
+      "start": 5.595,
+      "end": 6.343
      },
      {
       "w": "hanya",
-      "start": 5.223,
-      "end": 5.607
+      "start": 6.343,
+      "end": 6.727
      },
      {
       "w": "boleh",
-      "start": 5.607,
-      "end": 5.991
+      "start": 6.727,
+      "end": 7.112
      },
      {
       "w": "kalau",
-      "start": 5.991,
-      "end": 6.375
+      "start": 7.112,
+      "end": 7.496
      },
      {
       "w": "angkanya",
-      "start": 6.375,
-      "end": 6.95
+      "start": 7.496,
+      "end": 8.073
      },
      {
       "w": "bukan",
-      "start": 6.95,
-      "end": 7.334
+      "start": 8.073,
+      "end": 8.457
      },
      {
       "w": "nol.",
-      "start": 7.334,
-      "end": 7.706
+      "start": 8.457,
+      "end": 8.829
      }
     ]
    }
