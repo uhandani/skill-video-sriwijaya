@@ -152,7 +152,13 @@ Pastikan disebut sebagai **bukti palsu** di video dan caption.
 2. **Durasi 30–45 detik.** Lebih pendek → lebih banyak yang menonton sampai habis dan mengulang.
 3. **Akhiri dengan pertanyaan/jebakan** ("benar atau salah?", "kamu sampai level berapa?") → komentar naik.
 4. **Buat seri** dengan nomor part di layar & caption → orang follow untuk lanjutannya.
-5. **Pelajari konten yang 16 ribu view**: topik, hook, durasi, jam posting. Ulangi polanya.
+5. **Pola dari video terbaik (Lambang Fisika Part 1 "Velocity", ±1.600 view):** hook menumpang kata yang
+   sedang ramai di TikTok ("velocity" = efek edit), dibuka dengan membantah anggapan ("bukan cuma efek edit"),
+   lalu memberi fakta pendek yang bikin "ohh". Terapkan di seri ini:
+   - Hook relatable/tren: "POV: guru bilang 'pindah ruas ganti tanda' tapi nggak bilang kenapa" ·
+     "Bukan sulap, bukan sihir: + jadi − itu ada alasannya".
+   - Kalimat pembuka **membantah** sesuatu yang sudah dikenal ("pindah ruas itu sebenarnya nggak ada").
+   - Satu "ohh moment" jelas per video (timbangan diambil dari dua sisi; a − b = 0).
 6. **Konsisten jam posting** (mis. 18.00–20.00, saat siswa pulang sekolah/belajar) dan rutin 3–4x/minggu.
 7. **Balas komentar dengan video** (fitur reply-with-video TikTok/IG) → konten baru tanpa riset dari nol.
 8. Unggah ke **TikTok, Reels, dan YouTube Shorts** sekaligus; caption pendek, 3–5 hashtag relevan
