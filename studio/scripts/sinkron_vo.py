@@ -93,14 +93,17 @@ def norm(w: str) -> str:
 def pasang_isyarat(sc, words):
     props = sc.get("props", {})
     # daftar & ketik (adegan "layar") menyimpan barisnya satu tingkat lebih dalam
-    for d in (props, sc.get("ilustrasi") or {}, props.get("daftar") or {}, props.get("ketik") or {}):
-        _pasang(sc, d, words)
+    for d in (props, sc.get("ilustrasi") or {}, props.get("daftar"), props.get("ketik")):
+        if isinstance(d, dict):
+            _pasang(sc, d, words)
 
 
 def _pasang(sc, props, words):
     lead = VO_LEAD / FPS
-    for key in ("items", "langkah", "points", "curves", "elemen", "label", "momen", "varian", "klip", "chip", "baris", "balasan"):
+    for key in ("items", "langkah", "points", "curves", "elemen", "label", "momen", "varian", "klip", "chip", "baris", "balasan", "sorot", "kartu", "tag", "pengingat"):
         daftar = props.get(key)
+        if isinstance(daftar, dict):  # satu elemen (mis. "pengingat")
+            daftar = [daftar]
         if not isinstance(daftar, list):
             continue
         for el in daftar:
@@ -120,7 +123,8 @@ def _pasang(sc, props, words):
 def main(path: str):
     p = Path(path)
     sb = json.loads(p.read_text())
-    root = p.resolve().parents[2]  # studio/
+    # studio/ = folder terdekat yang punya package.json (storyboard bisa di src/storyboards/ atau src/bauhaus/storyboards/)
+    root = next(d for d in p.resolve().parents if (d / "package.json").exists())
     stem = p.stem
     n = len(sb["scenes"])
     for i, sc in enumerate(sb["scenes"], 1):

@@ -57,7 +57,7 @@ Skill Claude Code per pilar: `video-ruang-hitung` (inti), `video-ruang-semesta`,
 | LambangFisikaPart2 | P Itu Daya atau Tekanan? (Huruf Kembar) | Ruang Semesta | Besaran & satuan | Selesai + VO |
 | LambangFisikaPart3 | Arus Listrik Kok I, Bukan C? | Ruang Semesta | SMP 9/SMA 12 — Listrik dinamis | Selesai + VO |
 | LambangFisikaPart4 | F = m·a Itu Singkatan! | Ruang Semesta | SMP 8/SMA 10 — Hukum Newton, Usaha & Energi | Selesai + VO |
-| LiveWallpaperUD | Wallpaper Laptopku Hidup! (tutorial, gaya Bauhaus) | Di balik layar | — | Video tanpa VO (kredit ElevenLabs habis) |
+| LiveWallpaperUD | Wallpaper Laptopku Hidup! (tutorial, gaya Bauhaus) | Di balik layar | — | Selesai + VO |
 
 ### Seri "Kode Rahasia Lambang Fisika" (urutan posting)
 
