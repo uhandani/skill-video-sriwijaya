@@ -288,6 +288,32 @@ describe("diagnostik", () => {
     expect(s2).toMatchObject({ soalId: h.berikut!.soalId, nomor: 2 });
   });
 
+  it("putus setelah rekam (simpanSesi gagal) → kirim ulang lalu jawab berikut.soalId tetap diterima", async () => {
+    const g = gudangMemori();
+    let jam = AWAL, n = 0, putus = false;
+    const rapuh = { ...g, simpanSesi: async (...a: Parameters<typeof g.simpanSesi>) => {
+      if (putus) { putus = false; throw new Error("sinyal putus"); }
+      return g.simpanSesi(...a);
+    } };
+    const inti = buatInti(rapuh, { sekarang: () => jam, acak: () => 0.3, idBaru: () => `id-${++n}` });
+    const kunciDari = async (id: string) => {
+      const s = (await g.ambilSoal(id))!;
+      return teksJawaban(buatSoal(SEMUA_TEMPLAT.find((t) => t.id === s.templatId)!, s.seed).kunci);
+    };
+    const s1 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    jam += 3000;
+    putus = true;
+    await expect(inti.jawab(SISWA, s1.soalId, { teks: await kunciDari(s1.soalId) }, 5)).rejects.toThrow("sinyal putus");
+    const h1 = hasil(await inti.jawab(SISWA, s1.soalId, { teks: "apa saja" }, 5)); // kirim ulang
+    expect(h1.berikut).not.toBeNull();
+    jam += 3000;
+    const h2 = hasil(await inti.jawab(SISWA, h1.berikut!.soalId, { teks: await kunciDari(h1.berikut!.soalId) }, 5));
+    expect(h2.status).toBe("benar");
+    // sesi maju dua langkah: dibuka lagi → soal berikut dari h2, nomor 3
+    const s3 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    expect(s3).toMatchObject({ soalId: h2.berikut!.soalId, nomor: 3 });
+  });
+
   it("jalur tak dikenal / tanpa templat", async () => {
     const { inti } = siapkan();
     expect(await inti.diagnostikMulai(SISWA, "J99")).toEqual({ galat: "simpul-tak-dikenal" });

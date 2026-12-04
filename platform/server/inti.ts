@@ -101,6 +101,20 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     return { soalId: id, teks: soal.teks, simpul };
   }
 
+  /**
+   * Pulihkan state sesi diagnostik bila jawaban soal tertundanya sudah direkam tetapi state belum disimpan
+   * (mis. putus di antara `rekam` dan `simpanSesi`). Dipakai `jawab` & `diagnostikMulai`. null = sesi kini selesai.
+   */
+  async function pulihkan(siswaId: string, jalur: string, sesiId: string, st: StateDiag): Promise<StateDiag | null> {
+    const tunda = await g.ambilSoal(st.soalId);
+    if (!tunda?.hasil) return st;
+    catat(st.sesi, tunda.simpul, tunda.hasil.status === "benar");
+    const lanjut = tunda.hasil.berikut;
+    const baru: StateDiag = lanjut ? { ...st, soalId: lanjut.soalId, nomor: st.nomor + 1 } : st;
+    await g.simpanSesi(sesiId, siswaId, jalur, tulisState(baru), !lanjut);
+    return lanjut ? baru : null;
+  }
+
   async function soalBaru(siswa: Siswa, simpul: string, mode: "latihan" | "langkah"): Promise<SoalTampil | Galat> {
     if (!siswaSah(siswa)) return { galat: "bukan-siswa" };
     if (!infoSimpul(simpul) || !templatSimpul(simpul).length) return { galat: "simpul-tak-dikenal" };
@@ -154,7 +168,8 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
       remedi = n.cek.status === "pola" && perluRemedi(profil).some((x) => x.polaId === polaId);
     } else {
       const muat = await g.sesi(siswa.id, info.jalur);
-      const st = muat && muat.id === s.sesiId ? bacaState(muat.state) : null;
+      let st = muat && muat.id === s.sesiId ? bacaState(muat.state) : null;
+      if (muat && st && st.soalId !== s.id) st = await pulihkan(siswa.id, info.jalur, muat.id, st);
       if (!muat || !st || st.soalId !== s.id) return { galat: "kedaluwarsa" }; // soal dari sesi lama
       catat(st.sesi, s.simpul, benar);
       const next = simpulBerikut(st.sesi);
@@ -193,34 +208,20 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     if (!daftar.length || daftar.some((x) => !templatSimpul(x.id).length)) return { galat: "simpul-tak-dikenal" };
 
     const muat = await g.sesi(siswa.id, jalur);
-    let st = muat ? bacaState(muat.state) : null;
+    const awal = muat ? bacaState(muat.state) : null;
+    if (muat && !awal) await g.simpanSesi(muat.id, siswa.id, jalur, muat.state, true); // state rusak → tutup
+    const st = muat && awal ? await pulihkan(siswa.id, jalur, muat.id, awal) : null;
     if (muat && st) {
-      let tunda = await g.ambilSoal(st.soalId);
-      // Pulihkan: jawaban sudah direkam tetapi state sesi belum maju (mis. putus di antara keduanya).
-      if (tunda?.hasil) {
-        catat(st.sesi, tunda.simpul, tunda.hasil.status === "benar");
-        const lanjut = tunda.hasil.berikut;
-        if (lanjut) {
-          st = { ...st, soalId: lanjut.soalId, nomor: st.nomor + 1 };
-          await g.simpanSesi(muat.id, siswa.id, jalur, tulisState(st), false);
-          tunda = await g.ambilSoal(lanjut.soalId);
-        } else {
-          await g.simpanSesi(muat.id, siswa.id, jalur, tulisState(st), true);
-          st = null;
-        }
-      }
-      if (st) {
-        if (tunda && !tunda.hasil && sekarang() - tunda.dibuat <= KEDALUWARSA_MS)
-          return { soalId: tunda.id, teks: soalDari(tunda).teks, simpul: tunda.simpul, nomor: st.nomor };
-        const simpul = simpulBerikut(st.sesi);
-        if (simpul) {
-          const soal = await terbitkan(siswa.id, simpul, "diagnostik", muat.id);
-          await g.simpanSesi(muat.id, siswa.id, jalur, tulisState({ ...st, soalId: soal.soalId }), false);
-          return { ...soal, nomor: st.nomor };
-        }
+      const tunda = await g.ambilSoal(st.soalId);
+      if (tunda && !tunda.hasil && sekarang() - tunda.dibuat <= KEDALUWARSA_MS)
+        return { soalId: tunda.id, teks: soalDari(tunda).teks, simpul: tunda.simpul, nomor: st.nomor };
+      const simpul = simpulBerikut(st.sesi);
+      if (simpul) {
+        const soal = await terbitkan(siswa.id, simpul, "diagnostik", muat.id);
+        await g.simpanSesi(muat.id, siswa.id, jalur, tulisState({ ...st, soalId: soal.soalId }), false);
+        return { ...soal, nomor: st.nomor };
       }
     }
-    if (muat && !st) await g.simpanSesi(muat.id, siswa.id, jalur, muat.state, true); // state rusak/selesai → tutup
 
     const id = idBaru();
     const sesi = mulaiDiagnostik(PETA, [jalur], JENJANG_DIAGNOSTIK);
