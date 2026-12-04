@@ -1,0 +1,239 @@
+// Logika inti server: buat soal, nilai jawaban, hadiah, diagnostik. Murni (tanpa Node built-in): aman untuk browser & Deno.
+// Kunci jawaban tidak pernah keluar dari modul ini: HP hanya menerima {soalId, teks, simpul}.
+import petaJson from "../konten/peta.json";
+import polaJson from "../konten/pola-salah.json";
+import { POLA_LANGKAH } from "../konten/pola-langkah";
+import { SEMUA_TEMPLAT } from "../konten/templat";
+import { cekJawaban, type HasilCek } from "../src/cek";
+import { catat, mulaiDiagnostik, ringkasan, simpulBerikut, type SesiDiagnostik } from "../src/diagnostik";
+import { bacaPersamaan, cekLangkah } from "../src/langkah";
+import { simpulJalur, type Peta, type Simpul, type Status } from "../src/peta";
+import { catatHasil, perluRemedi, profilBaru } from "../src/profil";
+import { buatSoal, type Soal, type Templat } from "../src/templat";
+import type { Dompet, Gudang, ModeSoal, SoalAktif, SumberStatus } from "./gudang";
+import { apiObor, hitungHadiah, type Hadiah, type Material } from "./hadiah";
+import { persamaanSoal, sudahLancar, type CatatanLatihan } from "./latihan";
+import { tanggalWIB } from "./tanggal";
+
+export type HasilJawab = {
+  status: HasilCek["status"]; polaId: string | null; umpan: { sebut: string; tunjukkan: string } | null;
+  jatuhDi: number | null; hadiah: Hadiah; dompet: Dompet; lancar: boolean; remedi: boolean;
+  berikut: { soalId: string; teks: string; simpul: string } | null; ringkasan: Record<string, Status> | null;
+};
+export type Galat = { galat: "tidak-ada" | "bukan-milikmu" | "kedaluwarsa" | "terlalu-cepat" | "bukan-siswa" | "simpul-tak-dikenal" };
+type Siswa = { id: string; kelasId: string };
+type SoalTampil = { soalId: string; teks: string; simpul: string };
+
+const KEDALUWARSA_MS = 30 * 60_000;
+const JEDA_MS = 2_000;
+const SEED_MAKS = 2_000_000_000;
+const JENJANG_DIAGNOSTIK = "SMA"; // sama dengan web saat ini
+const MAKS_TEKS = 500, MAKS_LANGKAH = 20;
+
+const PETA = petaJson as Peta;
+const POLA = new Map((polaJson as { id: string; sebut: string; tunjukkan: string }[]).map((p) => [p.id, p]));
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const templatSimpul = (simpul: string): Templat<any>[] => SEMUA_TEMPLAT.filter((t) => t.simpul === simpul);
+const infoSimpul = (id: string): Simpul | undefined => PETA.simpul.find((s) => s.id === id);
+const umpanPola = (id: string | null) => {
+  const p = id ? POLA.get(id) : undefined;
+  return p ? { sebut: p.sebut, tunjukkan: p.tunjukkan } : null;
+};
+const siswaSah = (s: Siswa) => !!s.id && !!s.kelasId;
+const hadiahNol = (): Hadiah => ({ xp: 0, bintang: 0, material: {} });
+
+function acakBawaan(): number {
+  const a = new Uint32Array(1);
+  globalThis.crypto.getRandomValues(a);
+  return a[0] / 2 ** 32;
+}
+
+/** Soal lengkap (dengan kunci) dibangun ulang dari templatId + seed. Hanya dipakai di server. */
+function soalDari(s: Pick<SoalAktif, "templatId" | "seed">): Soal {
+  const t = SEMUA_TEMPLAT.find((x) => x.id === s.templatId);
+  if (!t) throw new Error(`templat tak dikenal: ${s.templatId}`);
+  return buatSoal(t, s.seed);
+}
+
+/** Nilai isian: langkah (bila ada & soal berupa persamaan) atau jawaban langsung. */
+function nilai(soal: Soal, isi: { teks?: string; langkah?: string[] }, bolehLangkah: boolean) {
+  const langkah = (isi.langkah ?? []).slice(0, MAKS_LANGKAH).map((x) => String(x).slice(0, MAKS_TEKS).trim().replace(/−/g, "-")).filter(Boolean);
+  const awal = bolehLangkah && langkah.length ? persamaanSoal(soal.teks) : null;
+  if (awal && bacaPersamaan(awal)) {
+    const r = cekLangkah(awal, langkah, "x", POLA_LANGKAH);
+    const cek: HasilCek = r.benar ? { status: "benar" } : r.polaId ? { status: "pola", polaId: r.polaId } : { status: "tak-dikenal" };
+    return { cek, jatuhDi: r.jatuhDi ?? null, langkah: true, teks: langkah.join("\n") };
+  }
+  const teks = String(isi.teks ?? "").slice(0, MAKS_TEKS);
+  return { cek: cekJawaban(soal, teks), jatuhDi: null, langkah: false, teks };
+}
+
+function tambahDompet(d: Dompet, h: Hadiah, hariIni: string): Dompet {
+  const baru = { ...d, xp: d.xp + h.xp, bintang: d.bintang + h.bintang };
+  for (const [m, n] of Object.entries(h.material) as [Material, number][]) baru[m] += n;
+  const obor = apiObor({ nilai: d.apiObor, terakhir: d.terakhirBelajar }, hariIni);
+  return { ...baru, apiObor: obor.nilai, terakhirBelajar: obor.terakhir };
+}
+
+// --- State sesi diagnostik (disimpan sebagai JSON: Set → array) ---
+type StateDiag = { versi: 1; sesi: SesiDiagnostik; nomor: number; soalId: string };
+const tulisState = (st: StateDiag) => ({ ...st, sesi: { ...st.sesi, tersirat: [...st.sesi.tersirat] } });
+function bacaState(x: unknown): StateDiag | null {
+  const s = x as { versi?: number; nomor?: number; soalId?: string; sesi?: { antre?: unknown; tersirat?: unknown } } | null;
+  if (!s || s.versi !== 1 || typeof s.nomor !== "number" || typeof s.soalId !== "string") return null;
+  if (!s.sesi || !Array.isArray(s.sesi.antre) || !Array.isArray(s.sesi.tersirat)) return null;
+  const sesi = structuredClone(s.sesi) as unknown as SesiDiagnostik & { tersirat: string[] };
+  return { versi: 1, nomor: s.nomor, soalId: s.soalId, sesi: { ...sesi, tersirat: new Set(sesi.tersirat) } };
+}
+
+export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () => number; idBaru?: () => string } = {}) {
+  const sekarang = opsi.sekarang ?? (() => Date.now());
+  const acak = opsi.acak ?? acakBawaan;
+  const idBaru = opsi.idBaru ?? (() => globalThis.crypto.randomUUID());
+
+  /** Buat & simpan soal aktif baru untuk simpul (sudah dipastikan punya templat). */
+  async function terbitkan(siswaId: string, simpul: string, mode: ModeSoal, sesiId: string | null): Promise<SoalTampil> {
+    const ts = templatSimpul(simpul);
+    const seed = Math.floor(acak() * SEED_MAKS) + 1;
+    const soal = buatSoal(ts[seed % ts.length], seed);
+    const id = idBaru();
+    await g.simpanSoal({ id, siswaId, templatId: soal.templatId, seed, simpul, mode, sesiId, dibuat: sekarang(), hasil: null });
+    return { soalId: id, teks: soal.teks, simpul };
+  }
+
+  async function soalBaru(siswa: Siswa, simpul: string, mode: "latihan" | "langkah"): Promise<SoalTampil | Galat> {
+    if (!siswaSah(siswa)) return { galat: "bukan-siswa" };
+    if (!infoSimpul(simpul) || !templatSimpul(simpul).length) return { galat: "simpul-tak-dikenal" };
+    return terbitkan(siswa.id, simpul, mode === "langkah" ? "langkah" : "latihan", null);
+  }
+
+  async function jawab(siswa: Siswa, soalId: string, isi: { teks?: string; langkah?: string[] }, detik: number): Promise<HasilJawab | Galat> {
+    if (!siswaSah(siswa)) return { galat: "bukan-siswa" };
+    const s = await g.ambilSoal(soalId);
+    if (!s) return { galat: "tidak-ada" };
+    if (s.siswaId !== siswa.id) return { galat: "bukan-milikmu" };
+    if (s.hasil) return s.hasil; // kirim ulang → hasil tersimpan, tanpa hadiah ganda
+    const kini = sekarang();
+    if (kini - s.dibuat > KEDALUWARSA_MS) return { galat: "kedaluwarsa" };
+    const akhir = await g.jawabanTerakhir(siswa.id);
+    if (akhir !== null && kini - akhir < JEDA_MS) return { galat: "terlalu-cepat" };
+
+    const info = infoSimpul(s.simpul);
+    if (!info) return { galat: "simpul-tak-dikenal" };
+    const soal = soalDari(s);
+    const diagnostik = s.mode === "diagnostik";
+    const n = nilai(soal, isi, !diagnostik);
+    const benar = n.cek.status === "benar";
+    const polaId = n.cek.polaId ?? null;
+    const dompetLama = await g.dompet(siswa.id);
+    const dasar = { status: n.cek.status, polaId, umpan: umpanPola(polaId), jatuhDi: n.jatuhDi, berikut: null, ringkasan: null };
+
+    // Latihan: tak terbaca tidak disimpan; soal tetap terbuka supaya penulisan bisa diperbaiki (seperti web).
+    if (!diagnostik && n.cek.status === "tak-terbaca")
+      return { ...dasar, hadiah: hadiahNol(), dompet: dompetLama, lancar: false, remedi: false };
+
+    const lama = Math.round((kini - s.dibuat) / 100) / 10;
+    const dtk = Number.isFinite(detik) ? Math.min(Math.max(0, Math.round(detik * 10) / 10), lama) : lama;
+    let belajarDariSalah = false, lancar = false, lancarBaru = false, remedi = false;
+    let berikut: SoalTampil | null = null, ringkas: Record<string, Status> | null = null;
+    const status: { simpul: string; status: Status; sumber: SumberStatus }[] = [];
+    let sesiDiag: { id: string; st: StateDiag } | null = null;
+
+    if (!diagnostik) {
+      const riwayat = await g.riwayatSimpul(siswa.id, s.simpul, 9);
+      const semua: CatatanLatihan[] = [...riwayat, { benar, detik: dtk, polaId }]
+        .map((r) => ({ simpul: s.simpul, benar: r.benar, detik: r.detik, polaId: r.polaId ?? undefined }));
+      belajarDariSalah = benar && riwayat.length > 0 && riwayat[riwayat.length - 1].polaId !== null;
+      lancar = benar && sudahLancar(semua, s.simpul, info.targetDetik);
+      if (lancar) {
+        lancarBaru = (await g.statusSimpul(siswa.id, s.simpul)) !== "kuasai";
+        status.push({ simpul: s.simpul, status: "kuasai", sumber: "latihan" });
+      }
+      const profil = semua.reduce((p, r, i) =>
+        catatHasil(p, s.simpul, r.polaId ? { status: "pola", polaId: r.polaId } : { status: r.benar ? "benar" : "tak-dikenal" }, i), profilBaru());
+      remedi = n.cek.status === "pola" && perluRemedi(profil).some((x) => x.polaId === polaId);
+    } else {
+      const muat = await g.sesi(siswa.id, info.jalur);
+      const st = muat && muat.id === s.sesiId ? bacaState(muat.state) : null;
+      if (!muat || !st || st.soalId !== s.id) return { galat: "kedaluwarsa" }; // soal dari sesi lama
+      catat(st.sesi, s.simpul, benar);
+      const next = simpulBerikut(st.sesi);
+      if (next) {
+        berikut = await terbitkan(siswa.id, next, "diagnostik", muat.id);
+        st.soalId = berikut.soalId;
+        st.nomor += 1;
+      } else {
+        ringkas = ringkasan(st.sesi).status;
+        for (const [simpul, x] of Object.entries(ringkas)) status.push({ simpul, status: x, sumber: "diagnostik" });
+      }
+      sesiDiag = { id: muat.id, st };
+    }
+
+    const hadiah = hitungHadiah({ status: n.cek.status, tingkat: templatTingkat(s.templatId), jalur: info.jalur, belajarDariSalah, lancarBaru });
+    const hasil: HasilJawab = {
+      ...dasar, hadiah, dompet: tambahDompet(dompetLama, hadiah, tanggalWIB(kini)), lancar, remedi, berikut, ringkasan: ringkas,
+    };
+    const mode: ModeSoal = diagnostik ? "diagnostik" : n.langkah ? "langkah" : "latihan";
+    const r = await g.rekam({
+      soalId: s.id, siswaId: siswa.id, kelasId: siswa.kelasId, hasil, dompetBaru: hasil.dompet, status,
+      baris: {
+        siswaId: siswa.id, kelasId: siswa.kelasId, mode, simpul: s.simpul, templatId: s.templatId, seed: s.seed,
+        teksJawaban: n.teks, status: n.cek.status, polaId, detik: dtk, dibuat: new Date(kini).toISOString(),
+      },
+    });
+    if (r === "sudah-dijawab") return (await g.ambilSoal(s.id))?.hasil ?? { galat: "tidak-ada" }; // kalah balapan
+    if (sesiDiag) await g.simpanSesi(sesiDiag.id, siswa.id, info.jalur, tulisState(sesiDiag.st), !berikut);
+    return hasil;
+  }
+
+  /** Mulai Tes Pondasi satu jalur; bila ada sesi terbuka, lanjutkan sesi itu. */
+  async function diagnostikMulai(siswa: Siswa, jalur: string): Promise<(SoalTampil & { nomor: number }) | Galat> {
+    if (!siswaSah(siswa)) return { galat: "bukan-siswa" };
+    const daftar = simpulJalur(PETA, jalur);
+    if (!daftar.length || daftar.some((x) => !templatSimpul(x.id).length)) return { galat: "simpul-tak-dikenal" };
+
+    const muat = await g.sesi(siswa.id, jalur);
+    let st = muat ? bacaState(muat.state) : null;
+    if (muat && st) {
+      let tunda = await g.ambilSoal(st.soalId);
+      // Pulihkan: jawaban sudah direkam tetapi state sesi belum maju (mis. putus di antara keduanya).
+      if (tunda?.hasil) {
+        catat(st.sesi, tunda.simpul, tunda.hasil.status === "benar");
+        const lanjut = tunda.hasil.berikut;
+        if (lanjut) {
+          st = { ...st, soalId: lanjut.soalId, nomor: st.nomor + 1 };
+          await g.simpanSesi(muat.id, siswa.id, jalur, tulisState(st), false);
+          tunda = await g.ambilSoal(lanjut.soalId);
+        } else {
+          await g.simpanSesi(muat.id, siswa.id, jalur, tulisState(st), true);
+          st = null;
+        }
+      }
+      if (st) {
+        if (tunda && !tunda.hasil && sekarang() - tunda.dibuat <= KEDALUWARSA_MS)
+          return { soalId: tunda.id, teks: soalDari(tunda).teks, simpul: tunda.simpul, nomor: st.nomor };
+        const simpul = simpulBerikut(st.sesi);
+        if (simpul) {
+          const soal = await terbitkan(siswa.id, simpul, "diagnostik", muat.id);
+          await g.simpanSesi(muat.id, siswa.id, jalur, tulisState({ ...st, soalId: soal.soalId }), false);
+          return { ...soal, nomor: st.nomor };
+        }
+      }
+    }
+    if (muat && !st) await g.simpanSesi(muat.id, siswa.id, jalur, muat.state, true); // state rusak/selesai → tutup
+
+    const id = idBaru();
+    const sesi = mulaiDiagnostik(PETA, [jalur], JENJANG_DIAGNOSTIK);
+    const soal = await terbitkan(siswa.id, simpulBerikut(sesi)!, "diagnostik", id);
+    await g.simpanSesi(id, siswa.id, jalur, tulisState({ versi: 1, sesi, nomor: 1, soalId: soal.soalId }), false);
+    return { ...soal, nomor: 1 };
+  }
+
+  return { soalBaru, jawab, diagnostikMulai };
+}
+
+function templatTingkat(templatId: string): number {
+  const t = SEMUA_TEMPLAT.find((x) => x.id === templatId);
+  if (!t) throw new Error(`templat tak dikenal: ${templatId}`);
+  return t.tingkat;
+}
