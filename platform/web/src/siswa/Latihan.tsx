@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { buatUrutan } from "../urutan";
 import { Link, useParams } from "react-router-dom";
 import { persamaanSoal } from "../../../server/latihan";
 import { useApp } from "../konteks";
@@ -40,6 +41,7 @@ function Latihan() {
   const [sibuk, setSibuk] = useState(false);
   const [pesan, setPesan] = useState("");
   const [galat, setGalat] = useState("");
+  const [urutan] = useState(buatUrutan);
 
   useEffect(() => {
     void data.riwayatSaya().then((r) =>
@@ -47,22 +49,25 @@ function Latihan() {
     ).catch(() => setRiwayat([]));
   }, [data, simpul]);
 
+  // Soal lama dikosongkan dulu (tak bisa dijawab ulang selama soal baru dimuat); jawaban terlambat diabaikan.
   const soalBaru = useCallback(async () => {
     if (!layanan || !info) return;
-    setJawab(""); setLangkah(""); setHasil(null); setTunjuk(false);
+    const tetap = urutan.mulai();
+    setSoal(null); setContoh(null); setJawab(""); setLangkah(""); setHasil(null); setTunjuk(false);
     try {
       const s = await layanan.soalBaru(simpul, "latihan");
-      setSoal(s); setMulai(Date.now());
-      setContoh(contohPola ? await contohPola(s.soalId) : null);
-    } catch (e) { setGalat(pesanGalat(e)); }
-  }, [layanan, info, simpul, contohPola]);
+      const c = contohPola ? await contohPola(s.soalId) : null;
+      if (!tetap()) return;
+      setSoal(s); setContoh(c); setMulai(Date.now());
+    } catch (e) { if (tetap()) setGalat(pesanGalat(e)); }
+  }, [layanan, info, simpul, contohPola, urutan]);
 
-  useEffect(() => { void soalBaru(); }, [soalBaru]);
+  useEffect(() => { void soalBaru(); return () => urutan.batal(); }, [soalBaru, urutan]);
 
   if (!info) return <p>Simpul tidak dikenal. <Link to="/">Kembali</Link></p>;
   if (galat) return <main><p className="galat" role="alert">{galat}</p><p><Link to="/">← Beranda</Link></p></main>;
-  if (!riwayat || !soal) return <p className="redup">Memuat…</p>;
-  const awalPersamaan = simpul.startsWith("J12") ? persamaanSoal(soal.teks) : null;
+  if (!riwayat) return <p className="redup">Memuat…</p>;
+  const awalPersamaan = soal && simpul.startsWith("J12") ? persamaanSoal(soal.teks) : null;
 
   async function periksa(isi: { teks?: string; langkah?: string[] }) {
     if (!layanan || !soal) return;
@@ -107,6 +112,8 @@ function Latihan() {
         <KartuModul simpul={simpul}>
           <button className="tombol emas penuh" onClick={() => { setLihatModul(false); setMulai(Date.now()); }}>Mulai soal</button>
         </KartuModul>
+      ) : !soal ? (
+        <section className="kartu"><p className="redup" data-testid="memuat-soal">Memuat soal…</p></section>
       ) : (
         <section className="kartu">
           <p className="soal" data-testid="soal" data-soal-id={soal.soalId} data-pola-contoh={contoh ?? undefined}>{soal.teks}</p>

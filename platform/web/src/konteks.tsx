@@ -74,7 +74,6 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
         const k = p?.peran === "siswa" ? await data.kelasSaya() : null;
         return p ? { id: p.id, kelasId: k?.id ?? "" } : null;
       });
-      (window as unknown as { __udcationDemo?: unknown }).__udcationDemo = { jumlahJawaban: () => l.jumlahJawaban(), kunci: (id: string) => l.kunci(id) };
       setMentah(l);
     });
     return () => { hidup = false; };

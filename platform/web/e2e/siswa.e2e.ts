@@ -63,7 +63,19 @@ it("alur siswa: masuk → gabung → diagnostik → hasil → latihan dengan fee
   expect(await jumlah()).toBe(sebelum + 1);
 
   // Jawaban benar → hadiah; kepala menampilkan XP & bata baru dari HasilJawab.dompet
+  // Soal baru dimuat saat sinyal putus: soal lama yang sudah dijawab tidak tampil & tidak bisa dijawab ulang.
+  const soalLama = await p.getByTestId("soal").getAttribute("data-soal-id");
+  await p.evaluate(() => { (window as any).__udcationPutus = true; });
   await p.getByRole("button", { name: "Coba soal lain" }).click();
+  await p.getByText("Menunggu sinyal").waitFor();
+  await expect(p.getByTestId("memuat-soal").isVisible()).resolves.toBe(true);
+  await expect(p.getByTestId("soal").count()).resolves.toBe(0);
+  await expect(p.getByLabel("Jawaban").count()).resolves.toBe(0);
+  await p.evaluate(() => { (window as any).__udcationPutus = false; });
+  await p.getByTestId("soal").waitFor({ timeout: 15_000 });
+  expect(await p.getByTestId("soal").getAttribute("data-soal-id")).not.toBe(soalLama);
+  await expect(p.getByLabel("Jawaban").isEnabled()).resolves.toBe(true);
+  expect(await jumlah()).toBe(sebelum + 1);
   const soalId = (await p.getByTestId("soal").getAttribute("data-soal-id"))!;
   const kunci = await p.evaluate((id) => (window as any).__udcationDemo.kunci(id) as Promise<string>, soalId);
   await p.getByLabel("Jawaban").fill(kunci);

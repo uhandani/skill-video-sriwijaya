@@ -22,7 +22,7 @@ export function layananDemo(gudang: GudangMemori, siapa: () => Promise<{ id: str
     return x as Exclude<T, Galat>;
   }
 
-  return {
+  const l: LayananDemo = {
     async soalBaru(simpul, mode) { return hasil(await inti.soalBaru(await siswa(), simpul, mode)); },
     async jawab(soalId, isi, detik) { return hasil(await inti.jawab(await siswa(), soalId, isi, detik)); },
     async diagnostikMulai(jalur) { return hasil(await inti.diagnostikMulai(await siswa(), jalur)); },
@@ -37,4 +37,7 @@ export function layananDemo(gudang: GudangMemori, siapa: () => Promise<{ id: str
     },
     jumlahJawaban() { return terakhir ? gudang.jawabanSiswa(terakhir).length : 0; },
   };
+  // Kait uji E2E demo — hanya di chunk demo ini, tidak di chunk utama produksi.
+  (globalThis as { __udcationDemo?: unknown }).__udcationDemo = { jumlahJawaban: () => l.jumlahJawaban(), kunci: (id: string) => l.kunci(id) };
+  return l;
 }

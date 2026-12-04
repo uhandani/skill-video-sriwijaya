@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { buatUrutan } from "../urutan";
 import { useNavigate, useParams } from "react-router-dom";
 import { useApp } from "../konteks";
 import { JALUR_UJI } from "../konten";
@@ -21,19 +22,23 @@ export default function Diagnostik() {
   const [sibuk, setSibuk] = useState(false);
   const [pesan, setPesan] = useState("");
   const [galat, setGalat] = useState("");
+  const [urutan] = useState(buatUrutan);
 
   const muatSoal = useCallback(async () => {
     if (!layanan) return;
+    const tetap = urutan.mulai();
     try {
-      setSoal(await layanan.diagnostikMulai(jalur));
-      setMulai(Date.now()); setJawab("");
-    } catch (e) { setGalat(pesanGalat(e)); }
-  }, [layanan, jalur]);
+      const s = await layanan.diagnostikMulai(jalur);
+      if (!tetap()) return;
+      setSoal(s); setMulai(Date.now()); setJawab("");
+    } catch (e) { if (tetap()) setGalat(pesanGalat(e)); }
+  }, [layanan, jalur, urutan]);
 
   useEffect(() => {
     if (!(JALUR_UJI as readonly string[]).includes(jalur)) { nav("/"); return; }
     void muatSoal();
-  }, [jalur, nav, muatSoal]);
+    return () => urutan.batal();
+  }, [jalur, nav, muatSoal, urutan]);
 
   if (galat) return <main><p className="galat" role="alert">{galat}</p></main>;
   if (!soal) return <p className="redup">Menyiapkan tes…</p>;
