@@ -9,5 +9,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "test", "konten", "scripts", "server"]
+  "include": ["src", "test", "konten", "scripts", "server"],
+  "exclude": ["server/entriFungsi.ts"]
 }

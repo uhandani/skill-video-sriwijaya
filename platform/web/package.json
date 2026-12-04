@@ -10,7 +10,8 @@
     "test": "vitest run",
     "cek": "tsc --noEmit",
     "e2e": "vite build && vitest run -c vitest.e2e.config.ts",
-    "uji-rls": "bash supabase/uji-lokal.sh"
+    "uji-rls": "bash supabase/uji-lokal.sh",
+    "bundel-fungsi": "node scripts/bundel-fungsi.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
