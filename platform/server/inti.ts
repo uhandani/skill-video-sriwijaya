@@ -22,7 +22,7 @@ export type HasilJawab = {
 };
 export type Galat = { galat: "tidak-ada" | "bukan-milikmu" | "kedaluwarsa" | "terlalu-cepat" | "bukan-siswa" | "simpul-tak-dikenal" };
 type Siswa = { id: string; kelasId: string };
-type SoalTampil = { soalId: string; teks: string; simpul: string };
+export type SoalTampil = { soalId: string; teks: string; simpul: string };
 
 const KEDALUWARSA_MS = 30 * 60_000;
 const JEDA_MS = 2_000;

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useApp } from "../konteks";
-import { JALUR_UJI, infoSimpul, simpulJalur, umpanPola } from "../penilai";
+import { JALUR_UJI, infoSimpul, simpulJalur, umpanPola } from "../konten";
 import { keCsv, polaTerbanyak, takDikenal, waktuPerSimpul } from "../ringkasKelas";
 import type { BarisJawaban, Pengguna, Status } from "../data/tipe";
 import Titik from "../siswa/Titik";

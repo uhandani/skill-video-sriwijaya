@@ -1,22 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { buatKodeKelas, dataMemori } from "../src/data/memori";
-import type { BarisJawaban } from "../src/data/tipe";
+import { gudangMemori } from "../../server/gudangMemori";
+import { dompetKosong } from "../../server/gudang";
+import type { HasilJawab } from "../../server/inti";
 
 const guru = { id: "g1", nama: "Pak Uhan", email: "guru@sekolah.id" };
 const siswa = { id: "s1", nama: "Rina", email: "rina@siswa.id" };
 
 async function siapkan() {
-  const d = dataMemori({ guruDiizinkan: ["guru@sekolah.id"] });
+  const g = gudangMemori();
+  const d = dataMemori({ guruDiizinkan: ["guru@sekolah.id"] }, g);
   d._masukSebagai(guru);
   const k = await d.buatKelas("XI IPA 2");
   d._masukSebagai(siswa);
-  return { d, k };
+  return { d, k, g };
 }
 
-const jwb = (id: string): BarisJawaban => ({
-  id, siswaId: "s1", kelasId: "x", mode: "latihan", simpul: "J07-01", templatId: "T-J07-01-A", seed: 1,
-  teksJawaban: "1/2", status: "benar", polaId: null, detik: 5, dibuat: new Date().toISOString(),
-});
+/** Meniru server: soal aktif lalu rekam atomik (baris jawaban + status). */
+async function rekam(g: ReturnType<typeof gudangMemori>, soalId: string, kelasId: string, status: { simpul: string; status: "kuasai" | "bolong" | "rapuh"; sumber: "latihan" | "diagnostik" }[] = []) {
+  if (!(await g.ambilSoal(soalId))) await g.simpanSoal({ id: soalId, siswaId: "s1", templatId: "T-J07-01-A", seed: 1, simpul: "J07-01", mode: "latihan", sesiId: null, dibuat: Date.now(), hasil: null });
+  return g.rekam({
+    soalId, siswaId: "s1", kelasId, hasil: {} as HasilJawab, dompetBaru: dompetKosong(), status,
+    baris: { siswaId: "s1", kelasId, mode: "latihan", simpul: "J07-01", templatId: "T-J07-01-A", seed: 1, teksJawaban: "1/2", status: "benar", polaId: null, detik: 5, dibuat: new Date().toISOString() },
+  });
+}
 
 describe("dataMemori", () => {
   it("peran dari daftar guru", async () => {
@@ -44,21 +51,21 @@ describe("dataMemori", () => {
     const { d } = await siapkan();
     await expect(d.buatKelas("X")).rejects.toThrow();
   });
-  it("simpanJawaban idempoten per id & guru melihat jawaban kelasnya", async () => {
-    const { d, k } = await siapkan();
+  it("jawaban rekaman server terbaca siswa & guru kelasnya (soal sama tidak dobel)", async () => {
+    const { d, k, g } = await siapkan();
     await d.gabungKelas(k.kode);
-    await d.simpanJawaban({ ...jwb("a"), kelasId: k.id });
-    await d.simpanJawaban({ ...jwb("a"), kelasId: k.id });
+    expect(await rekam(g, "a", k.id)).toBe("ok");
+    expect(await rekam(g, "a", k.id)).toBe("sudah-dijawab");
     expect(await d.riwayatSaya()).toHaveLength(1);
     d._masukSebagai(guru);
     expect(await d.jawabanKelas(k.id)).toHaveLength(1);
     expect((await d.siswaKelas(k.id)).map((s) => s.nama)).toEqual(["Rina"]);
   });
   it("status simpul", async () => {
-    const { d, k } = await siapkan();
+    const { d, k, g } = await siapkan();
     await d.gabungKelas(k.kode);
-    await d.simpanStatus("J07-01", "bolong", "diagnostik");
-    await d.simpanStatus("J07-01", "kuasai", "latihan");
+    await rekam(g, "a", k.id, [{ simpul: "J07-01", status: "bolong", sumber: "diagnostik" }]);
+    await rekam(g, "b", k.id, [{ simpul: "J07-01", status: "kuasai", sumber: "latihan" }]);
     expect(await d.statusSaya()).toEqual({ "J07-01": "kuasai" });
     d._masukSebagai(guru);
     expect(await d.statusKelas(k.id)).toEqual([{ siswaId: "s1", simpul: "J07-01", status: "kuasai" }]);

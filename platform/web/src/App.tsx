@@ -8,15 +8,16 @@ import Hasil from "./siswa/Hasil";
 import Latihan from "./siswa/Latihan";
 import KelasSaya from "./guru/KelasSaya";
 import Dasbor from "./guru/Dasbor";
+import PenjagaSinyal from "./PenjagaSinyal";
 
 function Kepala() {
-  const { pengguna, data, muatUlang, tertunda, demo } = useApp();
+  const { pengguna, data, muatUlang, demo, dompet } = useApp();
   return (
     <header className="kepala">
       <Link to="/" className="logo">Δ <b>UD</b>cation</Link>
       <span className="redup">
         {demo && "Demo · "}
-        {tertunda > 0 && `${tertunda} jawaban menunggu sinyal · `}
+        {dompet && <span className="dompet" data-testid="dompet">⭐ {dompet.xp} XP · 🧱 {dompet.bata} bata · </span>}
         {pengguna && <button className="tombol garis" style={{ padding: "4px 12px", fontSize: ".85rem" }} onClick={async () => { await data.keluar(); await muatUlang(); }}>Keluar</button>}
       </span>
     </header>
@@ -53,6 +54,7 @@ export default function App() {
       <PenyediaApp>
         <Kepala />
         <Rute />
+        <PenjagaSinyal />
       </PenyediaApp>
     </BrowserRouter>
   );

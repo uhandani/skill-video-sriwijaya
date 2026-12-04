@@ -1,12 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { buatAntrean } from "./data/antrean";
+import { gudangMemori, type GudangMemori } from "../../server/gudangMemori";
 import { dataMemori } from "./data/memori";
 import { dataSupabase } from "./data/supabase";
-import type { BarisJawaban, Data, Kelas, Kiriman, Pengguna, Status } from "./data/tipe";
+import { layananServer } from "./data/layananServer";
+import type { Dompet, Layanan, LayananDemo } from "./data/layanan";
+import type { Data, Kelas, Pengguna } from "./data/tipe";
+import { layananBersinyal } from "./sinyal";
 
 export const DEMO_KODE = "KAWUNG7";
 
-function pilihData(): { data: Data | null; demo: boolean } {
+type Pilihan = { data: Data | null; demo: boolean; gudang?: GudangMemori; layanan?: Layanan };
+
+function pilihData(): Pilihan {
   const q = new URLSearchParams(location.search);
   let demo = false;
   try {
@@ -15,44 +20,69 @@ function pilihData(): { data: Data | null; demo: boolean } {
   } catch { demo = q.get("demo") === "1"; }
   if (demo) {
     const sebagaiGuru = q.get("peran") === "guru" || (() => { try { return sessionStorage.getItem("udcation-demo") === "guru"; } catch { return false; } })();
+    const gudang = gudangMemori();
     const d = dataMemori({
       guruDiizinkan: ["guru-demo@udcation.id"],
       kelasAwal: [{ nama: "Kelas Demo", kode: DEMO_KODE, guruId: "demo-guru" }],
-    });
+    }, gudang);
     if (sebagaiGuru) d._masukSebagai({ id: "demo-guru", nama: "Guru Demo", email: "guru-demo@udcation.id" });
-    return { data: d, demo: true };
+    return { data: d, demo: true, gudang };
   }
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
   const kunci = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-  return { data: url && kunci ? dataSupabase(url, kunci) : null, demo: false };
+  if (!url || !kunci) return { data: null, demo: false };
+  const d = dataSupabase(url, kunci);
+  return { data: d, demo: false, layanan: layananServer(url, kunci, () => d.tokenAkses()) };
 }
 
 type Konteks = {
   data: Data; demo: boolean; pengguna: Pengguna | null; kelas: Kelas | null; siap: boolean;
-  muatUlang(): Promise<void>; tertunda: number;
-  kirimJawaban(j: BarisJawaban): Promise<void>;
-  kirimStatus(simpul: string, status: Status, sumber: "diagnostik" | "latihan"): Promise<void>;
-  kirimanTertunda(): Kiriman[];
+  muatUlang(): Promise<void>;
+  /** Layanan server (sudah dibungkus penjaga sinyal); null selama layanan demo dimuat. */
+  layanan: Layanan | null;
+  /** Khusus demo: contoh jawaban pola salah untuk soal ini. */
+  contohPola?: (soalId: string) => Promise<string | null>;
+  dompet: Dompet | null;
+  aturDompet(d: Dompet): void;
 };
 const K = createContext<Konteks | null>(null);
 export const useApp = () => { const k = useContext(K); if (!k) throw new Error("di luar penyedia"); return k; };
 
+const PutusK = createContext(false);
+/** true selama ada panggilan server yang menunggu sinyal. */
+export const usePutus = () => useContext(PutusK);
+
 export function PenyediaApp({ children }: { children: ReactNode }) {
-  const [{ data, demo }] = useState(pilihData);
+  const [pilihan] = useState(pilihData);
+  const { data, demo } = pilihan;
   const [pengguna, setPengguna] = useState<Pengguna | null>(null);
   const [kelas, setKelas] = useState<Kelas | null>(null);
   const [siap, setSiap] = useState(false);
-  const [tertunda, setTertunda] = useState(0);
+  const [mentah, setMentah] = useState<Layanan | LayananDemo | null>(pilihan.layanan ?? null);
+  const [nPutus, setNPutus] = useState(0);
+  const [dompet, setDompet] = useState<Dompet | null>(null);
 
-  // Antrean per pengguna: HP sekolah bisa dipakai bergantian; kiriman siswa A tidak tercampur dengan B.
-  const antrean = useMemo(() => {
-    if (!data || !pengguna) return null;
-    const toko = (() => { try { return localStorage; } catch { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) }; } })();
-    return buatAntrean<Kiriman>(
-      (k) => (k.jenis === "jawaban" ? data.simpanJawaban(k.jawaban) : data.simpanStatus(k.simpul, k.status, k.sumber)),
-      toko, `udcation-antrean-${pengguna.id}`,
-    );
-  }, [data, pengguna]);
+  // Demo: server palsu (templat + kunci) dimuat terpisah supaya tidak masuk chunk utama produksi.
+  useEffect(() => {
+    const { gudang } = pilihan;
+    if (!gudang || !data) return;
+    let hidup = true;
+    void import("./data/layananDemo").then(({ layananDemo }) => {
+      if (!hidup) return;
+      const l = layananDemo(gudang, async () => {
+        const p = await data.pengguna();
+        const k = p?.peran === "siswa" ? await data.kelasSaya() : null;
+        return p ? { id: p.id, kelasId: k?.id ?? "" } : null;
+      });
+      (window as unknown as { __udcationDemo?: unknown }).__udcationDemo = { jumlahJawaban: () => l.jumlahJawaban(), kunci: (id: string) => l.kunci(id) };
+      setMentah(l);
+    });
+    return () => { hidup = false; };
+  }, [pilihan, data]);
+
+  const saatPutus = useCallback((b: boolean) => setNPutus((n) => Math.max(0, n + (b ? 1 : -1))), []);
+  const layanan = useMemo(() => (mentah ? layananBersinyal(mentah, saatPutus) : null), [mentah, saatPutus]);
+  const contohPola = useMemo(() => (mentah && "contohPola" in mentah ? (id: string) => mentah.contohPola(id) : undefined), [mentah]);
 
   const muatUlang = useCallback(async () => {
     if (!data) return;
@@ -62,17 +92,14 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
     setSiap(true);
   }, [data]);
 
-  const kirimanTertunda = useCallback(() => antrean?.isi() ?? [], [antrean]);
   useEffect(() => { void muatUlang(); }, [muatUlang]);
   useEffect(() => {
-    if (!antrean) return;
-    const kirim = () => void antrean.kirimUlang().then(() => setTertunda(antrean.jumlah()));
-    setTertunda(antrean.jumlah());
-    kirim();
-    addEventListener("online", kirim);
-    const t = setInterval(kirim, 30_000);
-    return () => { removeEventListener("online", kirim); clearInterval(t); };
-  }, [antrean]);
+    setDompet(null);
+    if (!layanan || pengguna?.peran !== "siswa" || !kelas) return;
+    let hidup = true;
+    layanan.dompet().then((d) => { if (hidup) setDompet(d); }, () => { /* dompet hanya hiasan kepala */ });
+    return () => { hidup = false; };
+  }, [layanan, pengguna, kelas]);
 
   if (!data) return (
     <div className="kartu">
@@ -81,14 +108,10 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
     </div>
   );
 
-  const nilai: Konteks = {
-    data, demo, pengguna, kelas, siap, muatUlang, tertunda,
-    async kirimJawaban(j) { await antrean!.tambah({ id: j.id, jenis: "jawaban", jawaban: j }); setTertunda(antrean!.jumlah()); },
-    async kirimStatus(simpul, status, sumber) {
-      await antrean!.tambah({ id: `status|${simpul}`, jenis: "status", simpul, status, sumber });
-      setTertunda(antrean!.jumlah());
-    },
-    kirimanTertunda,
-  };
-  return <K.Provider value={nilai}>{children}</K.Provider>;
+  const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, contohPola, dompet, aturDompet: setDompet };
+  return (
+    <K.Provider value={nilai}>
+      <PutusK.Provider value={nPutus > 0}>{children}</PutusK.Provider>
+    </K.Provider>
+  );
 }

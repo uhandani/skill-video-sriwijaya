@@ -1,4 +1,4 @@
-import { infoSimpul, namaPola } from "./penilai";
+import { infoSimpul, namaPola } from "./konten";
 import type { BarisJawaban, Pengguna } from "./data/tipe";
 
 export function polaTerbanyak(js: BarisJawaban[]) {

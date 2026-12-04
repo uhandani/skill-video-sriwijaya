@@ -1,64 +1,73 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { catat, mulaiDiagnostik, ringkasan, simpulBerikut, type SesiDiagnostik } from "../../../src/diagnostik";
 import { useApp } from "../konteks";
-import { JALUR_UJI, PETA, ambilSoal, nilaiJawaban } from "../penilai";
-import { seedBaru } from "../latihan";
-import { hapusSesi, muatSesi, simpanSesi } from "../diagnostikLokal";
+import { JALUR_UJI } from "../konten";
+import { GalatLayanan, jawabSabar } from "../sinyal";
+import type { SoalTampil } from "../data/layanan";
 import IsianJawaban from "./IsianJawaban";
 import { NAMA_JALUR } from "./Beranda";
 
+const pesanGalat = (e: unknown) =>
+  e instanceof GalatLayanan && e.status === 401 ? "Sesi masuk berakhir. Silakan keluar lalu masuk lagi." : "Maaf, ada gangguan. Coba lagi sebentar lagi.";
+
+/** Tes Pondasi: sesi, soal, dan penilaian di server; layar hanya menampilkan teks soal. */
 export default function Diagnostik() {
   const { jalur = "" } = useParams();
   const nav = useNavigate();
-  const { pengguna, kelas, kirimJawaban, kirimStatus } = useApp();
-  const [sesi, setSesi] = useState<SesiDiagnostik | null>(null);
-  const [seed, setSeed] = useState(seedBaru);
+  const { layanan, aturDompet } = useApp();
+  const [soal, setSoal] = useState<(SoalTampil & { nomor: number }) | null>(null);
   const [mulai, setMulai] = useState(Date.now());
   const [jawab, setJawab] = useState("");
-  const [nomor, setNomor] = useState(1);
   const [sibuk, setSibuk] = useState(false);
+  const [pesan, setPesan] = useState("");
+  const [galat, setGalat] = useState("");
+
+  const muatSoal = useCallback(async () => {
+    if (!layanan) return;
+    try {
+      setSoal(await layanan.diagnostikMulai(jalur));
+      setMulai(Date.now()); setJawab("");
+    } catch (e) { setGalat(pesanGalat(e)); }
+  }, [layanan, jalur]);
 
   useEffect(() => {
     if (!(JALUR_UJI as readonly string[]).includes(jalur)) { nav("/"); return; }
-    setSesi(muatSesi(pengguna!.id, jalur) ?? mulaiDiagnostik(PETA, [jalur], "SMA"));
-  }, [jalur, nav, pengguna]);
+    void muatSoal();
+  }, [jalur, nav, muatSoal]);
 
-  if (!sesi) return <p className="redup">Menyiapkan tes…</p>;
-  const simpul = simpulBerikut(sesi);
-  if (!simpul) return <p className="redup">Menyimpan hasil…</p>;
-  const soal = ambilSoal(simpul, seed);
+  if (galat) return <main><p className="galat" role="alert">{galat}</p></main>;
+  if (!soal) return <p className="redup">Menyiapkan tes…</p>;
 
   async function periksa() {
-    if (!sesi || !simpul) return;
-    setSibuk(true);
-    const h = nilaiJawaban(soal, jawab);
-    await kirimJawaban({
-      id: crypto.randomUUID(), siswaId: pengguna!.id, kelasId: kelas!.id, mode: "diagnostik", simpul,
-      templatId: soal.templatId, seed: soal.seed, teksJawaban: jawab, status: h.status, polaId: h.polaId ?? null,
-      detik: Math.round((Date.now() - mulai) / 100) / 10, dibuat: new Date().toISOString(),
-    });
-    catat(sesi, simpul, h.status === "benar");
-    if (!simpulBerikut(sesi)) {
-      const r = ringkasan(sesi);
-      // Status lewat antrean: tetap aman walau sinyal putus di soal terakhir.
-      for (const [id, st] of Object.entries(r.status)) await kirimStatus(id, st, "diagnostik");
-      hapusSesi(pengguna!.id, jalur);
-      nav(`/hasil/${jalur}`, { state: r });
-      return;
+    if (!soal || !layanan) return;
+    setSibuk(true); setPesan("");
+    try {
+      const h = await jawabSabar(layanan, soal.soalId, { teks: jawab }, Math.round((Date.now() - mulai) / 100) / 10);
+      aturDompet(h.dompet);
+      if (h.berikut) {
+        setSoal({ ...h.berikut, nomor: soal.nomor + 1 });
+        setMulai(Date.now()); setJawab("");
+      } else {
+        nav(`/hasil/${jalur}`, { state: h.ringkasan });
+        return;
+      }
+    } catch (e) {
+      if (e instanceof GalatLayanan && (e.galat === "kedaluwarsa" || e.galat === "tidak-ada")) {
+        setPesan("Soal tadi sudah kedaluwarsa — ini soal berikutnya.");
+        await muatSoal();
+      } else setGalat(pesanGalat(e));
     }
-    simpanSesi(pengguna!.id, jalur, sesi);
-    setSesi({ ...sesi });
-    setSeed(seedBaru()); setMulai(Date.now()); setJawab(""); setNomor((n) => n + 1); setSibuk(false);
+    setSibuk(false);
   }
 
   return (
     <main>
       <h2>Tes {NAMA_JALUR[jalur]}</h2>
-      <p className="redup">Soal {nomor} · Kerjakan sebisamu. Tidak apa-apa salah — tes ini untuk menemukan anak tangga yang perlu diisi ulang.</p>
+      <p className="redup">Soal {soal.nomor} · Kerjakan sebisamu. Tidak apa-apa salah — tes ini untuk menemukan anak tangga yang perlu diisi ulang.</p>
+      {pesan && <p className="redup" role="status">{pesan}</p>}
       <section className="kartu">
         <p className="soal" data-testid="soal">{soal.teks}</p>
-        <IsianJawaban nilai={jawab} ubah={setJawab} kirim={periksa} nonaktif={sibuk} />
+        <IsianJawaban nilai={jawab} ubah={setJawab} kirim={() => void periksa()} nonaktif={sibuk} />
       </section>
     </main>
   );

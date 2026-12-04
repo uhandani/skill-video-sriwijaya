@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { modulSimpul } from "../penilai";
+import { useEffect, useState, type ReactNode } from "react";
+import { modulSimpul } from "../konten";
 
 /** Tampilkan modul markdown (subset sederhana); bagian "Latihan bertahap" disembunyikan dari siswa. */
 function render(md: string): ReactNode[] {
@@ -19,10 +19,15 @@ function render(md: string): ReactNode[] {
 }
 
 export default function KartuModul({ simpul, children }: { simpul: string; children?: ReactNode }) {
-  const md = modulSimpul(simpul);
+  const [md, setMd] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    let hidup = true;
+    modulSimpul(simpul).then((m) => { if (hidup) setMd(m); }, () => { if (hidup) setMd(null); });
+    return () => { hidup = false; };
+  }, [simpul]);
   return (
     <section className="kartu modul">
-      {md ? render(md) : <p>Modul belum tersedia.</p>}
+      {md === undefined ? <p className="redup">Memuat modul…</p> : md ? render(md) : <p>Modul belum tersedia.</p>}
       {children}
     </section>
   );

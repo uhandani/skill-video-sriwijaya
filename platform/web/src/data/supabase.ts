@@ -1,16 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 import { buatKodeKelas } from "./kode";
-import { GalatPermanen } from "./antrean";
 import type { BarisJawaban, Data, HasilGabung, Kelas, Pengguna, Status } from "./tipe";
 
 type BarisDb = {
   id: string; siswa_id: string; kelas_id: string; mode: BarisJawaban["mode"]; simpul: string; templat_id: string;
   seed: number; teks_jawaban: string; status: BarisJawaban["status"]; pola_id: string | null; detik: number; dibuat: string;
 };
-const keDb = (j: BarisJawaban): BarisDb => ({
-  id: j.id, siswa_id: j.siswaId, kelas_id: j.kelasId, mode: j.mode, simpul: j.simpul, templat_id: j.templatId,
-  seed: j.seed, teks_jawaban: j.teksJawaban, status: j.status, pola_id: j.polaId, detik: j.detik, dibuat: j.dibuat,
-});
 const dariDb = (r: BarisDb): BarisJawaban => ({
   id: r.id, siswaId: r.siswa_id, kelasId: r.kelas_id, mode: r.mode, simpul: r.simpul, templatId: r.templat_id,
   seed: r.seed, teksJawaban: r.teks_jawaban, status: r.status, polaId: r.pola_id, detik: r.detik, dibuat: r.dibuat,
@@ -21,14 +16,9 @@ function periksa<T>(r: { data: T; error: { message: string; code?: string } | nu
   if (r.error) throw new Error(r.error.message);
   return r.data;
 }
-/** Untuk kiriman antrean: galat dari database (ber-kode: RLS, cek, kunci) tak akan sembuh dengan kirim ulang. */
-function periksaKiriman(r: { error: { message: string; code?: string } | null }): void {
-  if (!r.error) return;
-  if (r.error.code) throw new GalatPermanen(r.error.message);
-  throw new Error(r.error.message);
-}
 
-export function dataSupabase(url: string, kunci: string): Data {
+/** Data lewat supabase-js (RLS). `tokenAkses` dipakai layananServer untuk header Authorization. */
+export function dataSupabase(url: string, kunci: string): Data & { tokenAkses(): Promise<string | null> } {
   const sb = createClient(url, kunci);
   const idSaya = async () => {
     const { data } = await sb.auth.getUser();
@@ -37,6 +27,10 @@ export function dataSupabase(url: string, kunci: string): Data {
   };
 
   return {
+    async tokenAkses() {
+      const { data } = await sb.auth.getSession();
+      return data.session?.access_token ?? null;
+    },
     async pengguna() {
       const { data } = await sb.auth.getUser();
       if (!data.user) return null;
@@ -55,10 +49,6 @@ export function dataSupabase(url: string, kunci: string): Data {
     },
     async gabungKelas(kode) {
       return periksa(await sb.rpc("gabung_kelas", { kode_masuk: kode.trim().toUpperCase() })) as HasilGabung;
-    },
-    async simpanJawaban(j) { periksaKiriman(await sb.from("jawaban").upsert(keDb(j))); },
-    async simpanStatus(simpul, status, sumber) {
-      periksaKiriman(await sb.from("status_simpul").upsert({ siswa_id: await idSaya(), simpul, status, sumber, diperbarui: new Date().toISOString() }));
     },
     async statusSaya() {
       const r = periksa(await sb.from("status_simpul").select("simpul, status").eq("siswa_id", await idSaya())) as { simpul: string; status: Status }[];

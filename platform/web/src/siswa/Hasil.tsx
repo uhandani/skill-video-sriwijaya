@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useApp } from "../konteks";
-import { simpulJalur } from "../penilai";
-import { gabungStatus, simpulLatihanBerikut } from "../latihan";
+import { simpulJalur } from "../konten";
+import { simpulLatihanBerikut } from "../latihan";
 import type { Status } from "../data/tipe";
 import Titik from "./Titik";
 import { NAMA_JALUR } from "./Beranda";
 
 export default function Hasil() {
   const { jalur = "" } = useParams();
-  const { data, kirimanTertunda } = useApp();
+  const { data } = useApp();
   const [status, setStatus] = useState<Record<string, Status> | null>(null);
-  useEffect(() => { void data.statusSaya().catch(() => ({})).then((st) => setStatus(gabungStatus(st, kirimanTertunda()))); }, [data, kirimanTertunda]);
+  useEffect(() => { void data.statusSaya().catch(() => ({})).then(setStatus); }, [data]);
   if (!status) return <p className="redup">Memuat hasil…</p>;
   const mulai = simpulLatihanBerikut(jalur, status);
   return (

@@ -13,15 +13,13 @@ export type BarisJawaban = {
 };
 export type HasilGabung = { ok: true; kelas: Kelas } | { ok: false; alasan: "tidak-ada" | "nonaktif" | "sudah-punya-kelas" };
 
-/** Satu-satunya pintu ke data. Opsi B nanti: ganti implementasi, layar tetap. */
+/** Pintu ke data (akun, kelas, bacaan). Jawaban & status simpul hanya ditulis server (lihat layanan.ts). */
 export interface Data {
   pengguna(): Promise<Pengguna | null>;
   masukGoogle(): Promise<void>;
   keluar(): Promise<void>;
   kelasSaya(): Promise<Kelas | null>;
   gabungKelas(kode: string): Promise<HasilGabung>;
-  simpanJawaban(j: BarisJawaban): Promise<void>;
-  simpanStatus(simpul: string, status: Status, sumber: "diagnostik" | "latihan"): Promise<void>;
   statusSaya(): Promise<Record<string, Status>>;
   riwayatSaya(): Promise<BarisJawaban[]>;
   buatKelas(nama: string): Promise<Kelas>;
@@ -31,8 +29,3 @@ export interface Data {
   jawabanKelas(kelasId: string): Promise<BarisJawaban[]>;
   statusKelas(kelasId: string): Promise<{ siswaId: string; simpul: string; status: Status }[]>;
 }
-
-/** Isi antrean kiriman (jawaban & status simpul) — disimpan lokal sampai terkirim. */
-export type Kiriman =
-  | { id: string; jenis: "jawaban"; jawaban: BarisJawaban }
-  | { id: string; jenis: "status"; simpul: string; status: Status; sumber: "diagnostik" | "latihan" };
