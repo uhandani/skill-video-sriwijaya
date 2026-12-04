@@ -11,5 +11,10 @@ trap 'jalan "$BIN/pg_ctl -D $TMP/data -m immediate stop >/dev/null" || true' EXI
 P="psql -h $TMP -p 54329 -U postgres -v ON_ERROR_STOP=1 -q"
 $P -f "$DIR/stub-auth-lokal.sql" >/dev/null
 $P -f "$DIR/skema.sql" >/dev/null
-$P -c "grant all on all tables in schema public to anon, authenticated; grant execute on function public.gabung_kelas(text) to authenticated;" >/dev/null
-$P -f "$DIR/uji-rls.sql" 2>&1 | grep -E "NOTICE|ERROR|exception" || true
+# Meniru hak bawaan Supabase atas tabel baru di skema public (anon/authenticated/service_role mendapat semua).
+$P -c "grant all on all tables in schema public to anon, authenticated, service_role; grant execute on function public.gabung_kelas(text) to authenticated;" >/dev/null
+# Migrasi dijalankan lagi di atas skema yang sudah memuatnya: harus aman diulang (dan mencabut hak tulis HP seperti di jarak jauh).
+PGOPTIONS="-c client_min_messages=warning" $P -f "$DIR/migrasi-02-server.sql" >/dev/null
+HASIL=$($P -f "$DIR/uji-rls.sql" 2>&1 || true)
+echo "$HASIL" | grep -E "NOTICE|ERROR|exception" || true
+echo "$HASIL" | grep -q "RLS: LULUS" || { echo "RLS: GAGAL"; exit 1; }
