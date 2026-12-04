@@ -136,6 +136,18 @@ describe("tangani: soal & jawab", () => {
     expect(d2).toEqual(d1);
   });
 
+  it("jawab dengan soalId bukan UUID (gudang Supabase) → 400 tidak-ada, bukan 500", async () => {
+    const klien = {
+      from() { throw new Error("klien tak boleh dipanggil"); },
+      rpc() { throw new Error("klien tak boleh dipanggil"); },
+    } as unknown as KlienDb;
+    const { deps, panggil } = siapkan();
+    deps.gudang = buatGudangSupabase(klien);
+    const r = await panggil("POST", "/jawab", { token: "token-1", body: { soalId: "abc", teks: "1", detik: 3 } });
+    expect(r.status).toBe(400);
+    expect(await r.json()).toEqual({ galat: "tidak-ada" });
+  });
+
   it("dompet siswa baru → nol", async () => {
     const { panggil } = siapkan();
     const r = await panggil("GET", "/dompet", { token: "token-2" });
@@ -200,8 +212,15 @@ describe("gudangSupabase", () => {
     const { klien } = klienPalsu({ data: null, error: { message: "boom" } });
     const g = buatGudangSupabase(klien);
     await expect(g.rekam(permintaan)).rejects.toThrow(/boom/);
-    await expect(g.ambilSoal("x")).rejects.toThrow(/boom/);
+    await expect(g.ambilSoal("11111111-1111-4111-8111-111111111111")).rejects.toThrow(/boom/);
     await expect(g.dompet("u1")).rejects.toThrow(/boom/);
+  });
+  it("ambilSoal: id bukan UUID → null tanpa memanggil klien", async () => {
+    const { klien, log, rpcLog } = klienPalsu({ data: null, error: { message: "invalid input syntax for type uuid" } });
+    const g = buatGudangSupabase(klien);
+    for (const id of ["abc", "", "1; drop table soal_aktif", "id-1"]) expect(await g.ambilSoal(id)).toBeNull();
+    expect(log).toEqual([]);
+    expect(rpcLog).toEqual([]);
   });
   it("hasil rekam tak dikenal dilempar", async () => {
     const { klien } = klienPalsu({ data: "aneh", error: null });

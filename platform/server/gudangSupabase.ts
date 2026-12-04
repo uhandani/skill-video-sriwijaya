@@ -27,6 +27,9 @@ export type GudangSupabase = Gudang & {
 
 type Baris = Record<string, unknown>;
 
+// Kolom uuid: nilai non-UUID dari klien ditolak PostgREST (jadi 500). Anggap "tidak ada" tanpa menyentuh DB.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
   /** Tunggu kueri; lempar bila Supabase melapor galat (tidak pernah ditelan). */
   async function jalankan(konteks: string, k: PromiseLike<{ data: unknown; error: GalatDb | null }>): Promise<unknown> {
@@ -44,6 +47,7 @@ export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
       }));
     },
     async ambilSoal(id) {
+      if (!UUID.test(id)) return null;
       const b = await satu("ambilSoal", klien.from("soal_aktif").select("*").eq("id", id));
       if (!b) return null;
       return {
