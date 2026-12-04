@@ -45,13 +45,14 @@ create table if not exists public.dompet (
 -- Gudang.riwayatSimpul: n jawaban terakhir per (siswa, simpul).
 create index if not exists jawaban_siswa_simpul on public.jawaban (siswa_id, simpul, dibuat);
 
--- ── RLS: baca milik sendiri; tidak ada kebijakan tulis untuk HP ──
+-- ── RLS: baca milik sendiri (kecuali soal_aktif: server saja); tidak ada kebijakan tulis untuk HP ──
 alter table public.soal_aktif enable row level security;
 alter table public.sesi_diagnostik enable row level security;
 alter table public.dompet enable row level security;
 
+-- soal_aktif: TANPA kebijakan baca untuk HP — templat_id + seed cukup untuk membangun ulang kunci jawaban.
+-- Hanya server (service_role) yang membacanya.
 drop policy if exists soal_aktif_baca on public.soal_aktif;
-create policy soal_aktif_baca on public.soal_aktif for select using (siswa_id = auth.uid());
 drop policy if exists sesi_diagnostik_baca on public.sesi_diagnostik;
 create policy sesi_diagnostik_baca on public.sesi_diagnostik for select using (siswa_id = auth.uid());
 drop policy if exists dompet_baca on public.dompet;
@@ -66,6 +67,7 @@ drop policy if exists status_ubah on public.status_simpul;
 -- Lapisan kedua: cabut hak tulis bawaan Supabase dari peran klien (service_role tetap punya semua hak).
 revoke insert, update, delete, truncate on public.jawaban, public.status_simpul, public.soal_aktif,
   public.sesi_diagnostik, public.dompet from anon, authenticated;
+revoke select on public.soal_aktif from anon, authenticated;
 
 -- ── rekam_jawaban: implementasi atomik Gudang.rekam (server/gudang.ts) ──
 -- p (kunci camelCase, persis argumen Gudang.rekam):

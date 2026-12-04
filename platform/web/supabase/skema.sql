@@ -248,13 +248,15 @@ create policy jawaban_baca on public.jawaban for select
 create policy status_baca on public.status_simpul for select using (siswa_id = auth.uid() or privat.siswa_dari_guru(siswa_id));
 
 -- tabel server game: siswa membaca miliknya saja
-create policy soal_aktif_baca on public.soal_aktif for select using (siswa_id = auth.uid());
+-- soal_aktif: TANPA kebijakan baca untuk HP — templat_id + seed cukup untuk membangun ulang kunci jawaban.
+-- Hanya server (service_role) yang membacanya.
 create policy sesi_diagnostik_baca on public.sesi_diagnostik for select using (siswa_id = auth.uid());
 create policy dompet_baca on public.dompet for select using (siswa_id = auth.uid());
 
 -- Lapisan kedua: cabut hak tulis bawaan Supabase dari peran klien (service_role tetap punya semua hak).
 revoke insert, update, delete, truncate on public.jawaban, public.status_simpul, public.soal_aktif,
   public.sesi_diagnostik, public.dompet from anon, authenticated;
+revoke select on public.soal_aktif from anon, authenticated;
 
 revoke execute on function public.profil_baru() from public, anon, authenticated;
 revoke execute on function public.gabung_kelas(text) from public, anon;

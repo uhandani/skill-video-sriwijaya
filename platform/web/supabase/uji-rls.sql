@@ -43,7 +43,7 @@ insert into status_simpul (siswa_id, simpul, status, sumber) values ('00000000-0
 insert into jawaban (id, siswa_id, kelas_id, mode, simpul, templat_id, seed, teks_jawaban, status, detik)
   select '11111111-1111-1111-1111-111111111111', '00000000-0000-0000-0000-0000000000b2', id, 'latihan', 'J07-01', 'T-J07-01-A', 2, '2/5', 'pola', 7 from kelas where kode = 'KAWUNG7';
 
--- Bantu uji: perintah tulis harus ditolak (izin ditolak / RLS) atau tidak mengenai baris mana pun.
+-- Bantu uji: perintah (tulis atau baca) harus ditolak (izin ditolak / RLS) atau tidak mengenai baris mana pun.
 create function public.uji_harus_ditolak(q text) returns void language plpgsql as $$
 declare n int;
 begin
@@ -172,12 +172,14 @@ do $$ declare r text; begin
 end $$;
 commit;
 
--- Siswa A: hanya BACA miliknya; semua tulis ke tabel server ditolak; tidak bisa memanggil rekam_jawaban
+-- Siswa A: hanya BACA miliknya (soal_aktif sama sekali tidak); semua tulis ke tabel server ditolak; tidak bisa memanggil rekam_jawaban
 begin; set local role authenticated; set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000b1"}';
 do $$ begin
   if (select count(*) from dompet) <> 1 then raise exception 'A tidak melihat tepat 1 dompet'; end if;
   if (select count(*) from dompet where siswa_id = '00000000-0000-0000-0000-0000000000b2') <> 0 then raise exception 'A melihat dompet B'; end if;
-  if (select count(*) from soal_aktif) <> 2 then raise exception 'A tidak melihat tepat 2 soal miliknya'; end if;
+  -- soal_aktif hanya untuk server: templat_id + seed = kunci jawaban, tidak boleh terbaca HP
+  perform uji_harus_ditolak($q$select templat_id, seed from soal_aktif where hasil is null$q$);
+  perform uji_harus_ditolak($q$select * from soal_aktif$q$);
   if (select count(*) from sesi_diagnostik) <> 1 then raise exception 'A tidak melihat sesinya'; end if;
   perform uji_harus_ditolak($q$insert into dompet (siswa_id, xp) values (auth.uid(), 99999)$q$);
   perform uji_harus_ditolak($q$update dompet set xp = 99999$q$);
@@ -201,11 +203,12 @@ begin; set local role authenticated; set local request.jwt.claims = '{"sub":"000
 do $$ begin
   if (select count(*) from dompet) <> 1 or (select xp from dompet) <> 7 then raise exception 'B tidak melihat dompetnya saja'; end if;
   if (select count(*) from sesi_diagnostik) <> 0 then raise exception 'B melihat sesi A'; end if;
-  if (select count(*) from soal_aktif) <> 1 then raise exception 'B melihat soal siswa lain'; end if;
+  perform uji_harus_ditolak($q$select templat_id, seed from soal_aktif$q$);
 end $$; commit;
 begin; set local role anon;
 do $$ begin
-  if (select count(*) from dompet) <> 0 or (select count(*) from soal_aktif) <> 0 then raise exception 'anon melihat data server'; end if;
+  if (select count(*) from dompet) <> 0 then raise exception 'anon melihat data server'; end if;
+  perform uji_harus_ditolak($q$select templat_id, seed from soal_aktif$q$);
   begin
     perform rekam_jawaban('{}'::jsonb);
     raise exception 'SEHARUSNYA GAGAL: anon memanggil rekam_jawaban';
