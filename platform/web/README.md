@@ -18,7 +18,7 @@ npm run uji-rls        # uji keamanan database di Postgres lokal sementara
 Mode demo: `/?demo=1` (siswa, kode kelas `KAWUNG7`) dan `/?demo=1&peran=guru`. Data demo hanya di memori.
 
 Produksi: buat `.env.local` berisi `VITE_SUPABASE_URL=…` dan `VITE_SUPABASE_ANON_KEY=…` (kunci publik).
-Database: jalankan `supabase/skema.sql` di proyek Supabase. Login Google: `PANDUAN-LOGIN-GOOGLE.md`.
+Database: jalankan `supabase/skema.sql`, lalu `supabase/migrasi-02-server.sql` (lihat "Server game") di proyek Supabase. Login Google: `PANDUAN-LOGIN-GOOGLE.md`.
 
 ## Online
 
@@ -30,15 +30,58 @@ Database: jalankan `supabase/skema.sql` di proyek Supabase. Login Google: `PANDU
 
 | Path | Isi |
 |---|---|
-| `src/penilai.ts` | **satu-satunya pintu ke mesin** (`ambilSoal`, `nilaiJawaban`, `nilaiLangkah`, modul) |
-| `src/data/tipe.ts` | antarmuka `Data` — **satu-satunya pintu ke data** |
-| `src/data/supabase.ts`, `memori.ts` | implementasi produksi & demo/tes |
-| `src/data/antrean.ts` | antrean jawaban saat sinyal putus |
-| `src/latihan.ts`, `src/ringkasKelas.ts`, `src/diagnostikLokal.ts` | logika murni (dites) |
+| `src/penilai.ts` | akses mesin & modul di browser (`ambilSoal`, `nilaiJawaban`, `nilaiLangkah`, modul); penilaian resmi ada di server |
+| `src/data/tipe.ts` | antarmuka `Data` (kelas, profil, baca data) |
+| `src/data/supabase.ts`, `memori.ts` | implementasi `Data` produksi & demo/tes (hanya membaca; tidak menulis jawaban) |
+| `src/data/layanan.ts` | antarmuka `Layanan` (`soalBaru`, `jawab`, `diagnostikMulai`, `dompet`): pintu ke server game |
+| `src/data/layananServer.ts` | `Layanan` produksi: memanggil Edge Function `udcation` |
+| `src/data/layananDemo.ts` | `Layanan` demo: logika server yang sama berjalan di browser |
+| `src/sinyal.ts`, `src/PenjagaSinyal.tsx` | penjaga sinyal (timeout, ulang otomatis) dan lapisan "Menunggu sinyal" |
+| `src/latihan.ts`, `src/ringkasKelas.ts` | logika murni (dites) |
 | `src/siswa/`, `src/guru/` | layar |
-| `supabase/skema.sql`, `uji-rls.sql` | tabel, RLS, fungsi `gabung_kelas`; uji keamanan |
+| `supabase/skema.sql`, `migrasi-02-server.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; uji keamanan |
+| `supabase/functions/udcation/index.ts` | hasil bundel Edge Function (di-commit, jangan diedit) |
+| `scripts/bundel-fungsi.mjs` | pembuat bundel itu |
 
-## Pindah ke opsi B (Next.js, cek jawaban di server)
+## Server game: cara web bicara dengan server
 
-Layar tidak perlu diubah. Ganti isi `src/penilai.ts` dengan panggilan API server (server memakai `platform/src`
-& `platform/konten` yang sama) dan, bila perlu, `src/data/supabase.ts`. Kunci jawaban lalu tidak lagi dikirim ke browser.
+Soal, penilaian, dan hadiah ada di server (arsitektur: `../README.md`, bagian "Server game"). Layar hanya
+memakai antarmuka `Layanan`:
+
+- `layananServer.ts` (produksi) mengirim `POST /soal`, `/jawab`, `/diagnostik` dan `GET /dompet` ke
+  `<VITE_SUPABASE_URL>/functions/v1/udcation` dengan header `Authorization: Bearer <token sesi>` dan `apikey`.
+  Status 4xx menjadi `GalatLayanan` (jawaban pasti, tidak diulang); 5xx dan galat jaringan menjadi `Error` biasa.
+- `layananDemo.ts` dipakai pada `/?demo=1`: `buatInti` yang sama jalan di browser di atas `gudangMemori`
+  (tanpa jeda 2 detik antarjawaban). Dimuat lewat `import()` dinamis di `konteks.tsx`, sehingga templat dan kunci
+  tidak masuk chunk utama produksi.
+- `sinyal.ts`: `denganSinyal(fn, saatPutus)` membatasi tiap panggilan 8 detik. Jika gagal jaringan, lewat 8 detik,
+  atau 5xx, panggilan diulang terus dengan jeda 1 dtk, 2 dtk, 4 dtk, 8 dtk, lalu tetap 8 dtk. `GalatLayanan`
+  (4xx) langsung dilempar. `layananBersinyal` membungkus semua panggilan; `PenjagaSinyal.tsx` menampilkan lapisan
+  "Menunggu sinyal..." selama putus. Tidak ada latihan offline dan tidak ada antrean jawaban: tanpa sinyal, siswa menunggu.
+- `jawabSabar` mengirim ulang `soalId` yang sama bila server menjawab `terlalu-cepat` (jeda antarjawaban < 2 dtk).
+
+### Bundel & deploy fungsi
+
+```bash
+npm run bundel-fungsi   # esbuild: ../server/entriFungsi.ts -> supabase/functions/udcation/index.ts (di-commit)
+npx supabase@2 functions deploy udcation --project-ref vefbdpocoxyddfwanmlj
+```
+
+Deploy butuh access token Supabase (`SUPABASE_ACCESS_TOKEN`, atau `npx supabase@2 login`). Alternatif tanpa token:
+deploy dari dashboard Supabase atau lewat MCP Supabase (`deploy_edge_function`) memakai berkas bundel yang sama.
+Bundel harus dibuat ulang setiap kali `platform/server/`, `platform/src/`, atau `platform/konten/` (termasuk `konten/game/*.json`) berubah.
+
+### Migrasi `migrasi-02-server.sql`
+
+Menambah tabel `soal_aktif`, `sesi_diagnostik`, dompet, dan fungsi rekam jawaban, serta **mencabut hak tulis siswa**
+(insert/update/delete pada `jawaban`, `status_simpul`, dst.; HP hanya membaca miliknya, guru membaca kelasnya).
+Terapkan **bersamaan** dengan deploy fungsi dan web: web lama masih menulis langsung ke database dan akan gagal
+setelah migrasi; fungsi tanpa migrasi tidak punya tabelnya. Aman diulang.
+
+Siswa tidak bisa membaca `soal_aktif` (tanpa kebijakan baca, `select` dicabut): `templat_id` + `seed` cukup untuk
+membangun ulang kunci jawaban.
+
+### CORS
+
+Fungsi hanya mengizinkan origin `https://udcation.vercel.app` dan `http://localhost:5173`. Domain lain harus
+ditambahkan ke `ORIGIN_SAH` di `../server/fungsi.ts`, lalu bundel dan deploy ulang.

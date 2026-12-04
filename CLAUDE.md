@@ -24,3 +24,5 @@ Proyek video pendek edukasi MTK & fisika bergaya "Nusantara Emas" milik UDcation
 - Tim agen tokoh (skill + agen, panggil dengan nama, mis. `/kihajar-kurikulum`): `gajahmada-koordinator`, `kihajar-kurikulum`, `malahayati-riset-soal`, `sultanagung-bank-soal-mtk`, `habibie-fisika`, `kartini-literasi-modul`, `dewisartika-penguji`, `djuanda-developer`, `radensaleh-kreatif-game`.
 - Cek: `cd platform && npm test && npm run cek`.
 - Prototipe web (Vite + React + Supabase) di `platform/web/` — cek: `cd platform/web && npm test && npm run cek && npm run e2e && npm run uji-rls`. Mode demo `/?demo=1`.
+- Server game (soal, nilai, hadiah di Supabase Edge Function `udcation`): kode di `platform/server/`, angka di `platform/konten/game/*.json`. Cek: `cd platform && npm test && npm run cek`.
+- Setelah mengubah `platform/server/`, `platform/src/`, atau `platform/konten/`: `cd platform/web && npm run bundel-fungsi` (hasil `supabase/functions/udcation/index.ts` di-commit), lalu deploy fungsi (lihat `platform/web/README.md`).
