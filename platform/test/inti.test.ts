@@ -1,0 +1,322 @@
+import { describe, expect, it } from "vitest";
+import { SEMUA_TEMPLAT } from "../konten/templat";
+import { keTeks } from "../src/pecahan";
+import { buatSoal, type Jawaban, type Soal } from "../src/templat";
+import { buatInti, type Galat, type HasilJawab } from "../server/inti";
+import { gudangMemori } from "../server/gudangMemori";
+import { persamaanSoal } from "../server/latihan";
+
+const SISWA = { id: "siswa-1", kelasId: "kelas-1" };
+const LAIN = { id: "siswa-2", kelasId: "kelas-1" };
+const AWAL = Date.parse("2026-11-29T03:00:00Z"); // 10.00 WIB
+
+const teksJawaban = (j: Jawaban) => (j.jenis === "bilangan" ? keTeks(j.nilai) : j.teks);
+
+function siapkan(acak = () => 0.123456) {
+  const g = gudangMemori();
+  let jam = AWAL;
+  let n = 0;
+  const inti = buatInti(g, { sekarang: () => jam, acak, idBaru: () => `id-${++n}` });
+  const maju = (ms: number) => { jam += ms; };
+  /** Soal lengkap (dengan kunci) dibangun ulang dari templatId + seed yang tersimpan di gudang. */
+  const soalLengkap = async (soalId: string): Promise<Soal> => {
+    const s = await g.ambilSoal(soalId);
+    if (!s) throw new Error("soal tidak ada");
+    return buatSoal(SEMUA_TEMPLAT.find((t) => t.id === s.templatId)!, s.seed);
+  };
+  const kunci = async (soalId: string) => teksJawaban((await soalLengkap(soalId)).kunci);
+  const polaPertama = async (soalId: string) => {
+    const s = await soalLengkap(soalId);
+    return { teks: teksJawaban(s.pola[0].jawaban), id: s.pola[0].id };
+  };
+  const tingkatSoal = async (soalId: string) => {
+    const id = (await soalLengkap(soalId)).templatId;
+    return SEMUA_TEMPLAT.find((t) => t.id === id)!.tingkat;
+  };
+  return { g, inti, maju, kunci, polaPertama, soalLengkap, tingkatSoal };
+}
+
+function hasil(x: HasilJawab | Galat): HasilJawab {
+  if ("galat" in x) throw new Error(`galat: ${x.galat}`);
+  return x;
+}
+function soalOk<T>(x: T | Galat): T {
+  if (x && typeof x === "object" && "galat" in x) throw new Error(`galat: ${(x as Galat).galat}`);
+  return x as T;
+}
+
+describe("soalBaru", () => {
+  it("mengembalikan teks tanpa kunci & pola", async () => {
+    const { inti } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    expect(Object.keys(s).sort()).toEqual(["simpul", "soalId", "teks"]);
+    expect(s.simpul).toBe("J07-01");
+    expect(s.teks.length).toBeGreaterThan(5);
+    const json = JSON.stringify(s);
+    expect(json).not.toContain("kunci");
+    expect(json).not.toContain("pola");
+  });
+
+  it("simpul tak dikenal", async () => {
+    const { inti } = siapkan();
+    expect(await inti.soalBaru(SISWA, "J99-01", "latihan")).toEqual({ galat: "simpul-tak-dikenal" });
+    // simpul ada di peta tapi belum punya templat
+    expect(await inti.soalBaru(SISWA, "J01-01", "latihan")).toEqual({ galat: "simpul-tak-dikenal" });
+  });
+
+  it("bukan siswa (tanpa kelas)", async () => {
+    const { inti } = siapkan();
+    expect(await inti.soalBaru({ id: "guru-1", kelasId: "" }, "J07-01", "latihan")).toEqual({ galat: "bukan-siswa" });
+  });
+});
+
+describe("jawab", () => {
+  it("benar → hadiah sesuai aturan & dompet bertambah; hasil tanpa kunci", async () => {
+    const { g, inti, maju, kunci, tingkatSoal } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    const tingkat = await tingkatSoal(s.soalId);
+    maju(5000);
+    const h = hasil(await inti.jawab(SISWA, s.soalId, { teks: await kunci(s.soalId) }, 5));
+    expect(h.status).toBe("benar");
+    expect(h.hadiah).toEqual({ xp: 10 * tingkat, bintang: 1, material: { bata: 2 + tingkat } });
+    expect(h.dompet).toMatchObject({ xp: 10 * tingkat, bintang: 1, bata: 2 + tingkat, apiObor: 1, terakhirBelajar: "2026-11-29" });
+    expect(await g.dompet(SISWA.id)).toEqual(h.dompet);
+    expect(h).toMatchObject({ polaId: null, umpan: null, jatuhDi: null, lancar: false, remedi: false, berikut: null, ringkasan: null });
+    const json = JSON.stringify(h);
+    expect(json).not.toContain("kunci");
+    expect(json).not.toContain('"pola"');
+  });
+
+  it("kirim ulang soalId sama → hasil identik, dompet tidak bertambah lagi", async () => {
+    const { g, inti, maju, kunci } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(5000);
+    const k = await kunci(s.soalId);
+    const h1 = hasil(await inti.jawab(SISWA, s.soalId, { teks: k }, 5));
+    const dompet1 = await g.dompet(SISWA.id);
+    maju(500); // meski < 2 detik, kirim ulang tetap dapat hasil tersimpan
+    const h2 = hasil(await inti.jawab(SISWA, s.soalId, { teks: "jawaban lain" }, 5));
+    expect(h2).toEqual(h1);
+    expect(await g.dompet(SISWA.id)).toEqual(dompet1);
+  });
+
+  it("soal siswa lain → bukan-milikmu; soal tak ada → tidak-ada", async () => {
+    const { inti, maju } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(5000);
+    expect(await inti.jawab(LAIN, s.soalId, { teks: "1" }, 5)).toEqual({ galat: "bukan-milikmu" });
+    expect(await inti.jawab(SISWA, "tidak-ada-id", { teks: "1" }, 5)).toEqual({ galat: "tidak-ada" });
+  });
+
+  it("> 30 menit → kedaluwarsa", async () => {
+    const { inti, maju, kunci } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(30 * 60_000 + 1);
+    expect(await inti.jawab(SISWA, s.soalId, { teks: await kunci(s.soalId) }, 5)).toEqual({ galat: "kedaluwarsa" });
+  });
+
+  it("jawaban < 2 detik setelah jawaban sebelumnya → terlalu-cepat", async () => {
+    const { inti, maju, kunci } = siapkan();
+    const a = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    const b = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(5000);
+    hasil(await inti.jawab(SISWA, a.soalId, { teks: await kunci(a.soalId) }, 5));
+    maju(1999);
+    expect(await inti.jawab(SISWA, b.soalId, { teks: await kunci(b.soalId) }, 5)).toEqual({ galat: "terlalu-cepat" });
+    maju(1);
+    expect(hasil(await inti.jawab(SISWA, b.soalId, { teks: await kunci(b.soalId) }, 5)).status).toBe("benar");
+  });
+
+  it("pola salah → umpan; lalu benar di simpul sama → bonus belajar dari salah (+5 XP)", async () => {
+    const { inti, maju, kunci, polaPertama, tingkatSoal } = siapkan();
+    const a = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(5000);
+    const p = await polaPertama(a.soalId);
+    const h1 = hasil(await inti.jawab(SISWA, a.soalId, { teks: p.teks }, 5));
+    expect(h1).toMatchObject({ status: "pola", polaId: p.id, hadiah: { xp: 0, bintang: 0, material: {} } });
+    expect(h1.umpan?.sebut.length).toBeGreaterThan(0);
+    expect(JSON.stringify(h1)).not.toContain("kunci");
+
+    const b = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    const tingkat = await tingkatSoal(b.soalId);
+    maju(5000);
+    const h2 = hasil(await inti.jawab(SISWA, b.soalId, { teks: await kunci(b.soalId) }, 5));
+    expect(h2.hadiah.xp).toBe(10 * tingkat + 5);
+
+    // benar lagi (sebelumnya benar) → tanpa bonus
+    const c = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(5000);
+    expect(hasil(await inti.jawab(SISWA, c.soalId, { teks: await kunci(c.soalId) }, 5)).hadiah.xp).toBe(10 * tingkat);
+  });
+
+  it("tak terbaca di latihan → soal tetap terbuka (boleh diperbaiki), tanpa hadiah", async () => {
+    const { g, inti, maju, kunci } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(5000);
+    const h = hasil(await inti.jawab(SISWA, s.soalId, { teks: "@@" }, 5));
+    expect(h.status).toBe("tak-terbaca");
+    expect((await g.ambilSoal(s.soalId))!.hasil).toBeNull();
+    maju(3000);
+    expect(hasil(await inti.jawab(SISWA, s.soalId, { teks: await kunci(s.soalId) }, 8)).status).toBe("benar");
+  });
+
+  it("10 benar cepat → lancar & status kuasai direkam; bonus lancar hanya sekali", async () => {
+    const { g, inti, maju, kunci, tingkatSoal } = siapkan();
+    let terakhir: HasilJawab | null = null;
+    let tingkat = 0;
+    for (let i = 0; i < 10; i++) {
+      const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+      tingkat = await tingkatSoal(s.soalId);
+      maju(3000);
+      terakhir = hasil(await inti.jawab(SISWA, s.soalId, { teks: await kunci(s.soalId) }, 5));
+      if (i < 9) expect(terakhir.lancar).toBe(false);
+    }
+    expect(terakhir!.lancar).toBe(true);
+    expect(terakhir!.hadiah.xp).toBe(10 * tingkat + 50);
+    expect(terakhir!.hadiah.material.bata).toBe(2 + tingkat + 20);
+    expect(g.statusSiswa(SISWA.id)).toEqual({ "J07-01": { status: "kuasai", sumber: "latihan" } });
+
+    const s = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(3000);
+    const h11 = hasil(await inti.jawab(SISWA, s.soalId, { teks: await kunci(s.soalId) }, 5));
+    expect(h11.lancar).toBe(true);
+    expect(h11.hadiah.xp).toBe(10 * tingkat); // tanpa +50 lagi
+  });
+
+  it("2 pola sama dalam 5 jawaban → remedi", async () => {
+    const { inti, maju, polaPertama } = siapkan(() => 0.5); // acak tetap → templat sama
+    const a = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(3000);
+    const h1 = hasil(await inti.jawab(SISWA, a.soalId, { teks: (await polaPertama(a.soalId)).teks }, 5));
+    expect(h1.remedi).toBe(false);
+    const b = soalOk(await inti.soalBaru(SISWA, "J07-01", "latihan"));
+    maju(3000);
+    const h2 = hasil(await inti.jawab(SISWA, b.soalId, { teks: (await polaPertama(b.soalId)).teks }, 5));
+    expect(h2.polaId).toBe(h1.polaId);
+    expect(h2.remedi).toBe(true);
+  });
+
+  it("mode langkah dinilai per langkah (cekLangkah)", async () => {
+    const { g, inti, maju, kunci, soalLengkap } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J12-02", "langkah"));
+    expect(persamaanSoal(s.teks)).not.toBeNull();
+    maju(3000);
+    const salah = Number(await kunci(s.soalId)) + 1000;
+    const h1 = hasil(await inti.jawab(SISWA, s.soalId, { langkah: [`x = ${salah}`] }, 9));
+    expect(h1.status).not.toBe("benar");
+    expect(h1.jatuhDi).toBe(0);
+
+    const t = soalOk(await inti.soalBaru(SISWA, "J12-02", "langkah"));
+    maju(3000);
+    const h2 = hasil(await inti.jawab(SISWA, t.soalId, { langkah: [`x = ${await kunci(t.soalId)}`] }, 9));
+    expect(h2).toMatchObject({ status: "benar", jatuhDi: null });
+    expect((await g.ambilSoal(t.soalId))!.mode).toBe("langkah");
+    expect(g.jawabanSiswa(SISWA.id).map((b) => b.mode)).toEqual(["langkah", "langkah"]);
+    expect((await soalLengkap(t.soalId)).simpul).toBe("J12-02");
+  });
+});
+
+describe("diagnostik", () => {
+  it("mulai → jawab berantai sampai selesai; ringkasan & status direkam sumber diagnostik", async () => {
+    const { g, inti, maju, kunci } = siapkan();
+    let s = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    expect(s.nomor).toBe(1);
+    expect(JSON.stringify(s)).not.toContain("kunci");
+    let h: HasilJawab | null = null;
+    for (let i = 0; i < 30; i++) {
+      maju(3000);
+      h = hasil(await inti.jawab(SISWA, s.soalId, { teks: await kunci(s.soalId) }, 5));
+      if (!h.berikut) break;
+      expect(h.ringkasan).toBeNull();
+      s = { ...h.berikut, nomor: s.nomor + 1 };
+    }
+    expect(h!.berikut).toBeNull();
+    expect(h!.ringkasan).not.toBeNull();
+    expect(Object.values(h!.ringkasan!).every((x) => x === "kuasai")).toBe(true);
+    expect(Object.keys(h!.ringkasan!).length).toBe(7);
+    const st = g.statusSiswa(SISWA.id);
+    expect(Object.keys(st).length).toBe(7);
+    expect(Object.values(st).every((x) => x.sumber === "diagnostik" && x.status === "kuasai")).toBe(true);
+    expect(await g.sesi(SISWA.id, "J07")).toBeNull(); // sesi selesai
+    // mulai lagi setelah selesai → sesi baru dari nomor 1
+    expect(soalOk(await inti.diagnostikMulai(SISWA, "J07")).nomor).toBe(1);
+  });
+
+  it("mulai lagi di tengah → lanjut sesi yang sama (nomor bertambah)", async () => {
+    const { g, inti, maju, kunci } = siapkan();
+    const s1 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    const sesi1 = await g.sesi(SISWA.id, "J07");
+    // dibuka lagi sebelum menjawab → soal yang sama
+    expect(soalOk(await inti.diagnostikMulai(SISWA, "J07"))).toEqual(s1);
+    maju(3000);
+    const h = hasil(await inti.jawab(SISWA, s1.soalId, { teks: await kunci(s1.soalId) }, 5));
+    const s2 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    expect(s2.nomor).toBe(2);
+    expect(s2.soalId).toBe(h.berikut!.soalId);
+    expect((await g.ambilSoal(s2.soalId))!.sesiId).toBe(sesi1!.id);
+    expect((await g.sesi(SISWA.id, "J07"))!.id).toBe(sesi1!.id);
+  });
+
+  it("soal diagnostik kedaluwarsa saat dibuka lagi → soal baru, nomor sama", async () => {
+    const { inti, maju } = siapkan();
+    const s1 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    maju(31 * 60_000);
+    const s2 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    expect(s2.nomor).toBe(1);
+    expect(s2.soalId).not.toBe(s1.soalId);
+    expect(s2.simpul).toBe(s1.simpul);
+  });
+
+  it("putus setelah jawaban direkam tetapi sebelum sesi disimpan → dibuka lagi tetap lanjut", async () => {
+    const g = gudangMemori();
+    let jam = AWAL, n = 0, putus = false;
+    const rapuh = { ...g, simpanSesi: async (...a: Parameters<typeof g.simpanSesi>) => {
+      if (putus) { putus = false; throw new Error("sinyal putus"); }
+      return g.simpanSesi(...a);
+    } };
+    const inti = buatInti(rapuh, { sekarang: () => jam, acak: () => 0.3, idBaru: () => `id-${++n}` });
+    const s1 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    const s = (await g.ambilSoal(s1.soalId))!;
+    const k = buatSoal(SEMUA_TEMPLAT.find((t) => t.id === s.templatId)!, s.seed).kunci;
+    jam += 3000;
+    putus = true;
+    await expect(inti.jawab(SISWA, s1.soalId, { teks: teksJawaban(k) }, 5)).rejects.toThrow("sinyal putus");
+    // kirim ulang → hasil tersimpan
+    const h = hasil(await inti.jawab(SISWA, s1.soalId, { teks: "apa saja" }, 5));
+    expect(h.status).toBe("benar");
+    const s2 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    expect(s2).toMatchObject({ soalId: h.berikut!.soalId, nomor: 2 });
+  });
+
+  it("putus setelah rekam (simpanSesi gagal) → kirim ulang lalu jawab berikut.soalId tetap diterima", async () => {
+    const g = gudangMemori();
+    let jam = AWAL, n = 0, putus = false;
+    const rapuh = { ...g, simpanSesi: async (...a: Parameters<typeof g.simpanSesi>) => {
+      if (putus) { putus = false; throw new Error("sinyal putus"); }
+      return g.simpanSesi(...a);
+    } };
+    const inti = buatInti(rapuh, { sekarang: () => jam, acak: () => 0.3, idBaru: () => `id-${++n}` });
+    const kunciDari = async (id: string) => {
+      const s = (await g.ambilSoal(id))!;
+      return teksJawaban(buatSoal(SEMUA_TEMPLAT.find((t) => t.id === s.templatId)!, s.seed).kunci);
+    };
+    const s1 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    jam += 3000;
+    putus = true;
+    await expect(inti.jawab(SISWA, s1.soalId, { teks: await kunciDari(s1.soalId) }, 5)).rejects.toThrow("sinyal putus");
+    const h1 = hasil(await inti.jawab(SISWA, s1.soalId, { teks: "apa saja" }, 5)); // kirim ulang
+    expect(h1.berikut).not.toBeNull();
+    jam += 3000;
+    const h2 = hasil(await inti.jawab(SISWA, h1.berikut!.soalId, { teks: await kunciDari(h1.berikut!.soalId) }, 5));
+    expect(h2.status).toBe("benar");
+    // sesi maju dua langkah: dibuka lagi → soal berikut dari h2, nomor 3
+    const s3 = soalOk(await inti.diagnostikMulai(SISWA, "J07"));
+    expect(s3).toMatchObject({ soalId: h2.berikut!.soalId, nomor: 3 });
+  });
+
+  it("jalur tak dikenal / tanpa templat", async () => {
+    const { inti } = siapkan();
+    expect(await inti.diagnostikMulai(SISWA, "J99")).toEqual({ galat: "simpul-tak-dikenal" });
+    expect(await inti.diagnostikMulai(SISWA, "J01")).toEqual({ galat: "simpul-tak-dikenal" });
+  });
+});

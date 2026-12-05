@@ -1,0 +1,43 @@
+// Layanan mode demo (/?demo=1): logika server yang sama (buatInti) berjalan di browser atas gudangMemori.
+// Dimuat hanya lewat import() dinamis supaya templat & kunci tidak masuk chunk utama produksi.
+import { buatInti, type Galat } from "../../../server/inti";
+import type { GudangMemori } from "../../../server/gudangMemori";
+import { contohPolaSoal, kunciSoal } from "../penilai";
+import { GalatLayanan } from "../sinyal";
+import type { LayananDemo } from "./layanan";
+
+export function layananDemo(gudang: GudangMemori, siapa: () => Promise<{ id: string; kelasId: string } | null>): LayananDemo {
+  // Demo tanpa batas jeda 2 detik antarjawaban (E2E & coba-coba menjawab cepat); aturan lain sama dengan server.
+  const inti = buatInti({ ...gudang, jawabanTerakhir: async () => null });
+  let terakhir: string | null = null;
+
+  async function siswa() {
+    const s = await siapa();
+    if (!s) throw new GalatLayanan(401, "belum-masuk");
+    terakhir = s.id;
+    return s;
+  }
+  function hasil<T extends object>(x: T): Exclude<T, Galat> {
+    if ("galat" in x) throw new GalatLayanan(400, (x as Galat).galat);
+    return x as Exclude<T, Galat>;
+  }
+
+  const l: LayananDemo = {
+    async soalBaru(simpul, mode) { return hasil(await inti.soalBaru(await siswa(), simpul, mode)); },
+    async jawab(soalId, isi, detik) { return hasil(await inti.jawab(await siswa(), soalId, isi, detik)); },
+    async diagnostikMulai(jalur) { return hasil(await inti.diagnostikMulai(await siswa(), jalur)); },
+    async dompet() { return gudang.dompet((await siswa()).id); },
+    async contohPola(soalId) {
+      const s = await gudang.ambilSoal(soalId);
+      return s ? contohPolaSoal(s.templatId, s.seed) : null;
+    },
+    async kunci(soalId) {
+      const s = await gudang.ambilSoal(soalId);
+      return s ? kunciSoal(s.templatId, s.seed) : null;
+    },
+    jumlahJawaban() { return terakhir ? gudang.jawabanSiswa(terakhir).length : 0; },
+  };
+  // Kait uji E2E demo — hanya di chunk demo ini, tidak di chunk utama produksi.
+  (globalThis as { __udcationDemo?: unknown }).__udcationDemo = { jumlahJawaban: () => l.jumlahJawaban(), kunci: (id: string) => l.kunci(id) };
+  return l;
+}
