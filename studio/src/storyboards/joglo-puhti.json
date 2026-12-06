@@ -1,0 +1,676 @@
+{
+ "id": "JogloPuhti",
+ "judul": "Tanpa AC, Lebih Adem Sampai 3,3 °C — Rumah Joglo Puhti, Ngawi",
+ "pilar": "Ruang Nusantara",
+ "kurikulum": "SMP Kelas 7 & SMA Kelas 11 — Kalor & Perpindahan Kalor (konveksi)",
+ "rasio": "9:16",
+ "sumber": [
+  "A. M. Nugroho, “Kinerja Pendinginan Alami pada Arsitektur Tradisional Jawa: Studi Kasus Rumah Joglo Puhti, Ngawi, Jawa Timur”, Jurnal Arsitektur dan Perencanaan (JUARA) 5(1), 2022, hlm. 44–56",
+  "Buku teks Fisika SMA (Kemendikbud) — Suhu, Kalor, dan Perpindahan Kalor (konveksi)"
+ ],
+ "thumbnail": {
+  "hook": "Tanpa AC,\n*Adem 3,3 °C*",
+  "sub": "Rahasia Rumah Joglo Puhti · Ngawi",
+  "elemen": [
+   {
+    "jenis": "rumahPanggung",
+    "x": 520,
+    "y": 900,
+    "skala": 2.4
+   },
+   {
+    "jenis": "matahari",
+    "x": 220,
+    "y": 230,
+    "skala": 1.2
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "joglo3d",
+   "durasi": 7.5,
+   "bg": "navy",
+   "transisi": "fade",
+   "narasi": "Tanpa AC, rumah tua di Ngawi ini bisa 3,3 derajat lebih sejuk dari udara luar. Kok bisa?",
+   "props": {
+    "kicker": "Ruang Nusantara · Jejak Ilmu",
+    "judul": "Tanpa AC, Lebih Adem",
+    "judulBesar": true,
+    "sub": "sampai 3,3 °C · Rumah Joglo Puhti, Ngawi",
+    "kamera": {
+     "sudut": [
+      60,
+      28
+     ],
+     "jarak": [
+      92,
+      66
+     ],
+     "tinggi": [
+      34,
+      19
+     ],
+     "lihat": [
+      0,
+      3.5,
+      0
+     ]
+    }
+   },
+   "tts": "Tanpa AC, rumah tua di Ngawi ini bisa tiga koma tiga derajat lebih sejuk dari udara luar. Kok bisa?",
+   "sfx": [
+    {
+     "file": "sfx/gong.mp3",
+     "at": 0.1,
+     "volume": 0.45
+    },
+    {
+     "file": "sfx/whoosh.mp3",
+     "at": 0.3,
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "kenalan",
+   "type": "joglo3d",
+   "durasi": 9,
+   "bg": "navy",
+   "transisi": "fade",
+   "narasi": "Ini Rumah Joglo Puhti di Karangjati, Ngawi. Umurnya lebih dari seratus tahun, luasnya 18 kali 10 meter.",
+   "props": {
+    "kamera": {
+     "sudut": [
+      28,
+      -12
+     ],
+     "jarak": [
+      66,
+      60
+     ],
+     "tinggi": [
+      19,
+      15
+     ],
+     "lihat": [
+      0,
+      4,
+      0
+     ]
+    },
+    "label": [
+     {
+      "teks": "Joglo Cebukan",
+      "titik": [
+       0,
+       8.6,
+       0
+      ],
+      "kata": "Joglo",
+      "sub": "bagian tengah atap paling tinggi"
+     },
+     {
+      "teks": "usia > 100 tahun",
+      "titik": [
+       -4,
+       3.2,
+       9
+      ],
+      "kata": "seratus"
+     },
+     {
+      "teks": "18 × 10 m",
+      "titik": [
+       5,
+       0.3,
+       8
+      ],
+      "kata": "18",
+      "sub": "luas lantai 180 m²"
+     }
+    ]
+   },
+   "tts": "Ini Rumah Joglo Puhti di Karangjati, Ngawi. Umurnya lebih dari seratus tahun, luasnya delapan belas kali sepuluh meter.",
+   "sfx": [
+    {
+     "file": "sfx/whoosh.mp3",
+     "at": 0.2,
+     "volume": 0.3
+    },
+    {
+     "file": "sfx/tik.mp3",
+     "kata": "Joglo",
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/tik.mp3",
+     "kata": "seratus",
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/tik.mp3",
+     "kata": "18",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "buka-atap",
+   "type": "joglo3d",
+   "durasi": 10,
+   "bg": "navy",
+   "transisi": "fade",
+   "narasi": "Kita buka atapnya satu per satu. Emper, lalu penanggap, dan brunjung setinggi enam meter. Tanpa plafon.",
+   "props": {
+    "kamera": {
+     "sudut": [
+      -12,
+      32
+     ],
+     "jarak": [
+      62,
+      66
+     ],
+     "tinggi": [
+      16,
+      22
+     ],
+     "lihat": [
+      0,
+      4.5,
+      0
+     ],
+     "lihatKe": [
+      0,
+      6.5,
+      0
+     ]
+    },
+    "momen": [
+     {
+      "nama": "emper",
+      "kata": "Emper,"
+     },
+     {
+      "nama": "penanggap",
+      "kata": "penanggap,"
+     },
+     {
+      "nama": "brunjung",
+      "kata": "brunjung"
+     }
+    ],
+    "label": [
+     {
+      "teks": "emper 15°",
+      "titik": [
+       5.6,
+       3.6,
+       10.8
+      ],
+      "kata": "Emper,",
+      "sub": "naungi teras 2,5 m"
+     },
+     {
+      "teks": "penanggap 30°",
+      "titik": [
+       2.8,
+       6.6,
+       2.8
+      ],
+      "kata": "penanggap,"
+     },
+     {
+      "teks": "brunjung 45°",
+      "titik": [
+       0.7,
+       11.2,
+       0.5
+      ],
+      "kata": "brunjung",
+      "sub": "tinggi atap 6 m"
+     },
+     {
+      "teks": "tanpa plafon",
+      "titik": [
+       -2,
+       6.4,
+       -2
+      ],
+      "kata": "plafon.",
+      "warna": "panas"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "file": "sfx/whoosh.mp3",
+     "kata": "Emper,",
+     "kataMaju": 0.2,
+     "volume": 0.4
+    },
+    {
+     "file": "sfx/kayu.mp3",
+     "kata": "Emper,",
+     "kataMaju": -0.7,
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/whoosh.mp3",
+     "kata": "penanggap,",
+     "kataMaju": 0.2,
+     "volume": 0.4
+    },
+    {
+     "file": "sfx/kayu.mp3",
+     "kata": "penanggap,",
+     "kataMaju": -0.7,
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/whoosh.mp3",
+     "kata": "brunjung",
+     "kataMaju": 0.2,
+     "volume": 0.45
+    },
+    {
+     "file": "sfx/kayu.mp3",
+     "kata": "brunjung",
+     "kataMaju": -0.7,
+     "volume": 0.55
+    }
+   ]
+  },
+  {
+   "id": "panas-naik",
+   "type": "joglo3d",
+   "durasi": 10,
+   "bg": "navy",
+   "transisi": "fade",
+   "narasi": "Matahari tropis memanaskan atap yang gelap. Udara panas lebih ringan, jadi naik, dan terkumpul di atap yang tinggi, jauh di atas kepala penghuni.",
+   "props": {
+    "atapTerbuka": true,
+    "kamera": {
+     "sudut": [
+      32,
+      52
+     ],
+     "jarak": [
+      66,
+      62
+     ],
+     "tinggi": [
+      22,
+      25
+     ],
+     "lihat": [
+      0,
+      6,
+      0
+     ]
+    },
+    "momen": [
+     {
+      "nama": "matahari",
+      "kata": "Matahari"
+     },
+     {
+      "nama": "panas",
+      "kata": "naik,"
+     }
+    ],
+    "label": [
+     {
+      "teks": "atap gelap",
+      "titik": [
+       -2.6,
+       5.1,
+       3.4
+      ],
+      "kata": "gelap.",
+      "warna": "panas",
+      "sub": "menyerap panas matahari"
+     },
+     {
+      "teks": "udara panas terkumpul",
+      "titik": [
+       0.3,
+       12.4,
+       0.3
+      ],
+      "kata": "terkumpul",
+      "warna": "panas",
+      "sub": "jauh di atas penghuni"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "file": "sfx/kilau.mp3",
+     "kata": "Matahari",
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/naik.mp3",
+     "kata": "naik,",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "sejuk-masuk",
+   "type": "joglo3d",
+   "durasi": 9,
+   "bg": "navy",
+   "transisi": "fade",
+   "narasi": "Sementara itu, udara yang lebih sejuk masuk dari bawah, lewat celah dinding papan dan jendela. Inilah konveksi alami.",
+   "props": {
+    "atapTerbuka": true,
+    "alirTerus": [
+     "panas"
+    ],
+    "kamera": {
+     "sudut": [
+      62,
+      22
+     ],
+     "jarak": [
+      60,
+      56
+     ],
+     "tinggi": [
+      12,
+      16
+     ],
+     "lihat": [
+      0,
+      3.5,
+      0
+     ]
+    },
+    "momen": [
+     {
+      "nama": "sejuk",
+      "kata": "masuk"
+     }
+    ],
+    "label": [
+     {
+      "teks": "celah bawah dinding",
+      "titik": [
+       -6.2,
+       0.4,
+       1.5
+      ],
+      "kata": "celah",
+      "warna": "sejuk"
+     },
+     {
+      "teks": "dinding papan berongga",
+      "titik": [
+       -5,
+       1.8,
+       -1
+      ],
+      "kata": "papan",
+      "sub": "papan kayu 3 cm, vertikal"
+     },
+     {
+      "teks": "2 jendela depan",
+      "titik": [
+       2.25,
+       1.75,
+       9
+      ],
+      "kata": "jendela.",
+      "warna": "sejuk",
+      "sub": "total 6 m²"
+     },
+     {
+      "teks": "konveksi alami",
+      "titik": [
+       0,
+       5,
+       0
+      ],
+      "kata": "konveksi",
+      "sub": "sejuk masuk bawah, panas naik"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "file": "sfx/angin.mp3",
+     "kata": "masuk",
+     "volume": 0.55,
+     "durasi": 7
+    }
+   ]
+  },
+  {
+   "id": "tetangga",
+   "type": "joglo3d",
+   "durasi": 9,
+   "bg": "navy",
+   "transisi": "fade",
+   "narasi": "Dinding panjangnya menghadap barat dan timur, tapi terlindung bayangan rumah tetangga yang hanya berjarak satu sampai dua meter.",
+   "props": {
+    "atapTerbuka": true,
+    "alirTerus": [
+     "panas",
+     "sejuk"
+    ],
+    "kamera": {
+     "sudut": [
+      22,
+      -22
+     ],
+     "jarak": [
+      64,
+      64
+     ],
+     "tinggi": [
+      36,
+      42
+     ],
+     "lihat": [
+      0,
+      2.5,
+      0
+     ]
+    },
+    "momen": [
+     {
+      "nama": "tetangga",
+      "kata": "tetangga"
+     }
+    ],
+    "label": [
+     {
+      "teks": "sisi panjang: barat & timur",
+      "titik": [
+       -5,
+       2,
+       5
+      ],
+      "kata": "barat"
+     },
+     {
+      "teks": "rumah tetangga 1–2 m",
+      "titik": [
+       -9.6,
+       3.4,
+       -4
+      ],
+      "kata": "tetangga",
+      "sub": "membayangi dinding"
+     }
+    ]
+   },
+   "tts": "Dinding panjangnya menghadap barat dan timur, tapi terlindung bayangan rumah tetangga yang hanya berjarak satu sampai dua meter.",
+   "sfx": [
+    {
+     "file": "sfx/whoosh.mp3",
+     "at": 0.3,
+     "volume": 0.3
+    },
+    {
+     "file": "sfx/tik.mp3",
+     "kata": "tetangga",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "type": "counter",
+   "durasi": 8,
+   "bg": "cokelat",
+   "transisi": "iris",
+   "narasi": "Diukur selama 17 hari, hasilnya: pukul satu siang, di dalam rumah 3,3 derajat lebih sejuk dari luar.",
+   "tts": "Diukur selama tujuh belas hari, hasilnya: pukul satu siang, di dalam rumah tiga koma tiga derajat lebih sejuk dari luar.",
+   "props": {
+    "from": 0,
+    "to": 3.3,
+    "desimal": 1,
+    "satuan": "°C",
+    "label": "lebih sejuk dari luar · pukul 13.00",
+    "judul": "Diukur 17 hari (Mei 2018)"
+   },
+   "sfx": [
+    {
+     "file": "sfx/tik.mp3",
+     "at": 0.4,
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/gong.mp3",
+     "kata": "lebih",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "belum-sempurna",
+   "type": "joglo3d",
+   "durasi": 9,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Padahal rumah ini belum sempurna. Atapnya gelap, jendelanya kecil, dan tak ada pohon peneduh. Tetap saja, siang hari lebih sejuk.",
+   "props": {
+    "atapTerbuka": true,
+    "alirTerus": [
+     "matahari",
+     "panas",
+     "sejuk"
+    ],
+    "kamera": {
+     "sudut": [
+      -34,
+      8
+     ],
+     "jarak": [
+      62,
+      58
+     ],
+     "tinggi": [
+      20,
+      18
+     ],
+     "lihat": [
+      0,
+      4.5,
+      0
+     ]
+    },
+    "label": [
+     {
+      "teks": "atap gelap",
+      "titik": [
+       -2.6,
+       5.1,
+       3.4
+      ],
+      "kata": "gelap,",
+      "warna": "panas"
+     },
+     {
+      "teks": "jendela kecil",
+      "titik": [
+       2.25,
+       1.75,
+       9
+      ],
+      "kata": "kecil,",
+      "warna": "panas",
+      "sub": "6 m², ideal min. 18 m²"
+     },
+     {
+      "teks": "tanpa pohon peneduh",
+      "titik": [
+       9,
+       0.2,
+       12
+      ],
+      "kata": "pohon",
+      "warna": "panas"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "file": "sfx/tik.mp3",
+     "kata": "gelap,",
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/tik.mp3",
+     "kata": "kecil,",
+     "volume": 0.5
+    },
+    {
+     "file": "sfx/tik.mp3",
+     "kata": "pohon",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "penutup",
+   "type": "outro",
+   "durasi": 7,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "fade",
+   "narasi": "Jadi, rumah Jawa sudah menerapkan konveksi alami, jauh sebelum ada AC.",
+   "props": {
+    "kesimpulan": "Atap tinggi + dinding berpori = AC alami",
+    "tex": "\\g{\\text{konveksi alami}}",
+    "ajakan": "Ikuti UDcation · jejak ilmu Nusantara"
+   },
+   "sfx": [
+    {
+     "file": "sfx/gong.mp3",
+     "at": 0.3,
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "sumber",
+   "type": "sumber",
+   "durasi": 6,
+   "bg": "navy",
+   "narasi": "Sumber riset ada di layar.",
+   "props": {
+    "daftar": [
+     "A. M. Nugroho, “Kinerja Pendinginan Alami pada Arsitektur Tradisional Jawa: Studi Kasus Rumah Joglo Puhti, Ngawi, Jawa Timur”, Jurnal Arsitektur dan Perencanaan (JUARA) 5(1), 2022, hlm. 44–56",
+     "Buku teks Fisika SMA (Kemendikbud) — Suhu, Kalor, dan Perpindahan Kalor (konveksi)"
+    ],
+    "catatan": "Model 3D disusun dari denah, potongan & ukuran dalam paper; ornamen disederhanakan. 3,3 °C = penurunan maksimal (±13.00); rata-rata harian 0,8 °C."
+   }
+  }
+ ]
+}

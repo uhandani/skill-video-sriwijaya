@@ -51,6 +51,8 @@ export type SceneBase = {
   ilustrasi?: IlustrasiProps;
   /** voice-over per adegan — diisi otomatis oleh `npm run sinkron` */
   vo?: SceneVO;
+  /** efek suara: file di public/, mulai `at` detik (atau isyarat kata) */
+  sfx?: (Isyarat & { file: string; at?: number; volume?: number; durasi?: number })[];
 };
 
 export type SceneVO = {
@@ -156,6 +158,23 @@ export type KembarProps = {
   varian: (Isyarat & { huruf: string; /** kata asal yang ditampilkan */ istilah: string; besaran: string; satuan: string; tex?: string; at?: number })[];
 };
 
+/** Adegan 3D Rumah Joglo Puhti (three.js). Waktu `momen` & `label` bisa diisi isyarat "kata" oleh `npm run sinkron`. */
+export type Joglo3DProps = {
+  kicker?: string;
+  judul?: string;
+  judulBesar?: boolean;
+  sub?: string;
+  /** kamera mengorbit: sudut (derajat, 0 = dari selatan/depan), jarak & tinggi; [awal, akhir] */
+  kamera: { sudut: [number, number?]; jarak: [number, number?]; tinggi: [number, number?]; lihat?: [number, number, number]; lihatKe?: [number, number, number] };
+  /** atap sudah terangkat sejak awal adegan */
+  atapTerbuka?: boolean;
+  /** aliran yang sudah tampil penuh sejak awal adegan */
+  alirTerus?: ("matahari" | "panas" | "sejuk")[];
+  matahari?: boolean;
+  momen?: (Isyarat & { nama: "emper" | "penanggap" | "brunjung" | "matahari" | "panas" | "sejuk" | "tetangga"; at?: number })[];
+  label?: (Isyarat & { teks: string; sub?: string; titik: [number, number, number]; sisi?: "kiri" | "kanan"; warna?: "emas" | "sejuk" | "panas"; at?: number })[];
+};
+
 /** Daftar sumber riset di akhir video (setelah outro). */
 export type SumberProps = { judul?: string; daftar: string[]; catatan?: string };
 
@@ -170,7 +189,8 @@ export type Scene =
   | (SceneBase & { type: "sumber"; props: SumberProps })
   | (SceneBase & { type: "ilustrasi"; props: IlustrasiProps })
   | (SceneBase & { type: "lambang"; props: LambangProps })
-  | (SceneBase & { type: "kembar"; props: KembarProps });
+  | (SceneBase & { type: "kembar"; props: KembarProps })
+  | (SceneBase & { type: "joglo3d"; props: Joglo3DProps });
 
 export type Storyboard = {
   id: string;

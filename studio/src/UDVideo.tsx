@@ -17,6 +17,7 @@ import { SourcesScene } from "./scenes/SourcesScene";
 import { IllustrationScene } from "./scenes/IllustrationScene";
 import { LambangScene } from "./scenes/LambangScene";
 import { KembarScene } from "./scenes/KembarScene";
+import { Joglo3DScene } from "./scenes/Joglo3DScene";
 import { GoldDust } from "./scenes/common";
 import { FPS, TRANS_FRAMES, VO_LEAD, buildCaptions, sceneTimings } from "./storyboard/timeline";
 import type { Scene, Storyboard } from "./storyboard/types";
@@ -46,6 +47,8 @@ const SceneBody: React.FC<{ scene: Scene }> = ({ scene }) => {
       return <LambangScene {...scene.props} />;
     case "kembar":
       return <KembarScene {...scene.props} />;
+    case "joglo3d":
+      return <Joglo3DScene {...scene.props} />;
     default:
       return null;
   }
@@ -115,6 +118,13 @@ export const UDVideo: React.FC<{ storyboard: Storyboard }> = ({ storyboard }) =>
             <Audio src={staticFile(scene.vo.file)} />
           </Sequence>
         ) : null,
+      )}
+      {storyboard.scenes.flatMap((scene, i) =>
+        (scene.sfx ?? []).map((fx, j) => (
+          <Sequence key={`sfx-${scene.id}-${j}`} name={`SFX ${scene.id}`} from={timings[i].start + Math.round((fx.at ?? 0) * FPS)} durationInFrames={Math.round((fx.durasi ?? 4) * FPS)}>
+            <Audio src={staticFile(fx.file)} volume={fx.volume ?? 0.5} />
+          </Sequence>
+        )),
       )}
       {storyboard.audio?.musik ? (
         <Sequence>

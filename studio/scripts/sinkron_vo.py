@@ -91,13 +91,13 @@ def norm(w: str) -> str:
 
 
 def pasang_isyarat(sc, words):
-    for props in (sc.get("props", {}), sc.get("ilustrasi") or {}):
+    for props in (sc.get("props", {}), sc.get("ilustrasi") or {}, sc):
         _pasang(sc, props, words)
 
 
 def _pasang(sc, props, words):
     lead = VO_LEAD / FPS
-    for key in ("items", "langkah", "points", "curves", "elemen", "label", "momen", "varian"):
+    for key in ("items", "langkah", "points", "curves", "elemen", "label", "momen", "varian", "sfx"):
         daftar = props.get(key)
         if not isinstance(daftar, list):
             continue
