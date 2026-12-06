@@ -30,7 +30,7 @@
   {
    "id": "hook",
    "type": "joglo3d",
-   "durasi": 7.5,
+   "durasi": 9.2,
    "bg": "navy",
    "transisi": "fade",
    "narasi": "Tanpa AC, rumah tua di Ngawi ini bisa 3,3 derajat lebih sejuk dari udara luar. Kok bisa?",
@@ -57,7 +57,8 @@
       3.5,
       0
      ]
-    }
+    },
+    "matahari": false
    },
    "tts": "Tanpa AC, rumah tua di Ngawi ini bisa tiga koma tiga derajat lebih sejuk dari udara luar. Kok bisa?",
    "sfx": [
@@ -71,12 +72,103 @@
      "at": 0.3,
      "volume": 0.35
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/1-hook.mp3",
+    "durasi": 8.072,
+    "words": [
+     {
+      "w": "Tanpa",
+      "start": 0.0,
+      "end": 0.376
+     },
+     {
+      "w": "AC,",
+      "start": 0.376,
+      "end": 0.564
+     },
+     {
+      "w": "rumah",
+      "start": 0.564,
+      "end": 0.939
+     },
+     {
+      "w": "tua",
+      "start": 0.939,
+      "end": 1.846
+     },
+     {
+      "w": "di",
+      "start": 1.846,
+      "end": 2.034
+     },
+     {
+      "w": "Ngawi",
+      "start": 2.034,
+      "end": 2.41
+     },
+     {
+      "w": "ini",
+      "start": 2.41,
+      "end": 2.786
+     },
+     {
+      "w": "bisa",
+      "start": 2.786,
+      "end": 3.161
+     },
+     {
+      "w": "3,3",
+      "start": 3.161,
+      "end": 3.879
+     },
+     {
+      "w": "derajat",
+      "start": 3.879,
+      "end": 4.443
+     },
+     {
+      "w": "lebih",
+      "start": 4.443,
+      "end": 4.818
+     },
+     {
+      "w": "sejuk",
+      "start": 4.818,
+      "end": 5.194
+     },
+     {
+      "w": "dari",
+      "start": 5.194,
+      "end": 5.57
+     },
+     {
+      "w": "udara",
+      "start": 5.57,
+      "end": 6.133
+     },
+     {
+      "w": "luar.",
+      "start": 6.133,
+      "end": 7.265
+     },
+     {
+      "w": "Kok",
+      "start": 7.265,
+      "end": 7.452
+     },
+     {
+      "w": "bisa?",
+      "start": 7.452,
+      "end": 8.072
+     }
+    ]
+   }
   },
   {
    "id": "kenalan",
    "type": "joglo3d",
-   "durasi": 9,
+   "durasi": 9.2,
    "bg": "navy",
    "transisi": "fade",
    "narasi": "Ini Rumah Joglo Puhti di Karangjati, Ngawi. Umurnya lebih dari seratus tahun, luasnya 18 kali 10 meter.",
@@ -109,7 +201,8 @@
        0
       ],
       "kata": "Joglo",
-      "sub": "bagian tengah atap paling tinggi"
+      "sub": "bagian tengah atap paling tinggi",
+      "at": 0.94
      },
      {
       "teks": "usia > 100 tahun",
@@ -118,7 +211,8 @@
        3.2,
        9
       ],
-      "kata": "seratus"
+      "kata": "seratus",
+      "at": 5.13
      },
      {
       "teks": "18 × 10 m",
@@ -128,7 +222,8 @@
        8
       ],
       "kata": "18",
-      "sub": "luas lantai 180 m²"
+      "sub": "luas lantai 180 m²",
+      "at": 6.65
      }
     ]
    },
@@ -142,19 +237,113 @@
     {
      "file": "sfx/tik.mp3",
      "kata": "Joglo",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 0.94
     },
     {
      "file": "sfx/tik.mp3",
      "kata": "seratus",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 5.13
     },
     {
      "file": "sfx/tik.mp3",
      "kata": "18",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 6.65
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/2-kenalan.mp3",
+    "durasi": 8.098,
+    "words": [
+     {
+      "w": "Ini",
+      "start": 0.0,
+      "end": 0.371
+     },
+     {
+      "w": "Rumah",
+      "start": 0.371,
+      "end": 0.741
+     },
+     {
+      "w": "Joglo",
+      "start": 0.741,
+      "end": 1.112
+     },
+     {
+      "w": "Puhti",
+      "start": 1.112,
+      "end": 1.482
+     },
+     {
+      "w": "di",
+      "start": 1.482,
+      "end": 1.667
+     },
+     {
+      "w": "Karangjati,",
+      "start": 1.667,
+      "end": 2.409
+     },
+     {
+      "w": "Ngawi.",
+      "start": 2.409,
+      "end": 3.63
+     },
+     {
+      "w": "Umurnya",
+      "start": 3.63,
+      "end": 4.186
+     },
+     {
+      "w": "lebih",
+      "start": 4.186,
+      "end": 4.556
+     },
+     {
+      "w": "dari",
+      "start": 4.556,
+      "end": 4.927
+     },
+     {
+      "w": "seratus",
+      "start": 4.927,
+      "end": 5.71
+     },
+     {
+      "w": "tahun,",
+      "start": 5.71,
+      "end": 6.081
+     },
+     {
+      "w": "luasnya",
+      "start": 6.081,
+      "end": 6.452
+     },
+     {
+      "w": "18",
+      "start": 6.452,
+      "end": 6.822
+     },
+     {
+      "w": "kali",
+      "start": 6.822,
+      "end": 7.193
+     },
+     {
+      "w": "10",
+      "start": 7.193,
+      "end": 7.563
+     },
+     {
+      "w": "meter.",
+      "start": 7.563,
+      "end": 8.098
+     }
+    ]
+   }
   },
   {
    "id": "buka-atap",
@@ -191,15 +380,18 @@
     "momen": [
      {
       "nama": "emper",
-      "kata": "Emper,"
+      "kata": "Emper,",
+      "at": 3.4
      },
      {
       "nama": "penanggap",
-      "kata": "penanggap,"
+      "kata": "penanggap,",
+      "at": 4.38
      },
      {
       "nama": "brunjung",
-      "kata": "brunjung"
+      "kata": "brunjung",
+      "at": 5.4
      }
     ],
     "label": [
@@ -211,7 +403,8 @@
        10.8
       ],
       "kata": "Emper,",
-      "sub": "naungi teras 2,5 m"
+      "sub": "naungi teras 2,5 m",
+      "at": 3.4
      },
      {
       "teks": "penanggap 30°",
@@ -220,7 +413,8 @@
        6.6,
        2.8
       ],
-      "kata": "penanggap,"
+      "kata": "penanggap,",
+      "at": 4.38
      },
      {
       "teks": "brunjung 45°",
@@ -230,7 +424,8 @@
        0.5
       ],
       "kata": "brunjung",
-      "sub": "tinggi atap 6 m"
+      "sub": "tinggi atap 6 m",
+      "at": 5.4
      },
      {
       "teks": "tanpa plafon",
@@ -240,7 +435,8 @@
        -2
       ],
       "kata": "plafon.",
-      "warna": "panas"
+      "warna": "panas",
+      "at": 8.45
      }
     ]
    },
@@ -249,44 +445,136 @@
      "file": "sfx/whoosh.mp3",
      "kata": "Emper,",
      "kataMaju": 0.2,
-     "volume": 0.4
+     "volume": 0.4,
+     "at": 3.3
     },
     {
      "file": "sfx/kayu.mp3",
      "kata": "Emper,",
      "kataMaju": -0.7,
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 4.2
     },
     {
      "file": "sfx/whoosh.mp3",
      "kata": "penanggap,",
      "kataMaju": 0.2,
-     "volume": 0.4
+     "volume": 0.4,
+     "at": 4.28
     },
     {
      "file": "sfx/kayu.mp3",
      "kata": "penanggap,",
      "kataMaju": -0.7,
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 5.18
     },
     {
      "file": "sfx/whoosh.mp3",
      "kata": "brunjung",
      "kataMaju": 0.2,
-     "volume": 0.45
+     "volume": 0.45,
+     "at": 5.3
     },
     {
      "file": "sfx/kayu.mp3",
      "kata": "brunjung",
      "kataMaju": -0.7,
-     "volume": 0.55
+     "volume": 0.55,
+     "at": 6.2
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/3-buka-atap.mp3",
+    "durasi": 8.777,
+    "words": [
+     {
+      "w": "Kita",
+      "start": 0.0,
+      "end": 0.395
+     },
+     {
+      "w": "buka",
+      "start": 0.395,
+      "end": 0.79
+     },
+     {
+      "w": "atapnya",
+      "start": 0.79,
+      "end": 1.383
+     },
+     {
+      "w": "satu",
+      "start": 1.383,
+      "end": 1.779
+     },
+     {
+      "w": "per",
+      "start": 1.779,
+      "end": 2.806
+     },
+     {
+      "w": "satu.",
+      "start": 2.806,
+      "end": 3.201
+     },
+     {
+      "w": "Emper,",
+      "start": 3.201,
+      "end": 3.781
+     },
+     {
+      "w": "lalu",
+      "start": 3.781,
+      "end": 4.176
+     },
+     {
+      "w": "penanggap,",
+      "start": 4.176,
+      "end": 4.999
+     },
+     {
+      "w": "dan",
+      "start": 4.999,
+      "end": 5.196
+     },
+     {
+      "w": "brunjung",
+      "start": 5.196,
+      "end": 5.591
+     },
+     {
+      "w": "setinggi",
+      "start": 5.591,
+      "end": 6.184
+     },
+     {
+      "w": "enam",
+      "start": 6.184,
+      "end": 6.58
+     },
+     {
+      "w": "meter.",
+      "start": 6.58,
+      "end": 7.853
+     },
+     {
+      "w": "Tanpa",
+      "start": 7.853,
+      "end": 8.248
+     },
+     {
+      "w": "plafon.",
+      "start": 8.248,
+      "end": 8.777
+     }
+    ]
+   }
   },
   {
    "id": "panas-naik",
    "type": "joglo3d",
-   "durasi": 10,
+   "durasi": 12.2,
    "bg": "navy",
    "transisi": "fade",
    "narasi": "Matahari tropis memanaskan atap yang gelap. Udara panas lebih ringan, jadi naik, dan terkumpul di atap yang tinggi, jauh di atas kepala penghuni.",
@@ -314,11 +602,13 @@
     "momen": [
      {
       "nama": "matahari",
-      "kata": "Matahari"
+      "kata": "Matahari",
+      "at": 0.2
      },
      {
       "nama": "panas",
-      "kata": "naik,"
+      "kata": "naik,",
+      "at": 6.44
      }
     ],
     "label": [
@@ -331,7 +621,8 @@
       ],
       "kata": "gelap.",
       "warna": "panas",
-      "sub": "menyerap panas matahari"
+      "sub": "menyerap panas matahari",
+      "at": 2.52
      },
      {
       "teks": "udara panas terkumpul",
@@ -342,7 +633,8 @@
       ],
       "kata": "terkumpul",
       "warna": "panas",
-      "sub": "jauh di atas penghuni"
+      "sub": "jauh di atas penghuni",
+      "at": 6.99
      }
     ]
    },
@@ -350,19 +642,142 @@
     {
      "file": "sfx/kilau.mp3",
      "kata": "Matahari",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 0.2
     },
     {
      "file": "sfx/naik.mp3",
      "kata": "naik,",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 6.44
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/4-panas-naik.mp3",
+    "durasi": 11.076,
+    "words": [
+     {
+      "w": "Matahari",
+      "start": 0.0,
+      "end": 0.715
+     },
+     {
+      "w": "tropis",
+      "start": 0.715,
+      "end": 1.073
+     },
+     {
+      "w": "memanaskan",
+      "start": 1.073,
+      "end": 1.789
+     },
+     {
+      "w": "atap",
+      "start": 1.789,
+      "end": 2.146
+     },
+     {
+      "w": "yang",
+      "start": 2.146,
+      "end": 2.325
+     },
+     {
+      "w": "gelap.",
+      "start": 2.325,
+      "end": 3.565
+     },
+     {
+      "w": "Udara",
+      "start": 3.565,
+      "end": 4.101
+     },
+     {
+      "w": "panas",
+      "start": 4.101,
+      "end": 4.459
+     },
+     {
+      "w": "lebih",
+      "start": 4.459,
+      "end": 4.817
+     },
+     {
+      "w": "ringan,",
+      "start": 4.817,
+      "end": 5.88
+     },
+     {
+      "w": "jadi",
+      "start": 5.88,
+      "end": 6.237
+     },
+     {
+      "w": "naik,",
+      "start": 6.237,
+      "end": 6.61
+     },
+     {
+      "w": "dan",
+      "start": 6.61,
+      "end": 6.788
+     },
+     {
+      "w": "terkumpul",
+      "start": 6.788,
+      "end": 7.325
+     },
+     {
+      "w": "di",
+      "start": 7.325,
+      "end": 7.504
+     },
+     {
+      "w": "atap",
+      "start": 7.504,
+      "end": 7.862
+     },
+     {
+      "w": "yang",
+      "start": 7.862,
+      "end": 8.041
+     },
+     {
+      "w": "tinggi,",
+      "start": 8.041,
+      "end": 9.118
+     },
+     {
+      "w": "jauh",
+      "start": 9.118,
+      "end": 9.297
+     },
+     {
+      "w": "di",
+      "start": 9.297,
+      "end": 9.476
+     },
+     {
+      "w": "atas",
+      "start": 9.476,
+      "end": 9.833
+     },
+     {
+      "w": "kepala",
+      "start": 9.833,
+      "end": 10.37
+     },
+     {
+      "w": "penghuni.",
+      "start": 10.37,
+      "end": 11.076
+     }
+    ]
+   }
   },
   {
    "id": "sejuk-masuk",
    "type": "joglo3d",
-   "durasi": 9,
+   "durasi": 9.8,
    "bg": "navy",
    "transisi": "fade",
    "narasi": "Sementara itu, udara yang lebih sejuk masuk dari bawah, lewat celah dinding papan dan jendela. Inilah konveksi alami.",
@@ -393,7 +808,8 @@
     "momen": [
      {
       "nama": "sejuk",
-      "kata": "masuk"
+      "kata": "masuk",
+      "at": 2.56
      }
     ],
     "label": [
@@ -405,7 +821,8 @@
        1.5
       ],
       "kata": "celah",
-      "warna": "sejuk"
+      "warna": "sejuk",
+      "at": 4.65
      },
      {
       "teks": "dinding papan berongga",
@@ -415,7 +832,8 @@
        -1
       ],
       "kata": "papan",
-      "sub": "papan kayu 3 cm, vertikal"
+      "sub": "papan kayu 3 cm, vertikal",
+      "at": 5.32
      },
      {
       "teks": "2 jendela depan",
@@ -426,7 +844,8 @@
       ],
       "kata": "jendela.",
       "warna": "sejuk",
-      "sub": "total 6 m²"
+      "sub": "total 6 m²",
+      "at": 5.83
      },
      {
       "teks": "konveksi alami",
@@ -436,7 +855,8 @@
        0
       ],
       "kata": "konveksi",
-      "sub": "sejuk masuk bawah, panas naik"
+      "sub": "sejuk masuk bawah, panas naik",
+      "at": 7.7
      }
     ]
    },
@@ -445,14 +865,111 @@
      "file": "sfx/angin.mp3",
      "kata": "masuk",
      "volume": 0.55,
-     "durasi": 7
+     "durasi": 7,
+     "at": 2.56
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/5-sejuk-masuk.mp3",
+    "durasi": 8.699,
+    "words": [
+     {
+      "w": "Sementara",
+      "start": 0.0,
+      "end": 0.675
+     },
+     {
+      "w": "itu,",
+      "start": 0.675,
+      "end": 1.013
+     },
+     {
+      "w": "udara",
+      "start": 1.013,
+      "end": 1.52
+     },
+     {
+      "w": "yang",
+      "start": 1.52,
+      "end": 1.688
+     },
+     {
+      "w": "lebih",
+      "start": 1.688,
+      "end": 2.026
+     },
+     {
+      "w": "sejuk",
+      "start": 2.026,
+      "end": 2.364
+     },
+     {
+      "w": "masuk",
+      "start": 2.364,
+      "end": 2.702
+     },
+     {
+      "w": "dari",
+      "start": 2.702,
+      "end": 3.039
+     },
+     {
+      "w": "bawah,",
+      "start": 3.039,
+      "end": 4.109
+     },
+     {
+      "w": "lewat",
+      "start": 4.109,
+      "end": 4.446
+     },
+     {
+      "w": "celah",
+      "start": 4.446,
+      "end": 4.784
+     },
+     {
+      "w": "dinding",
+      "start": 4.784,
+      "end": 5.122
+     },
+     {
+      "w": "papan",
+      "start": 5.122,
+      "end": 5.459
+     },
+     {
+      "w": "dan",
+      "start": 5.459,
+      "end": 5.628
+     },
+     {
+      "w": "jendela.",
+      "start": 5.628,
+      "end": 6.135
+     },
+     {
+      "w": "Inilah",
+      "start": 6.135,
+      "end": 7.495
+     },
+     {
+      "w": "konveksi",
+      "start": 7.495,
+      "end": 8.001
+     },
+     {
+      "w": "alami.",
+      "start": 8.001,
+      "end": 8.699
+     }
+    ]
+   }
   },
   {
    "id": "tetangga",
    "type": "joglo3d",
-   "durasi": 9,
+   "durasi": 9.3,
    "bg": "navy",
    "transisi": "fade",
    "narasi": "Dinding panjangnya menghadap barat dan timur, tapi terlindung bayangan rumah tetangga yang hanya berjarak satu sampai dua meter.",
@@ -484,7 +1001,8 @@
     "momen": [
      {
       "nama": "tetangga",
-      "kata": "tetangga"
+      "kata": "tetangga",
+      "at": 5.14
      }
     ],
     "label": [
@@ -495,7 +1013,8 @@
        2,
        5
       ],
-      "kata": "barat"
+      "kata": "barat",
+      "at": 1.65
      },
      {
       "teks": "rumah tetangga 1–2 m",
@@ -505,7 +1024,8 @@
        -4
       ],
       "kata": "tetangga",
-      "sub": "membayangi dinding"
+      "sub": "membayangi dinding",
+      "at": 5.14
      }
     ]
    },
@@ -519,14 +1039,111 @@
     {
      "file": "sfx/tik.mp3",
      "kata": "tetangga",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 5.14
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/6-tetangga.mp3",
+    "durasi": 8.176,
+    "words": [
+     {
+      "w": "Dinding",
+      "start": 0.0,
+      "end": 0.362
+     },
+     {
+      "w": "panjangnya",
+      "start": 0.362,
+      "end": 0.905
+     },
+     {
+      "w": "menghadap",
+      "start": 0.905,
+      "end": 1.447
+     },
+     {
+      "w": "barat",
+      "start": 1.447,
+      "end": 1.809
+     },
+     {
+      "w": "dan",
+      "start": 1.809,
+      "end": 1.99
+     },
+     {
+      "w": "timur,",
+      "start": 1.99,
+      "end": 2.352
+     },
+     {
+      "w": "tapi",
+      "start": 2.352,
+      "end": 3.489
+     },
+     {
+      "w": "terlindung",
+      "start": 3.489,
+      "end": 4.032
+     },
+     {
+      "w": "bayangan",
+      "start": 4.032,
+      "end": 4.575
+     },
+     {
+      "w": "rumah",
+      "start": 4.575,
+      "end": 4.937
+     },
+     {
+      "w": "tetangga",
+      "start": 4.937,
+      "end": 5.48
+     },
+     {
+      "w": "yang",
+      "start": 5.48,
+      "end": 5.66
+     },
+     {
+      "w": "hanya",
+      "start": 5.66,
+      "end": 6.022
+     },
+     {
+      "w": "berjarak",
+      "start": 6.022,
+      "end": 6.565
+     },
+     {
+      "w": "satu",
+      "start": 6.565,
+      "end": 7.072
+     },
+     {
+      "w": "sampai",
+      "start": 7.072,
+      "end": 7.434
+     },
+     {
+      "w": "dua",
+      "start": 7.434,
+      "end": 7.615
+     },
+     {
+      "w": "meter.",
+      "start": 7.615,
+      "end": 8.176
+     }
+    ]
+   }
   },
   {
    "id": "data",
    "type": "counter",
-   "durasi": 8,
+   "durasi": 10.8,
    "bg": "cokelat",
    "transisi": "iris",
    "narasi": "Diukur selama 17 hari, hasilnya: pukul satu siang, di dalam rumah 3,3 derajat lebih sejuk dari luar.",
@@ -548,14 +1165,106 @@
     {
      "file": "sfx/gong.mp3",
      "kata": "lebih",
-     "volume": 0.35
+     "volume": 0.35,
+     "at": 7.59
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/7-data.mp3",
+    "durasi": 9.456,
+    "words": [
+     {
+      "w": "Diukur",
+      "start": 0.0,
+      "end": 0.386
+     },
+     {
+      "w": "selama",
+      "start": 0.386,
+      "end": 0.965
+     },
+     {
+      "w": "17",
+      "start": 0.965,
+      "end": 1.351
+     },
+     {
+      "w": "hari,",
+      "start": 1.351,
+      "end": 2.522
+     },
+     {
+      "w": "hasilnya:",
+      "start": 2.522,
+      "end": 3.985
+     },
+     {
+      "w": "pukul",
+      "start": 3.985,
+      "end": 4.371
+     },
+     {
+      "w": "satu",
+      "start": 4.371,
+      "end": 4.758
+     },
+     {
+      "w": "siang,",
+      "start": 4.758,
+      "end": 5.142
+     },
+     {
+      "w": "di",
+      "start": 5.142,
+      "end": 5.335
+     },
+     {
+      "w": "dalam",
+      "start": 5.335,
+      "end": 5.721
+     },
+     {
+      "w": "rumah",
+      "start": 5.721,
+      "end": 6.232
+     },
+     {
+      "w": "3,3",
+      "start": 6.232,
+      "end": 6.811
+     },
+     {
+      "w": "derajat",
+      "start": 6.811,
+      "end": 7.39
+     },
+     {
+      "w": "lebih",
+      "start": 7.39,
+      "end": 7.776
+     },
+     {
+      "w": "sejuk",
+      "start": 7.776,
+      "end": 8.163
+     },
+     {
+      "w": "dari",
+      "start": 8.163,
+      "end": 8.549
+     },
+     {
+      "w": "luar.",
+      "start": 8.549,
+      "end": 9.456
+     }
+    ]
+   }
   },
   {
    "id": "belum-sempurna",
    "type": "joglo3d",
-   "durasi": 9,
+   "durasi": 12.7,
    "bg": "navy",
    "transisi": "iris",
    "narasi": "Padahal rumah ini belum sempurna. Atapnya gelap, jendelanya kecil, dan tak ada pohon peneduh. Tetap saja, siang hari lebih sejuk.",
@@ -594,7 +1303,8 @@
        3.4
       ],
       "kata": "gelap,",
-      "warna": "panas"
+      "warna": "panas",
+      "at": 3.62
      },
      {
       "teks": "jendela kecil",
@@ -605,7 +1315,8 @@
       ],
       "kata": "kecil,",
       "warna": "panas",
-      "sub": "6 m², ideal min. 18 m²"
+      "sub": "6 m², ideal min. 18 m²",
+      "at": 5.46
      },
      {
       "teks": "tanpa pohon peneduh",
@@ -615,7 +1326,8 @@
        12
       ],
       "kata": "pohon",
-      "warna": "panas"
+      "warna": "panas",
+      "at": 6.81
      }
     ]
    },
@@ -623,19 +1335,128 @@
     {
      "file": "sfx/tik.mp3",
      "kata": "gelap,",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 3.62
     },
     {
      "file": "sfx/tik.mp3",
      "kata": "kecil,",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 5.46
     },
     {
      "file": "sfx/tik.mp3",
      "kata": "pohon",
-     "volume": 0.5
+     "volume": 0.5,
+     "at": 6.81
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/8-belum-sempurna.mp3",
+    "durasi": 11.363,
+    "words": [
+     {
+      "w": "Padahal",
+      "start": 0.0,
+      "end": 0.532
+     },
+     {
+      "w": "rumah",
+      "start": 0.532,
+      "end": 0.886
+     },
+     {
+      "w": "ini",
+      "start": 0.886,
+      "end": 1.241
+     },
+     {
+      "w": "belum",
+      "start": 1.241,
+      "end": 1.596
+     },
+     {
+      "w": "sempurna.",
+      "start": 1.596,
+      "end": 2.127
+     },
+     {
+      "w": "Atapnya",
+      "start": 2.127,
+      "end": 3.42
+     },
+     {
+      "w": "gelap,",
+      "start": 3.42,
+      "end": 3.774
+     },
+     {
+      "w": "jendelanya",
+      "start": 3.774,
+      "end": 5.256
+     },
+     {
+      "w": "kecil,",
+      "start": 5.256,
+      "end": 5.763
+     },
+     {
+      "w": "dan",
+      "start": 5.763,
+      "end": 5.94
+     },
+     {
+      "w": "tak",
+      "start": 5.94,
+      "end": 6.256
+     },
+     {
+      "w": "ada",
+      "start": 6.256,
+      "end": 6.611
+     },
+     {
+      "w": "pohon",
+      "start": 6.611,
+      "end": 6.965
+     },
+     {
+      "w": "peneduh.",
+      "start": 6.965,
+      "end": 8.327
+     },
+     {
+      "w": "Tetap",
+      "start": 8.327,
+      "end": 8.681
+     },
+     {
+      "w": "saja,",
+      "start": 8.681,
+      "end": 9.821
+     },
+     {
+      "w": "siang",
+      "start": 9.821,
+      "end": 9.998
+     },
+     {
+      "w": "hari",
+      "start": 9.998,
+      "end": 10.353
+     },
+     {
+      "w": "lebih",
+      "start": 10.353,
+      "end": 10.707
+     },
+     {
+      "w": "sejuk.",
+      "start": 10.707,
+      "end": 11.363
+     }
+    ]
+   }
   },
   {
    "id": "penutup",
@@ -656,7 +1477,68 @@
      "at": 0.3,
      "volume": 0.4
     }
-   ]
+   ],
+   "vo": {
+    "file": "audio/joglo-puhti/9-penutup.mp3",
+    "durasi": 5.695,
+    "words": [
+     {
+      "w": "Jadi,",
+      "start": 0.0,
+      "end": 0.373
+     },
+     {
+      "w": "rumah",
+      "start": 0.373,
+      "end": 0.875
+     },
+     {
+      "w": "Jawa",
+      "start": 0.875,
+      "end": 1.248
+     },
+     {
+      "w": "sudah",
+      "start": 1.248,
+      "end": 1.621
+     },
+     {
+      "w": "menerapkan",
+      "start": 1.621,
+      "end": 2.367
+     },
+     {
+      "w": "konveksi",
+      "start": 2.367,
+      "end": 2.926
+     },
+     {
+      "w": "alami,",
+      "start": 2.926,
+      "end": 4.221
+     },
+     {
+      "w": "jauh",
+      "start": 4.221,
+      "end": 4.408
+     },
+     {
+      "w": "sebelum",
+      "start": 4.408,
+      "end": 4.967
+     },
+     {
+      "w": "ada",
+      "start": 4.967,
+      "end": 5.34
+     },
+     {
+      "w": "AC.",
+      "start": 5.34,
+      "end": 5.695
+     }
+    ]
+   }
   },
   {
    "id": "sumber",
@@ -670,6 +1552,37 @@
      "Buku teks Fisika SMA (Kemendikbud) — Suhu, Kalor, dan Perpindahan Kalor (konveksi)"
     ],
     "catatan": "Model 3D disusun dari denah, potongan & ukuran dalam paper; ornamen disederhanakan. 3,3 °C = penurunan maksimal (±13.00); rata-rata harian 0,8 °C."
+   },
+   "vo": {
+    "file": "audio/joglo-puhti/10-sumber.mp3",
+    "durasi": 1.802,
+    "words": [
+     {
+      "w": "Sumber",
+      "start": 0.0,
+      "end": 0.359
+     },
+     {
+      "w": "riset",
+      "start": 0.359,
+      "end": 0.718
+     },
+     {
+      "w": "ada",
+      "start": 0.718,
+      "end": 1.077
+     },
+     {
+      "w": "di",
+      "start": 1.077,
+      "end": 1.256
+     },
+     {
+      "w": "layar.",
+      "start": 1.256,
+      "end": 1.802
+     }
+    ]
    }
   }
  ]
