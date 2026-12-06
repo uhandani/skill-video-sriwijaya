@@ -1,0 +1,1151 @@
+{
+ "id": "PindahRuasPart3",
+ "judul": "Rahasia Pindah Ruas · Part 3: Level 1 sampai 5",
+ "pilar": "Ruang Hitung",
+ "kurikulum": "SMP Kelas 7 — Persamaan Linear Satu Variabel",
+ "rasio": "9:16",
+ "sumber": [
+  "Buku Siswa Matematika SMP/MTs Kelas VII (Kemendikbud) — persamaan linear satu variabel",
+  "Wikipedia, “Inverse element” — operasi invers (lawan) penjumlahan dan perkalian",
+  "Wikipedia, “Equation” — memindahkan suku dengan operasi lawan di kedua ruas"
+ ],
+ "thumbnail": {
+  "hook": "Kamu Sampai\n*Level Berapa?*",
+  "sub": "Rahasia Pindah Ruas · Part 3",
+  "elemen": [
+   {
+    "jenis": "orang",
+    "x": 250,
+    "y": 930,
+    "skala": 1.3
+   },
+   {
+    "jenis": "timbangan",
+    "x": 780,
+    "y": 930,
+    "skala": 1.2
+   }
+  ],
+  "tex": "\\g{5x - 7 = 3x + 9}"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "title",
+   "durasi": 8.3,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "iris",
+   "narasi": "Lima soal persamaan. Level satu pasti bisa. Kamu berhenti di level berapa?",
+   "props": {
+    "kicker": "Rahasia Pindah Ruas · Part 3",
+    "judul": "Level berapa?",
+    "sub": "Lima soal persamaan. Level satu pasti bisa.",
+    "tandaTanya": true
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "orang",
+      "x": 170,
+      "y": 1740,
+      "skala": 1.1,
+      "gerak": "geser",
+      "at": 0.3
+     },
+     {
+      "jenis": "buku",
+      "x": 800,
+      "y": 1740,
+      "skala": 1.0,
+      "gerak": "melayang",
+      "at": 0.6
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/1-hook.mp3",
+    "durasi": 6.949,
+    "words": [
+     {
+      "w": "Lima",
+      "start": 0.0,
+      "end": 0.352
+     },
+     {
+      "w": "soal",
+      "start": 0.352,
+      "end": 0.528
+     },
+     {
+      "w": "persamaan.",
+      "start": 0.528,
+      "end": 1.055
+     },
+     {
+      "w": "Level",
+      "start": 1.055,
+      "end": 2.399
+     },
+     {
+      "w": "satu",
+      "start": 2.399,
+      "end": 2.751
+     },
+     {
+      "w": "pasti",
+      "start": 2.751,
+      "end": 3.103
+     },
+     {
+      "w": "bisa.",
+      "start": 3.103,
+      "end": 3.679
+     },
+     {
+      "w": "Kamu",
+      "start": 3.679,
+      "end": 4.031
+     },
+     {
+      "w": "berhenti",
+      "start": 4.031,
+      "end": 5.692
+     },
+     {
+      "w": "di",
+      "start": 5.692,
+      "end": 5.867
+     },
+     {
+      "w": "level",
+      "start": 5.867,
+      "end": 6.219
+     },
+     {
+      "w": "berapa?",
+      "start": 6.219,
+      "end": 6.949
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-1",
+   "type": "equation",
+   "durasi": 12.8,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Level satu. x tambah delapan sama dengan lima belas. Lawan tambah delapan adalah kurang delapan. Jadi x sama dengan tujuh.",
+   "props": {
+    "judul": "Level 1 · mudah",
+    "size": 76,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "x + 8 = 15",
+      "kata": "tambah",
+      "at": 2.29
+     },
+     {
+      "tex": "x = 15 - 8",
+      "kata": "Lawan",
+      "operasi": "\\text{kurangi } 8 \\text{ di kedua ruas}",
+      "at": 5.84
+     },
+     {
+      "tex": "x = 7",
+      "kata": "Jadi",
+      "at": 9.61
+     }
+    ]
+   },
+   "tts": "Level satu. eks tambah delapan sama dengan lima belas. Lawan tambah delapan adalah kurang delapan. Jadi eks sama dengan tujuh.",
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "orang",
+      "x": 500,
+      "y": 1740,
+      "skala": 1.1,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/2-level-1.mp3",
+    "durasi": 11.494,
+    "words": [
+     {
+      "w": "Level",
+      "start": 0.0,
+      "end": 0.37
+     },
+     {
+      "w": "satu.",
+      "start": 0.37,
+      "end": 0.739
+     },
+     {
+      "w": "x",
+      "start": 0.739,
+      "end": 2.09
+     },
+     {
+      "w": "tambah",
+      "start": 2.09,
+      "end": 2.459
+     },
+     {
+      "w": "delapan",
+      "start": 2.459,
+      "end": 3.138
+     },
+     {
+      "w": "sama",
+      "start": 3.138,
+      "end": 3.507
+     },
+     {
+      "w": "dengan",
+      "start": 3.507,
+      "end": 3.877
+     },
+     {
+      "w": "lima",
+      "start": 3.877,
+      "end": 4.246
+     },
+     {
+      "w": "belas.",
+      "start": 4.246,
+      "end": 5.636
+     },
+     {
+      "w": "Lawan",
+      "start": 5.636,
+      "end": 6.005
+     },
+     {
+      "w": "tambah",
+      "start": 6.005,
+      "end": 6.375
+     },
+     {
+      "w": "delapan",
+      "start": 6.375,
+      "end": 6.929
+     },
+     {
+      "w": "adalah",
+      "start": 6.929,
+      "end": 7.484
+     },
+     {
+      "w": "kurang",
+      "start": 7.484,
+      "end": 7.853
+     },
+     {
+      "w": "delapan.",
+      "start": 7.853,
+      "end": 9.407
+     },
+     {
+      "w": "Jadi",
+      "start": 9.407,
+      "end": 9.953
+     },
+     {
+      "w": "x",
+      "start": 9.953,
+      "end": 10.137
+     },
+     {
+      "w": "sama",
+      "start": 10.137,
+      "end": 10.507
+     },
+     {
+      "w": "dengan",
+      "start": 10.507,
+      "end": 10.877
+     },
+     {
+      "w": "tujuh.",
+      "start": 10.877,
+      "end": 11.494
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-2",
+   "type": "equation",
+   "durasi": 12.8,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Level dua. Empat x sama dengan dua puluh delapan. Empat dikali x, lawannya bagi empat. Jadi x sama dengan tujuh.",
+   "props": {
+    "judul": "Level 2 · mudah",
+    "size": 76,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "4x = 28",
+      "kata": "Empat",
+      "at": 0.8
+     },
+     {
+      "tex": "x = 28 \\div 4",
+      "kata": "lawannya",
+      "operasi": "\\text{bagi } 4 \\text{ di kedua ruas}",
+      "at": 7.04
+     },
+     {
+      "tex": "x = 7",
+      "kata": "Jadi",
+      "at": 9.54
+     }
+    ]
+   },
+   "tts": "Level dua. Empat eks sama dengan dua puluh delapan. Empat dikali eks, lawannya bagi empat. Jadi eks sama dengan tujuh.",
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "buku",
+      "x": 500,
+      "y": 1740,
+      "skala": 1.0,
+      "gerak": "melayang",
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/3-level-2.mp3",
+    "durasi": 11.494,
+    "words": [
+     {
+      "w": "Level",
+      "start": 0.0,
+      "end": 0.403
+     },
+     {
+      "w": "dua.",
+      "start": 0.403,
+      "end": 0.604
+     },
+     {
+      "w": "Empat",
+      "start": 0.604,
+      "end": 2.321
+     },
+     {
+      "w": "x",
+      "start": 2.321,
+      "end": 2.522
+     },
+     {
+      "w": "sama",
+      "start": 2.522,
+      "end": 2.925
+     },
+     {
+      "w": "dengan",
+      "start": 2.925,
+      "end": 3.328
+     },
+     {
+      "w": "dua",
+      "start": 3.328,
+      "end": 3.529
+     },
+     {
+      "w": "puluh",
+      "start": 3.529,
+      "end": 3.932
+     },
+     {
+      "w": "delapan.",
+      "start": 3.932,
+      "end": 5.626
+     },
+     {
+      "w": "Empat",
+      "start": 5.626,
+      "end": 6.029
+     },
+     {
+      "w": "dikali",
+      "start": 6.029,
+      "end": 6.633
+     },
+     {
+      "w": "x,",
+      "start": 6.633,
+      "end": 6.835
+     },
+     {
+      "w": "lawannya",
+      "start": 6.835,
+      "end": 7.439
+     },
+     {
+      "w": "bagi",
+      "start": 7.439,
+      "end": 7.842
+     },
+     {
+      "w": "empat.",
+      "start": 7.842,
+      "end": 9.341
+     },
+     {
+      "w": "Jadi",
+      "start": 9.341,
+      "end": 9.934
+     },
+     {
+      "w": "x",
+      "start": 9.934,
+      "end": 10.135
+     },
+     {
+      "w": "sama",
+      "start": 10.135,
+      "end": 10.538
+     },
+     {
+      "w": "dengan",
+      "start": 10.538,
+      "end": 10.941
+     },
+     {
+      "w": "tujuh.",
+      "start": 10.941,
+      "end": 11.494
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-3",
+   "type": "equation",
+   "durasi": 13.0,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Level tiga. x dibagi tiga sama dengan lima. x dibagi tiga, lawannya kali tiga. Jadi x sama dengan lima belas.",
+   "props": {
+    "judul": "Level 3 · sedang",
+    "size": 76,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "\\frac{x}{3} = 5",
+      "kata": "dibagi",
+      "at": 2.32
+     },
+     {
+      "tex": "x = 5 \\cdot 3",
+      "kata": "lawannya",
+      "operasi": "\\text{kali } 3 \\text{ di kedua ruas}",
+      "at": 6.97
+     },
+     {
+      "tex": "x = 15",
+      "kata": "Jadi",
+      "at": 9.34
+     }
+    ]
+   },
+   "tts": "Level tiga. eks dibagi tiga sama dengan lima. eks dibagi tiga, lawannya kali tiga. Jadi eks sama dengan lima belas.",
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "timbangan",
+      "x": 500,
+      "y": 1740,
+      "skala": 0.9,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/4-level-3.mp3",
+    "durasi": 11.651,
+    "words": [
+     {
+      "w": "Level",
+      "start": 0.0,
+      "end": 0.393
+     },
+     {
+      "w": "tiga.",
+      "start": 0.393,
+      "end": 1.923
+     },
+     {
+      "w": "x",
+      "start": 1.923,
+      "end": 2.12
+     },
+     {
+      "w": "dibagi",
+      "start": 2.12,
+      "end": 2.709
+     },
+     {
+      "w": "tiga",
+      "start": 2.709,
+      "end": 3.102
+     },
+     {
+      "w": "sama",
+      "start": 3.102,
+      "end": 3.495
+     },
+     {
+      "w": "dengan",
+      "start": 3.495,
+      "end": 3.889
+     },
+     {
+      "w": "lima.",
+      "start": 3.889,
+      "end": 5.441
+     },
+     {
+      "w": "x",
+      "start": 5.441,
+      "end": 5.638
+     },
+     {
+      "w": "dibagi",
+      "start": 5.638,
+      "end": 6.228
+     },
+     {
+      "w": "tiga,",
+      "start": 6.228,
+      "end": 6.771
+     },
+     {
+      "w": "lawannya",
+      "start": 6.771,
+      "end": 7.361
+     },
+     {
+      "w": "kali",
+      "start": 7.361,
+      "end": 7.754
+     },
+     {
+      "w": "tiga.",
+      "start": 7.754,
+      "end": 9.138
+     },
+     {
+      "w": "Jadi",
+      "start": 9.138,
+      "end": 9.531
+     },
+     {
+      "w": "x",
+      "start": 9.531,
+      "end": 9.943
+     },
+     {
+      "w": "sama",
+      "start": 9.943,
+      "end": 10.337
+     },
+     {
+      "w": "dengan",
+      "start": 10.337,
+      "end": 10.73
+     },
+     {
+      "w": "lima",
+      "start": 10.73,
+      "end": 11.123
+     },
+     {
+      "w": "belas.",
+      "start": 11.123,
+      "end": 11.651
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-4",
+   "type": "equation",
+   "durasi": 14.7,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Level empat. Dua x tambah tiga sama dengan sebelas. Urutannya: lepas tambah-kurang dulu, baru kali-bagi. Jadi x sama dengan empat.",
+   "props": {
+    "judul": "Level 4 · tantangan",
+    "size": 76,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "2x + 3 = 11",
+      "kata": "Dua",
+      "at": 2.07
+     },
+     {
+      "tex": "2x = 8",
+      "kata": "lepas",
+      "operasi": "\\text{kurangi } 3 \\text{ di kedua ruas}",
+      "at": 6.37
+     },
+     {
+      "tex": "x = 4",
+      "kata": "Jadi",
+      "at": 11.34
+     }
+    ]
+   },
+   "tts": "Level empat. Dua eks tambah tiga sama dengan sebelas. Urutannya: lepas tambah-kurang dulu, baru kali-bagi. Jadi eks sama dengan empat.",
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "gulungan",
+      "x": 500,
+      "y": 1740,
+      "skala": 0.9,
+      "gerak": "melayang",
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/5-level-4.mp3",
+    "durasi": 13.322,
+    "words": [
+     {
+      "w": "Level",
+      "start": 0.0,
+      "end": 0.382
+     },
+     {
+      "w": "empat.",
+      "start": 0.382,
+      "end": 1.873
+     },
+     {
+      "w": "Dua",
+      "start": 1.873,
+      "end": 2.064
+     },
+     {
+      "w": "x",
+      "start": 2.064,
+      "end": 2.255
+     },
+     {
+      "w": "tambah",
+      "start": 2.255,
+      "end": 2.637
+     },
+     {
+      "w": "tiga",
+      "start": 2.637,
+      "end": 3.019
+     },
+     {
+      "w": "sama",
+      "start": 3.019,
+      "end": 3.401
+     },
+     {
+      "w": "dengan",
+      "start": 3.401,
+      "end": 3.783
+     },
+     {
+      "w": "sebelas.",
+      "start": 3.783,
+      "end": 4.356
+     },
+     {
+      "w": "Urutannya:",
+      "start": 4.356,
+      "end": 6.173
+     },
+     {
+      "w": "lepas",
+      "start": 6.173,
+      "end": 7.708
+     },
+     {
+      "w": "tambah-kurang",
+      "start": 7.708,
+      "end": 8.472
+     },
+     {
+      "w": "dulu,",
+      "start": 8.472,
+      "end": 8.854
+     },
+     {
+      "w": "baru",
+      "start": 8.854,
+      "end": 9.359
+     },
+     {
+      "w": "kali-bagi.",
+      "start": 9.359,
+      "end": 11.142
+     },
+     {
+      "w": "Jadi",
+      "start": 11.142,
+      "end": 11.524
+     },
+     {
+      "w": "x",
+      "start": 11.524,
+      "end": 11.929
+     },
+     {
+      "w": "sama",
+      "start": 11.929,
+      "end": 12.311
+     },
+     {
+      "w": "dengan",
+      "start": 12.311,
+      "end": 12.693
+     },
+     {
+      "w": "empat.",
+      "start": 12.693,
+      "end": 13.322
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-5",
+   "type": "equation",
+   "durasi": 15.5,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Level lima. Lima x kurang tujuh sama dengan tiga x tambah sembilan. x ada di dua ruas? Kumpulkan dulu di satu sisi. Jadi x sama dengan delapan.",
+   "props": {
+    "judul": "Level 5 · sulit",
+    "size": 76,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "5x - 7 = 3x + 9",
+      "kata": "Lima",
+      "at": 0.59
+     },
+     {
+      "tex": "2x - 7 = 9",
+      "kata": "Kumpulkan",
+      "operasi": "\\text{kurangi } 3x \\text{ di kedua ruas}",
+      "at": 8.02
+     },
+     {
+      "tex": "x = 8",
+      "kata": "Jadi",
+      "at": 12.11
+     }
+    ]
+   },
+   "tts": "Level lima. Lima eks kurang tujuh sama dengan tiga eks tambah sembilan. eks ada di dua ruas? Kumpulkan dulu di satu sisi. Jadi eks sama dengan delapan.",
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "orang",
+      "x": 500,
+      "y": 1740,
+      "skala": 1.1,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/6-level-5.mp3",
+    "durasi": 14.211,
+    "words": [
+     {
+      "w": "Level",
+      "start": 0.0,
+      "end": 0.388
+     },
+     {
+      "w": "lima.",
+      "start": 0.388,
+      "end": 1.886
+     },
+     {
+      "w": "Lima",
+      "start": 1.886,
+      "end": 2.274
+     },
+     {
+      "w": "x",
+      "start": 2.274,
+      "end": 2.468
+     },
+     {
+      "w": "kurang",
+      "start": 2.468,
+      "end": 2.856
+     },
+     {
+      "w": "tujuh",
+      "start": 2.856,
+      "end": 3.243
+     },
+     {
+      "w": "sama",
+      "start": 3.243,
+      "end": 3.631
+     },
+     {
+      "w": "dengan",
+      "start": 3.631,
+      "end": 4.019
+     },
+     {
+      "w": "tiga",
+      "start": 4.019,
+      "end": 4.406
+     },
+     {
+      "w": "x",
+      "start": 4.406,
+      "end": 4.6
+     },
+     {
+      "w": "tambah",
+      "start": 4.6,
+      "end": 4.988
+     },
+     {
+      "w": "sembilan.",
+      "start": 4.988,
+      "end": 5.569
+     },
+     {
+      "w": "x",
+      "start": 5.569,
+      "end": 5.763
+     },
+     {
+      "w": "ada",
+      "start": 5.763,
+      "end": 7.242
+     },
+     {
+      "w": "di",
+      "start": 7.242,
+      "end": 7.435
+     },
+     {
+      "w": "dua",
+      "start": 7.436,
+      "end": 7.629
+     },
+     {
+      "w": "ruas?",
+      "start": 7.629,
+      "end": 7.823
+     },
+     {
+      "w": "Kumpulkan",
+      "start": 7.823,
+      "end": 9.486
+     },
+     {
+      "w": "dulu",
+      "start": 9.486,
+      "end": 9.873
+     },
+     {
+      "w": "di",
+      "start": 9.873,
+      "end": 10.067
+     },
+     {
+      "w": "satu",
+      "start": 10.067,
+      "end": 10.455
+     },
+     {
+      "w": "sisi.",
+      "start": 10.455,
+      "end": 11.912
+     },
+     {
+      "w": "Jadi",
+      "start": 11.912,
+      "end": 12.508
+     },
+     {
+      "w": "x",
+      "start": 12.508,
+      "end": 12.702
+     },
+     {
+      "w": "sama",
+      "start": 12.702,
+      "end": 13.089
+     },
+     {
+      "w": "dengan",
+      "start": 13.089,
+      "end": 13.477
+     },
+     {
+      "w": "delapan.",
+      "start": 13.477,
+      "end": 14.211
+     }
+    ]
+   }
+  },
+  {
+   "id": "bonus",
+   "type": "equation",
+   "durasi": 11.0,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Bonus! Tiga kurung x kurang dua sama dengan dua kurung x tambah satu. Jawab di komentar, nanti dibahas.",
+   "props": {
+    "judul": "Bonus",
+    "size": 76,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "3(x - 2) = 2(x + 1)",
+      "kata": "Tiga",
+      "at": 0.59
+     },
+     {
+      "tex": "\\text{Jawabannya di komentar}",
+      "kata": "komentar",
+      "at": 7.17
+     }
+    ]
+   },
+   "tts": "Bonus! Tiga kurung eks kurang dua sama dengan dua kurung eks tambah satu. Jawab di komentar, nanti dibahas.",
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "timbangan",
+      "x": 500,
+      "y": 1740,
+      "skala": 0.9,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/7-bonus.mp3",
+    "durasi": 9.665,
+    "words": [
+     {
+      "w": "Bonus!",
+      "start": 0.0,
+      "end": 0.394
+     },
+     {
+      "w": "Tiga",
+      "start": 0.394,
+      "end": 1.749
+     },
+     {
+      "w": "kurung",
+      "start": 1.749,
+      "end": 2.143
+     },
+     {
+      "w": "x",
+      "start": 2.143,
+      "end": 2.34
+     },
+     {
+      "w": "kurang",
+      "start": 2.34,
+      "end": 2.734
+     },
+     {
+      "w": "dua",
+      "start": 2.734,
+      "end": 2.931
+     },
+     {
+      "w": "sama",
+      "start": 2.931,
+      "end": 3.325
+     },
+     {
+      "w": "dengan",
+      "start": 3.325,
+      "end": 3.718
+     },
+     {
+      "w": "dua",
+      "start": 3.718,
+      "end": 3.915
+     },
+     {
+      "w": "kurung",
+      "start": 3.915,
+      "end": 4.309
+     },
+     {
+      "w": "x",
+      "start": 4.309,
+      "end": 4.506
+     },
+     {
+      "w": "tambah",
+      "start": 4.506,
+      "end": 4.9
+     },
+     {
+      "w": "satu.",
+      "start": 4.9,
+      "end": 5.294
+     },
+     {
+      "w": "Jawab",
+      "start": 5.294,
+      "end": 5.687
+     },
+     {
+      "w": "di",
+      "start": 5.687,
+      "end": 6.972
+     },
+     {
+      "w": "komentar,",
+      "start": 6.972,
+      "end": 7.563
+     },
+     {
+      "w": "nanti",
+      "start": 7.563,
+      "end": 8.909
+     },
+     {
+      "w": "dibahas.",
+      "start": 8.909,
+      "end": 9.665
+     }
+    ]
+   }
+  },
+  {
+   "id": "penutup",
+   "type": "outro",
+   "durasi": 8,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "fade",
+   "narasi": "Kamu sampai level berapa? Tulis di komentar.",
+   "tts": "Kamu sampai level berapa? Tulis di komentar.",
+   "props": {
+    "kesimpulan": "Level berapa kamu?",
+    "tex": "\\g{x = ?}",
+    "ajakan": "Tulis levelmu di komentar ↓"
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/8-penutup.mp3",
+    "durasi": 3.291,
+    "words": [
+     {
+      "w": "Kamu",
+      "start": 0.0,
+      "end": 0.28
+     },
+     {
+      "w": "sampai",
+      "start": 0.28,
+      "end": 0.56
+     },
+     {
+      "w": "level",
+      "start": 0.56,
+      "end": 0.839
+     },
+     {
+      "w": "berapa?",
+      "start": 0.839,
+      "end": 2.331
+     },
+     {
+      "w": "Tulis",
+      "start": 2.331,
+      "end": 2.611
+     },
+     {
+      "w": "di",
+      "start": 2.611,
+      "end": 2.751
+     },
+     {
+      "w": "komentar.",
+      "start": 2.751,
+      "end": 3.291
+     }
+    ]
+   }
+  },
+  {
+   "id": "sumber",
+   "type": "sumber",
+   "durasi": 6,
+   "bg": "navy",
+   "narasi": "Sumber riset ada di layar.",
+   "props": {
+    "daftar": [
+     "Buku Siswa Matematika SMP/MTs Kelas VII (Kemendikbud) — persamaan linear satu variabel",
+     "Wikipedia, “Inverse element” — operasi invers (lawan) penjumlahan dan perkalian",
+     "Wikipedia, “Equation” — memindahkan suku dengan operasi lawan di kedua ruas"
+    ],
+    "catatan": "Semua jawaban sudah dicek dengan memasukkan kembali nilai x ke persamaan."
+   },
+   "vo": {
+    "file": "audio/pindah-ruas-part3/9-sumber.mp3",
+    "durasi": 1.802,
+    "words": [
+     {
+      "w": "Sumber",
+      "start": 0.0,
+      "end": 0.359
+     },
+     {
+      "w": "riset",
+      "start": 0.359,
+      "end": 0.718
+     },
+     {
+      "w": "ada",
+      "start": 0.718,
+      "end": 1.077
+     },
+     {
+      "w": "di",
+      "start": 1.077,
+      "end": 1.256
+     },
+     {
+      "w": "layar.",
+      "start": 1.256,
+      "end": 1.802
+     }
+    ]
+   }
+  }
+ ]
+}
