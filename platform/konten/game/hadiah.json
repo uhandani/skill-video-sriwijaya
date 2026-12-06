@@ -1,0 +1,8 @@
+{
+  "xpPerTingkat": 10,
+  "bintangBenar": 1,
+  "materialDasar": 2,
+  "bonusBelajarDariSalahXp": 5,
+  "lancar": { "xp": 50, "material": 20 },
+  "apiObor": { "maksJedaHariKosong": 2 }
+}
