@@ -3,39 +3,41 @@
 @font-face{font-family:"UD Cormorant";src:url("fonts/CormorantGaramond-latin.woff2") format("woff2");font-weight:300 700}
 @font-face{font-family:"UD Mulish";src:url("fonts/Mulish-latin.woff2") format("woff2");font-weight:200 1000}
 @font-face{font-family:"UD Plex";src:url("fonts/IBMPlexMono-Bold.ttf");font-weight:700}
-:root{--emas:#EDB53D;--emasMuda:#F8DA88;--krem:#F1E6D0;--giok:#5FC9A8;--senja:#E0773A}
+:root{--emas:#EDB53D;--emasMuda:#F8DA88;--krem:#F1E6D0;--giok:#9CC3F2;--senja:#E0773A;--indigo:#26306E;--bata:#C9653A}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden}
-body{background:radial-gradient(ellipse at 50% 48%,#1f5e52 0%,#123a34 45%,#061915 100%);position:relative;font-family:"UD Mulish",sans-serif;color:var(--krem)}
-.motif{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(circle at 50% 100%,transparent 46%,var(--giok) 47%,var(--giok) 49%,transparent 50%);background-size:120px 60px}
+body{background:radial-gradient(ellipse at 50% 48%,#7a4e2c 0%,#4f3119 45%,#1f130a 100%);position:relative;font-family:"UD Mulish",sans-serif;color:var(--krem)}
+.motif{position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(45deg,transparent 0 34px,var(--emasMuda) 34px 37px,transparent 37px 52px,var(--bata) 52px 56px,transparent 56px 80px)}
 .frame{position:absolute;inset:40px;border:2px solid rgba(241,230,208,.3);border-radius:6px;pointer-events:none}
 .frame:before{content:"";position:absolute;inset:10px;border:1px solid rgba(237,181,61,.35)}
-.kicker{position:absolute;top:120px;width:100%;text-align:center;font-weight:800;font-size:28px;letter-spacing:.32em;color:var(--emas)}
-.title{position:absolute;top:165px;width:100%;text-align:center;font-family:"UD Cormorant",serif;font-weight:700;font-size:100px;line-height:1.0;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+.kicker{position:absolute;top:112px;width:100%;text-align:center;font-weight:800;font-size:28px;letter-spacing:.32em;color:var(--emas)}
+.title{position:absolute;top:158px;width:100%;text-align:center;font-family:"UD Cormorant",serif;font-weight:700;font-size:96px;line-height:1.02;text-shadow:0 6px 24px rgba(0,0,0,.5)}
 .title b{color:var(--emasMuda)}
-.sub{position:absolute;top:385px;width:100%;text-align:center;font-weight:700;font-size:34px;color:var(--giok)}
+.sub{position:absolute;top:372px;width:100%;text-align:center;font-weight:600;font-size:32px;color:var(--krem);opacity:.9}
 .sub em{font-style:normal;color:var(--emasMuda)}
-#c{position:absolute;left:0;top:450px;width:1080px;height:1130px}
-.lbl{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:25px;letter-spacing:.02em;padding:8px 18px;border-radius:999px;white-space:nowrap;background:rgba(6,25,21,.78);border:2px solid var(--emas);color:var(--emasMuda)}
+#c{-webkit-mask-image:linear-gradient(#000 82%,transparent 100%);mask-image:linear-gradient(#000 82%,transparent 100%);position:absolute;left:0;top:450px;width:1080px;height:1130px}
+.lbl{position:absolute;transform:translateY(-50%);font-weight:800;font-size:24px;letter-spacing:.03em;padding:7px 16px;border-radius:8px;white-space:nowrap;background:rgba(31,19,10,.82);border:2px solid var(--emas);color:var(--emasMuda)}
+.lbl.r{transform:translate(-100%,-50%)}
+#lead{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
 .lbl.cool{border-color:var(--giok);color:#bff3e0}
 .lbl.warm{border-color:var(--senja);color:#ffd2b3}
 .legend{position:absolute;top:1560px;left:0;width:100%;display:flex;justify-content:center;gap:34px;font-weight:800;font-size:27px}
 .legend span{display:flex;align-items:center;gap:12px}
 .legend i{display:inline-block;width:46px;height:10px;border-radius:5px}
-.pill{position:absolute;top:1625px;left:50%;transform:translateX(-50%);width:900px;text-align:center;background:linear-gradient(90deg,#8a3a16,#a84d1f);font-weight:800;font-size:32px;line-height:1.35;padding:20px 34px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.pill{position:absolute;top:1625px;left:50%;transform:translateX(-50%);width:900px;text-align:center;background:linear-gradient(90deg,#26306E,#34408a);border:2px solid rgba(237,181,61,.55);font-weight:800;font-size:32px;line-height:1.35;padding:20px 34px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .pill em{font-style:normal;color:var(--emasMuda)}
 .foot{position:absolute;bottom:92px;width:100%;text-align:center}
 .foot .mark{display:inline-flex;align-items:center;gap:16px;font-family:"UD Plex",monospace;font-weight:700;font-size:38px;letter-spacing:.2em}
 .foot img{width:54px;height:54px}.foot b{color:var(--emas)}
 </style></head><body>
 <div class="motif"></div><div class="frame"></div>
-<div class="kicker">RUANG SEMESTA · FISIKA</div>
-<div class="title">Kenapa Joglo<br><b>Tetap Sejuk?</b></div>
-<div class="sub">Rumah Joglo Puhti, Ngawi: rata-rata <em>±27,5 °C</em>, siang <em>turun 3,3 °C</em></div>
+<div class="kicker">RUANG NUSANTARA · JEJAK ILMU</div>
+<div class="title">Tanpa AC, Rumah Ini<br><b>Lebih Adem 3,3 °C</b></div>
+<div class="sub">Rahasia fisika Rumah Joglo Puhti, Ngawi</div>
 <canvas id="c" width="2160" height="2260"></canvas>
-<div id="labels"></div>
-<div class="legend"><span><i style="background:#5FC9A8"></i>udara sejuk</span><span><i style="background:#E0773A"></i>udara panas</span><span><i style="background:#EDB53D"></i>panas matahari</span></div>
-<div class="pill">Udara sejuk masuk <em>rendah</em> lewat dinding berpori, udara panas <em>naik</em> & terkumpul di atap yang tinggi</div>
+<svg id="lead" viewBox="0 0 1080 1920"></svg><div id="labels"></div>
+<div class="legend"><span><i style="background:#9CC3F2"></i>udara sejuk</span><span><i style="background:#E0773A"></i>udara panas</span><span><i style="background:#EDB53D"></i>panas matahari</span></div>
+<div class="pill">Udara sejuk masuk <em>rendah</em> lewat celah dinding,<br>udara panas <em>naik</em> & terkumpul di atap yang tinggi</div>
 <div class="foot"><div class="mark"><img src="mark.svg"><span><b>UD</b>CATION</span></div></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 <script type="module">
@@ -50,7 +52,7 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(32,W/H,0.1,200);
 camera.position.set(26,14,35);camera.lookAt(-1.2,7.2,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
 
-scene.add(new THREE.HemisphereLight(0xdff7ee,0x123a34,0.9));
+scene.add(new THREE.HemisphereLight(0xfff0dc,0x3a2412,0.9));
 const sun=new THREE.DirectionalLight(0xffe2a8,2.2);sun.position.set(-14,22,10);sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:60});
 scene.add(sun);
@@ -61,7 +63,7 @@ const edge=(mesh,color=GOLD,op=.9)=>{const e=new THREE.LineSegments(new THREE.Ed
 const box=(w,h,d,x,y,z,mat,ed=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(ed)edge(m,GOLD,.55);return m;};
 
 // ground disc
-const g=new THREE.Mesh(new THREE.CircleGeometry(17,64),M(0x0f3a33,{roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g);
+const g=new THREE.Mesh(new THREE.CircleGeometry(17,64),M(0x2b1a0d,{roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g);
 const ring=new THREE.Mesh(new THREE.RingGeometry(16.6,16.8,96),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.5}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;scene.add(ring);
 
 // bebatur (umpak platform)
@@ -126,24 +128,31 @@ function gradArrow(points,c0,c1){ // potong jadi beberapa ruas warna
 // sinar matahari ke atap
 for(const tgt of[[-3.5,6.2,1.5],[-5.2,5.4,3.6]])arrow([sunMesh.position.toArray(),tgt],GOLD,.06,.3);
 // 1) udara sejuk masuk dari depan (kiri-depan), naik di tengah jadi panas, keluar lewat atap
-gradArrow([[-7,1.3,10],[-4,1.2,5],[0,1.4,0.5],[0.4,4.5,0],[0,9.4,0],[0.2,13.4,0.4],[0.6,17.6,0.8]],0x5FC9A8,0xE0773A);
+gradArrow([[-7,1.3,10],[-4,1.2,5],[0,1.4,0.5],[0.4,4.5,0],[0,9.4,0],[0.2,13.4,0.4],[0.6,17.6,0.8]],0x9CC3F2,0xE0773A);
 // 2) ventilasi silang: masuk lewat kisi kiri, keluar kisi kanan
-arrow([[-9,2.2,-1.5],[-5,2.2,-1.5],[0,2.0,-2.6],[5,2.2,-1.5],[8.8,2.4,-1.2]],0x5FC9A8);
+arrow([[-9,2.2,-1.5],[-5,2.2,-1.5],[0,2.0,-2.6],[5,2.2,-1.5],[8.8,2.4,-1.2]],0x9CC3F2);
 // 3) udara panas naik ke volume atap & lewat sela genteng
 arrow([[2.6,3.6,2.4],[3.0,6.4,2.6],[4.2,8.2,4.2],[6.2,8.9,6.2]],0xE0773A,.1,.36);
 arrow([[-2.4,3.6,-2.4],[-2.2,7.8,-1.6],[-1.6,11.2,-1.0],[-2.6,14.4,-1.8]],0xE0773A,.1,.36);
 
 renderer.render(scene,camera);
 
-// label (proyeksi 3D -> layar)
-const L=[['matahari tropis',sunMesh.position.clone().add(new THREE.Vector3(0,-4.6,0)).toArray(),''],
- ['panas terkumpul di atap tinggi',[2.6,17.4,0],'warm'],
- ['brunjung',[3.4,13.2,2.4],''],['penanggap',[6.8,9.6,5.2],''],['emper lebar = teduh',[7.4,4.4,7.4],''],
- ['tumpangsari',[-5.2,7.4,2.8],''],['soko guru',[-2.0,1.6,2.2],''],
- ['dinding berpori',[-5.2,2.8,-3.6],''],
- ['udara sejuk masuk',[-6.6,0.0,10.2],'cool'],['ventilasi silang',[8.8,3.4,-1.2],'cool']];
-const box2=document.getElementById('labels');
-for(const[t,p,cls]of L){const v=new THREE.Vector3(...p).project(camera);const x=Math.min(940,Math.max(140,(v.x*.5+.5)*W)),y=(-v.y*.5+.5)*H+450;
-  const d=document.createElement('div');d.className='lbl '+cls;d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';box2.appendChild(d);}
+// label + garis penunjuk
+const L=[
+ ['matahari tropis',sunMesh.position.toArray(),'',150,330],
+ ['udara panas naik ke atap',[0.6,16.8,0.8],'warm',960,40],
+ ['brunjung',[0.9,12.6,0.9],'',930,215],
+ ['penanggap',[4.2,8.6,4.2],'',930,420],
+ ['emper lebar = teduh',[7.3,4.9,7.3],'',930,600],
+ ['ventilasi silang',[6.6,2.4,-1.3],'cool',930,800],
+ ['tumpangsari',[-2.3,7.1,2.3],'',150,530],
+ ['soko guru',[-2,3.2,2],'',150,680],
+ ['dinding berpori',[-5,2.6,-2.5],'',150,800],
+ ['udara sejuk masuk',[-5,1.3,6],'cool',150,1010]];
+const box2=document.getElementById('labels'),svg=document.getElementById('lead');
+for(const[t,p,cls,lx,ly]of L){const v=new THREE.Vector3(...p).project(camera);const ax=(v.x*.5+.5)*W,ay=(-v.y*.5+.5)*H+450,y=ly+450;
+  const right=lx>540;const d=document.createElement('div');d.className='lbl '+cls+(right?' r':'');d.textContent=t;d.style.left=lx+'px';d.style.top=y+'px';box2.appendChild(d);
+  const col=cls==='cool'?'#9CC3F2':cls==='warm'?'#E0773A':'#EDB53D';
+  svg.insertAdjacentHTML('beforeend',`<line x1="${lx}" y1="${y}" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="2" stroke-opacity=".85"/><circle cx="${ax}" cy="${ay}" r="6" fill="${col}"/>`);}
 window.__done=true;
 </script></body></html>
