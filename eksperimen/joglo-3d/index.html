@@ -3,7 +3,7 @@
 @font-face{font-family:"UD Cormorant";src:url("fonts/CormorantGaramond-latin.woff2") format("woff2");font-weight:300 700}
 @font-face{font-family:"UD Mulish";src:url("fonts/Mulish-latin.woff2") format("woff2");font-weight:200 1000}
 @font-face{font-family:"UD Plex";src:url("fonts/IBMPlexMono-Bold.ttf");font-weight:700}
-:root{--emas:#EDB53D;--emasMuda:#F8DA88;--krem:#F1E6D0;--giok:#9CC3F2;--senja:#E0773A;--indigo:#26306E;--bata:#C9653A}
+:root{--emas:#EDB53D;--emasMuda:#F8DA88;--krem:#F1E6D0;--sejuk:#9CC3F2;--senja:#E0773A;--indigo:#26306E;--bata:#C9653A}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden}
 body{background:radial-gradient(ellipse at 50% 48%,#7a4e2c 0%,#4f3119 45%,#1f130a 100%);position:relative;font-family:"UD Mulish",sans-serif;color:var(--krem)}
@@ -11,20 +11,20 @@ body{background:radial-gradient(ellipse at 50% 48%,#7a4e2c 0%,#4f3119 45%,#1f130
 .frame{position:absolute;inset:40px;border:2px solid rgba(241,230,208,.3);border-radius:6px;pointer-events:none}
 .frame:before{content:"";position:absolute;inset:10px;border:1px solid rgba(237,181,61,.35)}
 .kicker{position:absolute;top:112px;width:100%;text-align:center;font-weight:800;font-size:28px;letter-spacing:.32em;color:var(--emas)}
-.title{position:absolute;top:158px;width:100%;text-align:center;font-family:"UD Cormorant",serif;font-weight:700;font-size:96px;line-height:1.02;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+.title{position:absolute;top:158px;width:100%;text-align:center;font-family:"UD Cormorant",serif;font-weight:700;font-size:94px;line-height:1.02;text-shadow:0 6px 24px rgba(0,0,0,.5)}
 .title b{color:var(--emasMuda)}
-.sub{position:absolute;top:372px;width:100%;text-align:center;font-weight:600;font-size:32px;color:var(--krem);opacity:.9}
-.sub em{font-style:normal;color:var(--emasMuda)}
-#c{-webkit-mask-image:linear-gradient(#000 82%,transparent 100%);mask-image:linear-gradient(#000 82%,transparent 100%);position:absolute;left:0;top:450px;width:1080px;height:1130px}
-.lbl{position:absolute;transform:translateY(-50%);font-weight:800;font-size:24px;letter-spacing:.03em;padding:7px 16px;border-radius:8px;white-space:nowrap;background:rgba(31,19,10,.82);border:2px solid var(--emas);color:var(--emasMuda)}
-.lbl.r{transform:translate(-100%,-50%)}
+.sub{position:absolute;top:372px;width:100%;text-align:center;font-weight:600;font-size:30px;color:var(--krem);opacity:.9}
+#c{position:absolute;left:0;top:450px;width:1080px;height:1130px;-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}
 #lead{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
-.lbl.cool{border-color:var(--giok);color:#bff3e0}
+.lbl{position:absolute;transform:translateY(-50%);font-weight:800;font-size:23px;letter-spacing:.02em;padding:7px 14px;border-radius:8px;white-space:nowrap;background:rgba(31,19,10,.85);border:2px solid var(--emas);color:var(--emasMuda)}
+.lbl.r{transform:translate(-100%,-50%)}
+.lbl.cool{border-color:var(--sejuk);color:#d6e7ff}
 .lbl.warm{border-color:var(--senja);color:#ffd2b3}
-.legend{position:absolute;top:1560px;left:0;width:100%;display:flex;justify-content:center;gap:34px;font-weight:800;font-size:27px}
+.lbl small{display:block;font-weight:600;font-size:18px;opacity:.85}
+.legend{position:absolute;top:1560px;left:0;width:100%;display:flex;justify-content:center;gap:34px;font-weight:800;font-size:26px}
 .legend span{display:flex;align-items:center;gap:12px}
 .legend i{display:inline-block;width:46px;height:10px;border-radius:5px}
-.pill{position:absolute;top:1625px;left:50%;transform:translateX(-50%);width:900px;text-align:center;background:linear-gradient(90deg,#26306E,#34408a);border:2px solid rgba(237,181,61,.55);font-weight:800;font-size:32px;line-height:1.35;padding:20px 34px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.pill{position:absolute;top:1620px;left:50%;transform:translateX(-50%);width:900px;text-align:center;background:linear-gradient(90deg,#26306E,#34408a);border:2px solid rgba(237,181,61,.55);font-weight:800;font-size:31px;line-height:1.35;padding:18px 30px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
 .pill em{font-style:normal;color:var(--emasMuda)}
 .foot{position:absolute;bottom:92px;width:100%;text-align:center}
 .foot .mark{display:inline-flex;align-items:center;gap:16px;font-family:"UD Plex",monospace;font-weight:700;font-size:38px;letter-spacing:.2em}
@@ -32,127 +32,151 @@ body{background:radial-gradient(ellipse at 50% 48%,#7a4e2c 0%,#4f3119 45%,#1f130
 </style></head><body>
 <div class="motif"></div><div class="frame"></div>
 <div class="kicker">RUANG NUSANTARA · JEJAK ILMU</div>
-<div class="title">Tanpa AC, Rumah Ini<br><b>Lebih Adem 3,3 °C</b></div>
-<div class="sub">Rahasia fisika Rumah Joglo Puhti, Ngawi</div>
+<div class="title">Tanpa AC, Lebih Adem<br><b>Sampai 3,3 °C</b></div>
+<div class="sub">Rumah Joglo Puhti, Ngawi · diukur 17 hari, Mei 2018</div>
 <canvas id="c" width="2160" height="2260"></canvas>
 <svg id="lead" viewBox="0 0 1080 1920"></svg><div id="labels"></div>
 <div class="legend"><span><i style="background:#9CC3F2"></i>udara sejuk</span><span><i style="background:#E0773A"></i>udara panas</span><span><i style="background:#EDB53D"></i>panas matahari</span></div>
-<div class="pill">Udara sejuk masuk <em>rendah</em> lewat celah dinding,<br>udara panas <em>naik</em> & terkumpul di atap yang tinggi</div>
+<div class="pill">Pukul 13.00: di dalam rumah <em>3,3 °C lebih sejuk</em><br>daripada udara di luar</div>
 <div class="foot"><div class="mark"><img src="mark.svg"><span><b>UD</b>CATION</span></div></div>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 const canvas=document.getElementById('c');
-const W=1080,H=1130;
+const W=1080,H=1130,TOP=450;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(2);renderer.setSize(W,H,false);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(32,W/H,0.1,200);
-camera.position.set(26,14,35);camera.lookAt(-1.2,7.2,0);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
-
+const camera=new THREE.PerspectiveCamera(30,W/H,0.1,300);
+camera.position.set(38,20,44);camera.lookAt(-0.8,5.0,0);
+camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
 scene.add(new THREE.HemisphereLight(0xfff0dc,0x3a2412,0.9));
-const sun=new THREE.DirectionalLight(0xffe2a8,2.2);sun.position.set(-14,22,10);sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:60});
-scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe2a8,2.2);sun.position.set(-8,26,14);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:80});scene.add(sun);
 
 const GOLD=0xEDB53D;
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:.05,...o});
 const edge=(mesh,color=GOLD,op=.9)=>{const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,25),new THREE.LineBasicMaterial({color,transparent:true,opacity:op}));e.position.copy(mesh.position);e.rotation.copy(mesh.rotation);scene.add(e);return e;};
-const box=(w,h,d,x,y,z,mat,ed=true)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(ed)edge(m,GOLD,.55);return m;};
+const box=(w,h,d,x,y,z,mat,ed=.5)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);if(ed)edge(m,GOLD,ed);return m;};
 
-// ground disc
-const g=new THREE.Mesh(new THREE.CircleGeometry(17,64),M(0x2b1a0d,{roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g);
-const ring=new THREE.Mesh(new THREE.RingGeometry(16.6,16.8,96),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.5}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;scene.add(ring);
+// ukuran asli (paper): denah 10 m (barat–timur, sumbu x) × 18 m (utara–selatan, sumbu z); dinding 3 m; lantai tanah +15 cm
+const WX=10,LZ=18,FL=0.15,WH=3;
+// tanah halaman (tandus, tanpa pohon)
+const g=new THREE.Mesh(new THREE.CircleGeometry(19,72),M(0x5a3c22,{roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g);const rg=new THREE.Mesh(new THREE.RingGeometry(18.7,18.95,120),new THREE.MeshBasicMaterial({color:GOLD,transparent:true,opacity:.55}));rg.rotation.x=-Math.PI/2;rg.position.y=.02;scene.add(rg);
+// lantai tanah ditinggikan 15 cm
+box(WX+5.2,FL,LZ+5.2,0,FL/2,0,M(0x8a6a48),.35);
+// tiang & dinding papan kayu vertikal bercat putih, dengan celah atas-bawah dan rongga antar papan
+const white=M(0xe9e2d2),woodD=M(0x5a3820);
+function plankWall(x0,z0,x1,z1,{skip=[]}={}){
+  const len=Math.hypot(x1-x0,z1-z0),n=Math.round(len/0.32),al=Math.abs(x1-x0)>Math.abs(z1-z0);
+  for(let k=0;k<n;k++){const t=(k+.5)/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;
+    if(skip.some(([a,b])=>t>a&&t<b))continue;
+    // papan dari 0,35 m sampai 2,85 m: celah 20 cm di bawah & atas
+    box(al?0.27:0.05,2.5,al?0.05:0.27,x,FL+0.35+1.25,z,white,false);}
+  for(const y of[FL+0.3,FL+2.9])box(al?len:.12,.1,al?.12:len,(x0+x1)/2,y,(z0+z1)/2,woodD,.4);
+  box(al?len:.14,.16,al?.14:len,(x0+x1)/2,FL+WH,(z0+z1)/2,woodD,.5);
+}
+const hx=WX/2,hz=LZ/2;
+plankWall(-hx,-hz,hx,-hz);          // utara (belakang)
+plankWall(-hx,-hz,-hx,hz);          // barat
+// selatan (depan): pintu tengah + 2 jendela besar (total 6 m²)
+plankWall(-hx,hz,hx,hz,{skip:[[0.12,0.33],[0.44,0.56],[0.67,0.88]]});
+// kusen jendela & pintu
+for(const[cx,w]of[[-2.25,2.1],[2.25,2.1]]){box(w,.1,.14,cx,FL+0.9,hz,woodD,.6);box(w,.1,.14,cx,FL+2.35,hz,woodD,.6);for(const s of[-1,1])box(.1,1.45,.14,cx+s*w/2,FL+1.62,hz,woodD,.6);}
+box(1.2,.1,.14,0,FL+2.5,hz,woodD,.6);for(const s of[-1,1])box(.1,2.4,.14,s*.6,FL+1.3,hz,woodD,.6);
+// dinding timur dibuka (potongan) — hanya tiang
+for(let z=-hz;z<=hz+0.01;z+=3)box(.2,WH,.2,hx,FL+WH/2,z,woodD,.5);
+// sekat 2 kamar tidur di bagian belakang
+for(const cx of[-2.5,2.5])box(4.6,2.2,.06,cx,FL+1.1,-hz+4,M(0xd8cfbd),.3);box(.06,2.2,4,0,FL+1.1,-hz+2,M(0xd8cfbd),.3);
+// soko guru (4) menopang brunjung
+const SG=[[-1.6,-2.2],[1.6,-2.2],[-1.6,2.2],[1.6,2.2]];
+for(const[x,z]of SG){box(.32,5.6,.32,x,FL+2.8,z,woodD,.6);box(.55,.25,.55,x,FL+.12,z,M(0x9c9078),.3);}
+// tumpangsari di atas soko guru
+for(let k=0;k<3;k++){const sx=3.6+k*.5,sz=4.8+k*.5,y=FL+5.75+k*.24;for(const[w,d,x,z]of[[sx,.2,0,-sz/2],[sx,.2,0,sz/2],[.2,sz,-sx/2,0],[.2,sz,sx/2,0]])box(w,.22,d,x,y,z,M(0xA4652F),.6);}
+// tiang teras (teras 2,5 m di utara & selatan)
+for(const z of[-hz-2.4,hz+2.4])for(const x of[-hx,-hx/2,0,hx/2,hx])box(.18,2.6,.18,x,FL+1.3,z,woodD,.5);
 
-// bebatur (umpak platform)
-box(13.6,0.6,13.6,0,0.3,0,M(0xb8aa92));
-// lantai
-box(12.8,0.05,12.8,0,0.62,0,M(0xcdbd9c),false);
-const wood=M(0x8E5227),woodD=M(0x6b3d1d),woodL=M(0xA4652F);
-// soko guru (4)
-for(const sx of[-2,2])for(const sz of[-2,2]){box(0.38,6.2,0.38,sx,0.6+3.1,sz,woodD);box(0.6,0.3,0.6,sx,0.75,sz,M(0x9c9078));}
-// soko pengarak (keliling 10x10)
-const outer=[];for(let i=-5;i<=5;i+=2.5){outer.push([i,-5],[i,5]);if(i>-5&&i<5)outer.push([-5,i],[5,i]);}
-for(const[x,z]of outer){box(0.26,3.4,0.26,x,0.6+1.7,z,wood);}
-// dinding berpori: kisi-kisi kayu (belakang & kiri & kanan), depan terbuka (cutaway)
-const slats=(x0,z0,x1,z1,n)=>{for(let k=0;k<n;k++){const t=(k+.5)/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t;const along=Math.abs(x1-x0)>Math.abs(z1-z0);box(along?.16:.08,2.9,along?.08:.16,x,0.6+1.65,z,woodL,false);}
-  // ambang atas & bawah
-  const len=Math.hypot(x1-x0,z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2,al=Math.abs(x1-x0)>Math.abs(z1-z0);
-  for(const y of[0.75,3.25,3.75])box(al?len:.14,.14,al?.14:len,cx,0.6+y-0.6+0.05,cz,wood);};
-slats(-5,-5,5,-5,46);slats(-5,-5,-5,5,46);slats(5,-5,5,5,46);
-// pintu tengah belakang (bukaan)
-// tumpangsari: bingkai berjenjang di atas soko guru
-for(let k=0;k<4;k++){const s=4.4+k*.55,y=6.9+k*.28;for(const[w,d,x,z]of[[s,.22,0,-s/2],[s,.22,0,s/2],[.22,s,-s/2,0],[.22,s,s/2,0]])box(w,.26,d,x,y,z,woodL);}
-// sunduk/blandar keliling
-for(const[w,d,x,z]of[[10.3,.24,0,-5],[10.3,.24,0,5],[.24,10.3,-5,0],[.24,10.3,5,0]])box(w,.3,d,x,4.05,z,wood);
-
-// atap: frustum berjenjang (meledak/terangkat = "unboxing")
+// ATAP — genteng tanah liat gelap, tanpa plafon. Kemiringan 15° (emper), 30° (penanggap), 45° (brunjung)
 function hipFrustum(w0,d0,y0,w1,d1,y1,mat,lift){
   const v=[[-w0/2,y0,-d0/2],[w0/2,y0,-d0/2],[w0/2,y0,d0/2],[-w0/2,y0,d0/2],[-w1/2,y1,-d1/2],[w1/2,y1,-d1/2],[w1/2,y1,d1/2],[-w1/2,y1,d1/2]];
   const f=[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];const pos=[];
   for(const q of f){const[a,b,c,d]=q.map(i=>v[i]);pos.push(...a,...b,...c,...a,...c,...d);}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
-  const m=new THREE.Mesh(geo,mat);m.position.y=lift;m.castShadow=true;m.receiveShadow=true;scene.add(m);
-  const e=edge(m,GOLD,.95);
-  // garis genteng (kisi emas tipis)
-  const lines=[];for(const q of f){const[a,b,c,d]=q.map(i=>new THREE.Vector3(...v[i]));for(let t=.2;t<1;t+=.2){const p=a.clone().lerp(d,t),r=b.clone().lerp(c,t);lines.push(p,r);}}
-  const lg=new THREE.BufferGeometry().setFromPoints(lines);const ls=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xF8DA88,transparent:true,opacity:.35}));ls.position.y=lift+0.01;scene.add(ls);
-  return m;}
-const tile=new THREE.MeshStandardMaterial({color:0x9c4a2a,roughness:.8,side:THREE.DoubleSide,transparent:true,opacity:.5,depthWrite:false});
-const tile2=new THREE.MeshStandardMaterial({color:0xb35a32,roughness:.8,side:THREE.DoubleSide,transparent:true,opacity:.5,depthWrite:false});
-hipFrustum(15,15,3.95,10.6,10.6,4.9,tile,0.9);      // emper / penitih
-hipFrustum(10.6,10.6,4.9,5.2,5.2,7.6,tile2,2.5);     // penanggap
-hipFrustum(5.2,5.2,7.6,2.8,0.02,11.2,tile,4.4);       // brunjung (bubungan)
-// mustaka kecil
-box(.5,.5,.5,0,15.85,0,M(GOLD,{metalness:.6,roughness:.3}),false);
+  const m=new THREE.Mesh(geo,mat);m.position.y=lift;m.castShadow=true;scene.add(m);edge(m,GOLD,.95);
+  const lines=[];for(const q of f){const[a,b,c,d]=q.map(i=>new THREE.Vector3(...v[i]));for(let t=.2;t<1;t+=.2){lines.push(a.clone().lerp(d,t),b.clone().lerp(c,t));}}
+  const ls=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines),new THREE.LineBasicMaterial({color:0xF8DA88,transparent:true,opacity:.3}));ls.position.y=lift+.01;scene.add(ls);
+}
+const tile=new THREE.MeshStandardMaterial({color:0x9a6448,roughness:.7,side:THREE.DoubleSide,transparent:true,opacity:.86,depthWrite:false});
+const t15=Math.tan(15*Math.PI/180),t30=Math.tan(30*Math.PI/180),t45=Math.tan(45*Math.PI/180);
+// emper 15°: menaungi teras 2,5 m (utara-selatan) & teritisan 1 m (barat-timur)
+const E0=[WX+2,LZ+5],E1=[WX-1,LZ-2],yE0=FL+2.75,yE1=yE0+1.5*t15;
+hipFrustum(E0[0],E0[1],yE0,E1[0],E1[1],yE1,tile,0.5);
+// penanggap 30°
+const P1=[4.6,6.2],yP1=yE1+((E1[0]-P1[0])/2)*t30;
+hipFrustum(E1[0],E1[1],yE1,P1[0],P1[1],yP1,tile,1.7);
+// brunjung 45° (bagian tengah paling tinggi — ciri Joglo Cebukan)
+const yB=FL+WH+6; // paper: tinggi atap mencapai 6 m (2× tinggi dinding)
+hipFrustum(P1[0],P1[1],yP1,0.02,1.4,yB,tile,3.2);
 
-// matahari + sinar
-const sunMesh=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,16),new THREE.MeshBasicMaterial({color:0xFFD36B}));sunMesh.scale.setScalar(1.3);sunMesh.position.copy(new THREE.Vector3(-0.62,0.7,0.9965).unproject(camera));scene.add(sunMesh);
-const halo=new THREE.Mesh(new THREE.SphereGeometry(1.8,32,16),new THREE.MeshBasicMaterial({color:0xEDB53D,transparent:true,opacity:.25}));halo.position.copy(sunMesh.position);halo.scale.setScalar(1.3);scene.add(halo);
-function arrow(points,color,r=0.12,head=0.42){
+// RUMAH TETANGGA (jarak 1–2 m) di barat & timur → membayangi dinding panjang
+const nb=M(0x5c4632,{transparent:true,opacity:.55});
+box(6,3.2,16,-hx-1.6-3,1.6,0,nb,.25);
+const nbe=new THREE.Mesh(new THREE.BoxGeometry(6,3.2,16),new THREE.MeshBasicMaterial({visible:false}));nbe.position.set(hx+1.6+3,1.6,0);scene.add(nbe);edge(nbe,0xF8DA88,.35);
+
+// matahari
+const sunMesh=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),new THREE.MeshBasicMaterial({color:0xFFD36B}));
+sunMesh.position.copy(new THREE.Vector3(-0.6,0.72,0.9965).unproject(camera));sunMesh.scale.setScalar(1.6);scene.add(sunMesh);
+const halo=new THREE.Mesh(new THREE.SphereGeometry(1.7,32,16),new THREE.MeshBasicMaterial({color:0xEDB53D,transparent:true,opacity:.25}));halo.position.copy(sunMesh.position);halo.scale.setScalar(1.6);scene.add(halo);
+
+function arrow(points,color,r=.11,head=.38){
   const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
-  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,90,r,10,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.95}));scene.add(tube);
-  const glow=new THREE.Mesh(new THREE.TubeGeometry(curve,90,r*2.4,10,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.18}));scene.add(glow);
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,90,r,10,false),new THREE.MeshBasicMaterial({color})));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,90,r*2.6,10,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.17})));
   const end=curve.getPoint(1),tan=curve.getTangent(1);
-  const cone=new THREE.Mesh(new THREE.ConeGeometry(head,head*2.2,16),new THREE.MeshBasicMaterial({color}));cone.position.copy(end);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tan.normalize());scene.add(cone);
-}
-function gradArrow(points,c0,c1){ // potong jadi beberapa ruas warna
-  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const N=6;
-  for(let i=0;i<N;i++){const a=i/N,b=(i+1)/N;const col=new THREE.Color(c0).lerp(new THREE.Color(c1),(i+.5)/N);
-    const seg=[];for(let t=a;t<=b+1e-6;t+=(b-a)/8)seg.push(curve.getPoint(Math.min(t,1)).toArray());
-    if(i<N-1){const cv=new THREE.CatmullRomCurve3(seg.map(p=>new THREE.Vector3(...p)));scene.add(new THREE.Mesh(new THREE.TubeGeometry(cv,20,.13,10,false),new THREE.MeshBasicMaterial({color:col})));scene.add(new THREE.Mesh(new THREE.TubeGeometry(cv,20,.32,10,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.16})));}
-    else arrow(seg,col.getHex());}
-}
-// sinar matahari ke atap
-for(const tgt of[[-3.5,6.2,1.5],[-5.2,5.4,3.6]])arrow([sunMesh.position.toArray(),tgt],GOLD,.06,.3);
-// 1) udara sejuk masuk dari depan (kiri-depan), naik di tengah jadi panas, keluar lewat atap
-gradArrow([[-7,1.3,10],[-4,1.2,5],[0,1.4,0.5],[0.4,4.5,0],[0,9.4,0],[0.2,13.4,0.4],[0.6,17.6,0.8]],0x9CC3F2,0xE0773A);
-// 2) ventilasi silang: masuk lewat kisi kiri, keluar kisi kanan
-arrow([[-9,2.2,-1.5],[-5,2.2,-1.5],[0,2.0,-2.6],[5,2.2,-1.5],[8.8,2.4,-1.2]],0x9CC3F2);
-// 3) udara panas naik ke volume atap & lewat sela genteng
-arrow([[2.6,3.6,2.4],[3.0,6.4,2.6],[4.2,8.2,4.2],[6.2,8.9,6.2]],0xE0773A,.1,.36);
-arrow([[-2.4,3.6,-2.4],[-2.2,7.8,-1.6],[-1.6,11.2,-1.0],[-2.6,14.4,-1.8]],0xE0773A,.1,.36);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(head,head*2.2,16),new THREE.MeshBasicMaterial({color}));cone.position.copy(end);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),tan.normalize());scene.add(cone);}
+function gradArrow(points,c0,c1){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const N=6;
+  for(let i=0;i<N;i++){const a=i/N,b=(i+1)/N,col=new THREE.Color(c0).lerp(new THREE.Color(c1),(i+.5)/N);const seg=[];for(let t=a;t<=b+1e-6;t+=(b-a)/8)seg.push(curve.getPoint(Math.min(t,1)).toArray());
+    if(i<N-1){const cv=new THREE.CatmullRomCurve3(seg.map(p=>new THREE.Vector3(...p)));scene.add(new THREE.Mesh(new THREE.TubeGeometry(cv,20,.12,10,false),new THREE.MeshBasicMaterial({color:col})));scene.add(new THREE.Mesh(new THREE.TubeGeometry(cv,20,.3,10,false),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.16})));}
+    else arrow(seg,col.getHex());}}
+const COOL=0x9CC3F2,WARM=0xE0773A;
+// sinar matahari mengenai atap gelap
+for(const tgt of[[-2.2,yE1+1.6,3.5],[-4.6,yE0+0.7,8]])arrow([sunMesh.position.toArray(),tgt],GOLD,.06,.3);
+// udara sejuk masuk lewat jendela depan, naik jadi panas, terkumpul di atap tinggi
+gradArrow([[-2.3,1.6,hz+6],[-2.2,1.6,hz+0.3],[-1,1.4,3],[0,3.4,0.6],[0,6.6,0],[0.1,9.6,0.2],[0.3,yB+3.6,0.3]],COOL,WARM);
+gradArrow([[2.3,1.6,hz+6],[2.2,1.6,hz+0.3],[1.2,1.5,2],[0.6,4.4,-0.6],[0.4,7.6,-0.4],[0.6,10.8,0.3]],COOL,WARM);
+// udara sejuk lewat celah bawah dinding barat
+arrow([[-hx-1.4,FL+0.25,-3],[-hx+0.6,FL+0.25,-3],[-2.5,0.6,-3.2]],COOL,.08,.3);
+arrow([[-hx-1.4,FL+0.25,1.5],[-hx+0.6,FL+0.25,1.5],[-2.5,0.6,1.4]],COOL,.08,.3);
+// panas keluar lewat celah atas dinding & rongga papan
+arrow([[3,2.6,-5.5],[4.6,FL+2.95,-5.5],[6.4,3.4,-5.5]],WARM,.08,.3);
+arrow([[3,2.6,4.5],[4.6,FL+2.95,4.5],[6.4,3.4,4.5]],WARM,.08,.3);
 
 renderer.render(scene,camera);
 
-// label + garis penunjuk
+// label + garis penunjuk (kolom kiri/kanan)
 const L=[
- ['matahari tropis',sunMesh.position.toArray(),'',150,330],
- ['udara panas naik ke atap',[0.6,16.8,0.8],'warm',960,40],
- ['brunjung',[0.9,12.6,0.9],'',930,215],
- ['penanggap',[4.2,8.6,4.2],'',930,420],
- ['emper lebar = teduh',[7.3,4.9,7.3],'',930,600],
- ['ventilasi silang',[6.6,2.4,-1.3],'cool',930,800],
- ['tumpangsari',[-2.3,7.1,2.3],'',150,530],
- ['soko guru',[-2,3.2,2],'',150,680],
- ['dinding berpori',[-5,2.6,-2.5],'',150,800],
- ['udara sejuk masuk',[-5,1.3,6],'cool',150,1010]];
+ ['matahari tropis','',sunMesh.position.toArray(),'',150,40],
+ ['atap gelap, tanpa plafon','menyerap panas',[-2.6,yE1+1.7,3.4],'warm',150,330],
+ 
+ ['soko guru','',[-1.6,FL+3.6,2.2],'',150,520],
+ ['dinding papan berongga','celah atas & bawah',[-hx,FL+1.6,-1],'',150,560],
+ ['udara sejuk masuk','lewat celah bawah',[-hx-1.2,FL+0.25,1.5],'cool',150,760],
+ ['rumah tetangga 1–2 m','membayangi dinding',[-hx-4.6,3.2,-4],'',150,930],
+ ['udara panas naik','terkumpul di atap tinggi',[0.3,yB+3.2,0.3],'warm',930,60],
+ ['brunjung 45°','',[0.7,yB+2.2,0.5],'',930,230],
+ ['penanggap 30°','',[2.6,yP1+1.2,2.6],'',930,400],
+ ['emper 15°','teras 2,5 m',[E0[0]/2-0.8,yE0+0.6,E0[1]/2-0.8],'',930,580],
+ ['2 jendela depan','total 6 m²',[2.25,FL+1.6,hz],'cool',930,780],
+ ['panas keluar','celah atas dinding',[6.2,3.4,4.5],'warm',930,930]];
 const box2=document.getElementById('labels'),svg=document.getElementById('lead');
-for(const[t,p,cls,lx,ly]of L){const v=new THREE.Vector3(...p).project(camera);const ax=(v.x*.5+.5)*W,ay=(-v.y*.5+.5)*H+450,y=ly+450;
-  const right=lx>540;const d=document.createElement('div');d.className='lbl '+cls+(right?' r':'');d.textContent=t;d.style.left=lx+'px';d.style.top=y+'px';box2.appendChild(d);
-  const col=cls==='cool'?'#9CC3F2':cls==='warm'?'#E0773A':'#EDB53D';
-  svg.insertAdjacentHTML('beforeend',`<line x1="${lx}" y1="${y}" x2="${ax}" y2="${ay}" stroke="${col}" stroke-width="2" stroke-opacity=".85"/><circle cx="${ax}" cy="${ay}" r="6" fill="${col}"/>`);}
+const items=L.map(([t,sm,p,cls,lx])=>{const v=new THREE.Vector3(...p).project(camera);return{t,sm,cls,side:lx>540?'R':'L',ax:(v.x*.5+.5)*W,ay:(-v.y*.5+.5)*H+TOP};});
+for(const side of['L','R']){const grp=items.filter(it=>it.side===side).sort((a,b)=>a.ay-b.ay);
+  const y0=TOP+30,y1=TOP+990,n=grp.length;grp.forEach((it,i)=>{const ideal=it.ay;const even=n>1?y0+(y1-y0)*i/(n-1):ideal;it.ly=Math.round(.55*even+.45*Math.min(y1,Math.max(y0,ideal)));});
+  for(let i=1;i<n;i++)if(grp[i].ly-grp[i-1].ly<96)grp[i].ly=grp[i-1].ly+96;
+  for(const it of grp){const lx=side==='L'?120:960;const d=document.createElement('div');d.className='lbl '+it.cls+(side==='R'?' r':'');d.innerHTML=it.t+(it.sm?`<small>${it.sm}</small>`:'');d.style.left=lx+'px';d.style.top=it.ly+'px';box2.appendChild(d);
+    const col=it.cls==='cool'?'#9CC3F2':it.cls==='warm'?'#E0773A':'#EDB53D';const ex=side==='L'?lx+d.offsetWidth:lx-d.offsetWidth;
+    svg.insertAdjacentHTML('beforeend',`<line x1="${ex}" y1="${it.ly}" x2="${it.ax}" y2="${it.ay}" stroke="${col}" stroke-width="2" stroke-opacity=".85"/><circle cx="${it.ax}" cy="${it.ay}" r="6" fill="${col}"/>`);}}
 window.__done=true;
 </script></body></html>
