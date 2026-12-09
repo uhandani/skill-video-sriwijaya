@@ -60,7 +60,7 @@
     },
     "matahari": false
    },
-   "tts": "Tanpa AC, rumah tua di Ngawi ini bisa tiga koma tiga derajat lebih sejuk dari udara luar. Kok bisa?",
+   "tts": "Tanpa a ce, rumah tua di Ngawi ini bisa tiga koma tiga derajat lebih sejuk dari udara luar. Kok bisa?",
    "sfx": [
     {
      "file": "sfx/gong.mp3",
@@ -75,92 +75,92 @@
    ],
    "vo": {
     "file": "audio/joglo-puhti/1-hook.mp3",
-    "durasi": 8.072,
+    "durasi": 8.124,
     "words": [
      {
       "w": "Tanpa",
       "start": 0.0,
-      "end": 0.376
+      "end": 0.379
      },
      {
       "w": "AC,",
-      "start": 0.376,
-      "end": 0.564
+      "start": 0.379,
+      "end": 0.568
      },
      {
       "w": "rumah",
-      "start": 0.564,
-      "end": 0.939
+      "start": 0.568,
+      "end": 0.947
      },
      {
       "w": "tua",
-      "start": 0.939,
-      "end": 1.846
+      "start": 0.947,
+      "end": 1.856
      },
      {
       "w": "di",
-      "start": 1.846,
-      "end": 2.034
+      "start": 1.856,
+      "end": 2.046
      },
      {
       "w": "Ngawi",
-      "start": 2.034,
-      "end": 2.41
+      "start": 2.046,
+      "end": 2.425
      },
      {
       "w": "ini",
-      "start": 2.41,
-      "end": 2.786
+      "start": 2.425,
+      "end": 2.804
      },
      {
       "w": "bisa",
-      "start": 2.786,
-      "end": 3.161
+      "start": 2.804,
+      "end": 3.183
      },
      {
       "w": "3,3",
-      "start": 3.161,
-      "end": 3.879
+      "start": 3.183,
+      "end": 3.905
      },
      {
       "w": "derajat",
-      "start": 3.879,
-      "end": 4.443
+      "start": 3.905,
+      "end": 4.474
      },
      {
       "w": "lebih",
-      "start": 4.443,
-      "end": 4.818
+      "start": 4.474,
+      "end": 4.853
      },
      {
       "w": "sejuk",
-      "start": 4.818,
-      "end": 5.194
+      "start": 4.853,
+      "end": 5.232
      },
      {
       "w": "dari",
-      "start": 5.194,
-      "end": 5.57
+      "start": 5.232,
+      "end": 5.611
      },
      {
       "w": "udara",
-      "start": 5.57,
-      "end": 6.133
+      "start": 5.611,
+      "end": 6.179
      },
      {
       "w": "luar.",
-      "start": 6.133,
-      "end": 7.265
+      "start": 6.179,
+      "end": 7.312
      },
      {
       "w": "Kok",
-      "start": 7.265,
-      "end": 7.452
+      "start": 7.312,
+      "end": 7.501
      },
      {
       "w": "bisa?",
-      "start": 7.452,
-      "end": 8.072
+      "start": 7.501,
+      "end": 8.124
      }
     ]
    }
@@ -1480,65 +1480,66 @@
    ],
    "vo": {
     "file": "audio/joglo-puhti/9-penutup.mp3",
-    "durasi": 5.695,
+    "durasi": 5.904,
     "words": [
      {
       "w": "Jadi,",
       "start": 0.0,
-      "end": 0.373
+      "end": 0.383
      },
      {
       "w": "rumah",
-      "start": 0.373,
-      "end": 0.875
+      "start": 0.383,
+      "end": 0.902
      },
      {
       "w": "Jawa",
-      "start": 0.875,
-      "end": 1.248
+      "start": 0.902,
+      "end": 1.285
      },
      {
       "w": "sudah",
-      "start": 1.248,
-      "end": 1.621
+      "start": 1.285,
+      "end": 1.668
      },
      {
       "w": "menerapkan",
-      "start": 1.621,
-      "end": 2.367
+      "start": 1.668,
+      "end": 2.433
      },
      {
       "w": "konveksi",
-      "start": 2.367,
-      "end": 2.926
+      "start": 2.433,
+      "end": 3.007
      },
      {
       "w": "alami,",
-      "start": 2.926,
-      "end": 4.221
+      "start": 3.007,
+      "end": 4.316
      },
      {
       "w": "jauh",
-      "start": 4.221,
-      "end": 4.408
+      "start": 4.316,
+      "end": 4.508
      },
      {
       "w": "sebelum",
-      "start": 4.408,
-      "end": 4.967
+      "start": 4.508,
+      "end": 5.082
      },
      {
       "w": "ada",
-      "start": 4.967,
-      "end": 5.34
+      "start": 5.082,
+      "end": 5.464
      },
      {
       "w": "AC.",
-      "start": 5.34,
-      "end": 5.695
+      "start": 5.464,
+      "end": 5.904
      }
     ]
-   }
+   },
+   "tts": "Jadi, rumah Jawa sudah menerapkan konveksi alami, jauh sebelum ada a ce."
   },
   {
    "id": "sumber",

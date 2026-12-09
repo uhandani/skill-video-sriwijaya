@@ -238,33 +238,48 @@ export const Joglo3DScene: React.FC<Joglo3DProps> = (props) => {
   const t = frame / fps;
   const dur = durationInFrames / fps;
   const k = props.kamera;
-  const u = interpolate(t, [0, dur], [0, 1], { ...clamp, easing: ease });
-  const lerp = (a: number[], b: number[] | undefined) => (b ? a.map((v, i) => v + (b[i] - v) * u) : a);
-  const [ang, rad, hgt] = [lerp([k.sudut[0]], [k.sudut[1] ?? k.sudut[0]])[0], lerp([k.jarak[0]], [k.jarak[1] ?? k.jarak[0]])[0], lerp([k.tinggi[0]], [k.tinggi[1] ?? k.tinggi[0]])[0]];
-  const look = lerp(k.lihat ?? [0, 5, 0], k.lihatKe) as V3;
+  // pose kamera pada waktu tt (detik) — dipakai untuk frame ini & untuk tata letak label yang tetap
+  const pose = (tt: number, c: THREE.PerspectiveCamera) => {
+    const u = interpolate(tt, [0, dur], [0, 1], { ...clamp, easing: ease });
+    const lerp = (a: number[], b: number[] | undefined) => (b ? a.map((v, i) => v + (b[i] - v) * u) : a);
+    const ang = lerp([k.sudut[0]], [k.sudut[1] ?? k.sudut[0]])[0], rad = lerp([k.jarak[0]], [k.jarak[1] ?? k.jarak[0]])[0], hgt = lerp([k.tinggi[0]], [k.tinggi[1] ?? k.tinggi[0]])[0];
+    const look = lerp(k.lihat ?? [0, 5, 0], k.lihatKe) as V3;
+    const a = (ang * Math.PI) / 180;
+    c.position.set(look[0] + rad * Math.sin(a), hgt, look[2] + rad * Math.cos(a));
+    c.lookAt(new THREE.Vector3(...look));
+    c.updateProjectionMatrix();
+    c.updateMatrixWorld(true);
+  };
   const cam = useMemo(() => new THREE.PerspectiveCamera(37, width / height, 0.1, 300), [width, height]);
-  const a = (ang * Math.PI) / 180;
-  cam.position.set(look[0] + rad * Math.sin(a), hgt, look[2] + rad * Math.cos(a));
-  cam.lookAt(new THREE.Vector3(...look));
-  cam.updateProjectionMatrix();
-  cam.updateMatrixWorld(true);
+  pose(t, cam);
 
-  // label + garis penunjuk
-  const labels = (props.label ?? []).map((l) => {
+  // label: sisi & posisi kotak DIKUNCI (dihitung sekali dari pose kamera di tengah adegan) supaya tidak melompat/berkedip;
+  // hanya garis penunjuk yang mengikuti titik 3D saat kamera bergerak.
+  const layout = useMemo(() => {
+    const c0 = new THREE.PerspectiveCamera(37, width / height, 0.1, 300);
+    pose(dur / 2, c0);
+    const base = (props.label ?? []).map((l, i) => {
+      const v = new THREE.Vector3(...(l.titik as V3)).project(c0);
+      const ax = (v.x * 0.5 + 0.5) * width, ay = (-v.y * 0.5 + 0.5) * height;
+      return { i, sisi: (l.sisi ?? (ax < width / 2 ? "kiri" : "kanan")) as "kiri" | "kanan", ay };
+    });
+    const out: Record<number, { sisi: "kiri" | "kanan"; ly: number }> = {};
+    for (const side of ["kiri", "kanan"] as const) {
+      let last = -Infinity;
+      for (const b of base.filter((x) => x.sisi === side).sort((x, y) => x.ay - y.ay)) {
+        const ly = Math.max(Math.min(Math.max(b.ay, height * 0.2), height * 0.68), last + 110 * s);
+        last = ly;
+        out[b.i] = { sisi: side, ly };
+      }
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [width, height, dur]);
+  const placed = (props.label ?? []).map((l, i) => {
     const v = new THREE.Vector3(...(l.titik as V3)).project(cam);
     const p = interpolate(frame, [(l.at ?? 0.5) * fps, (l.at ?? 0.5) * fps + 12], [0, 1], { ...clamp, easing: easeOut });
-    return { ...l, ax: (v.x * 0.5 + 0.5) * width, ay: (-v.y * 0.5 + 0.5) * height, p };
+    return { ...l, ax: (v.x * 0.5 + 0.5) * width, ay: (-v.y * 0.5 + 0.5) * height, p, sisi: layout[i].sisi, ly: layout[i].ly };
   });
-  const placed: (typeof labels[number] & { ly: number })[] = [];
-  for (const side of ["kiri", "kanan"] as const) {
-    const grp = labels.filter((l) => (l.sisi ?? (l.ax < width / 2 ? "kiri" : "kanan")) === side).sort((a1, b1) => a1.ay - b1.ay);
-    let last = -Infinity;
-    for (const l of grp) {
-      const ly = Math.max(Math.min(Math.max(l.ay, height * 0.2), height * 0.68), last + 100 * s);
-      last = ly;
-      placed.push({ ...l, sisi: side, ly });
-    }
-  }
   const warna = (w?: string) => (w === "sejuk" ? "#9CC3F2" : w === "panas" ? "#E0773A" : C.emas);
   const pJudul = interpolate(frame, [0, 16], [0, 1], { ...clamp, easing: easeOut });
 
