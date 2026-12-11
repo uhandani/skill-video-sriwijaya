@@ -79,77 +79,77 @@
    },
    "vo": {
     "file": "audio/lambang-fisika-part3/1-hook.mp3",
-    "durasi": 7.079,
+    "durasi": 6.896,
     "words": [
      {
       "w": "Arus",
       "start": 0.0,
-      "end": 0.398
+      "end": 0.382
      },
      {
       "w": "listrik",
-      "start": 0.398,
-      "end": 0.796
+      "start": 0.382,
+      "end": 0.765
      },
      {
       "w": "dalam",
-      "start": 0.796,
-      "end": 1.194
+      "start": 0.765,
+      "end": 1.147
      },
      {
       "w": "bahasa",
-      "start": 1.194,
-      "end": 1.79
+      "start": 1.147,
+      "end": 1.721
      },
      {
       "w": "Inggris",
-      "start": 1.79,
-      "end": 2.431
+      "start": 1.721,
+      "end": 2.348
      },
      {
       "w": "itu",
-      "start": 2.431,
-      "end": 3.136
+      "start": 2.348,
+      "end": 2.731
      },
      {
       "w": "current.",
-      "start": 3.136,
-      "end": 3.534
+      "start": 2.731,
+      "end": 3.42
      },
      {
       "w": "Tapi",
-      "start": 3.534,
-      "end": 3.932
+      "start": 3.42,
+      "end": 3.803
      },
      {
       "w": "lambangnya",
-      "start": 3.932,
-      "end": 4.869
+      "start": 3.803,
+      "end": 4.734
      },
      {
       "w": "I,",
-      "start": 4.869,
-      "end": 5.301
+      "start": 4.734,
+      "end": 5.16
      },
      {
       "w": "bukan",
-      "start": 5.301,
-      "end": 5.699
+      "start": 5.16,
+      "end": 5.542
      },
      {
       "w": "C.",
-      "start": 5.699,
-      "end": 6.253
+      "start": 5.542,
+      "end": 6.093
      },
      {
       "w": "Kok",
-      "start": 6.253,
-      "end": 6.452
+      "start": 6.093,
+      "end": 6.284
      },
      {
       "w": "bisa?",
-      "start": 6.452,
-      "end": 7.079
+      "start": 6.284,
+      "end": 6.896
      }
     ]
    }
@@ -778,7 +778,7 @@
       "dur": 0.4,
       "kata": "gabungkan.",
       "width": 6,
-      "at": 0.91
+      "at": 0.9
      },
      {
       "type": "line",
@@ -794,7 +794,7 @@
       "kata": "gabungkan.",
       "kataMaju": -0.3,
       "width": 6,
-      "at": 1.31
+      "at": 1.3
      },
      {
       "type": "line",
@@ -810,7 +810,7 @@
       "kata": "gabungkan.",
       "kataMaju": -0.6,
       "width": 6,
-      "at": 1.61
+      "at": 1.6
      },
      {
       "type": "line",
@@ -826,7 +826,7 @@
       "kata": "gabungkan.",
       "kataMaju": -0.8,
       "width": 6,
-      "at": 1.81
+      "at": 1.8
      },
      {
       "type": "line",
@@ -842,7 +842,7 @@
       "kata": "gabungkan.",
       "kataMaju": -1.0,
       "width": 6,
-      "at": 2.01
+      "at": 2.0
      },
      {
       "type": "line",
@@ -858,7 +858,7 @@
       "kata": "gabungkan.",
       "kataMaju": -1.2,
       "width": 6,
-      "at": 2.21
+      "at": 2.2
      },
      {
       "type": "line",
@@ -874,7 +874,7 @@
       "kata": "gabungkan.",
       "kataMaju": -1.5,
       "width": 6,
-      "at": 2.51
+      "at": 2.5
      },
      {
       "type": "circle",
@@ -890,7 +890,7 @@
       "stroke": "emas",
       "fill": "emas",
       "fillOpacity": 0.25,
-      "at": 1.91
+      "at": 1.9
      },
      {
       "type": "path",
@@ -900,7 +900,7 @@
       "kataMaju": -1.0,
       "width": 5,
       "stroke": "emas",
-      "at": 2.01
+      "at": 2.0
      },
      {
       "type": "line",
@@ -916,7 +916,7 @@
       "kata": "Baterai",
       "width": 8,
       "stroke": "emas",
-      "at": 1.93
+      "at": 1.9
      },
      {
       "type": "line",
@@ -932,7 +932,7 @@
       "kata": "Baterai",
       "width": 14,
       "stroke": "emas",
-      "at": 1.93
+      "at": 1.9
      },
      {
       "type": "tex",
@@ -943,7 +943,7 @@
       "tex": "\\g{V}",
       "size": 80,
       "kata": "tegangan",
-      "at": 3.12
+      "at": 3.05
      },
      {
       "type": "polygon",
@@ -969,7 +969,7 @@
       "fillOpacity": 1,
       "width": 3,
       "focus": true,
-      "at": 4.89
+      "at": 4.78
      },
      {
       "type": "tex",
@@ -980,7 +980,7 @@
       "tex": "\\g{I}",
       "size": 80,
       "kata": "arus",
-      "at": 4.3
+      "at": 4.2
      },
      {
       "type": "path",
@@ -989,7 +989,7 @@
       "kata": "hambatan",
       "width": 6,
       "stroke": "emas",
-      "at": 5.84
+      "at": 5.7
      },
      {
       "type": "tex",
@@ -1000,7 +1000,7 @@
       "tex": "\\g{R}",
       "size": 80,
       "kata": "menahannya.",
-      "at": 6.63
+      "at": 6.47
      },
      {
       "type": "tex",
@@ -1011,123 +1011,123 @@
       "tex": "\\g{V = I \\cdot R}",
       "size": 110,
       "kata": "hukum",
-      "at": 8.38
+      "at": 8.17
      }
     ]
    },
    "vo": {
     "file": "audio/lambang-fisika-part3/6-rangkaian.mp3",
-    "durasi": 11.154,
+    "durasi": 10.867,
     "words": [
      {
       "w": "Sekarang",
       "start": 0.0,
-      "end": 0.714
+      "end": 0.697
      },
      {
       "w": "gabungkan.",
-      "start": 0.714,
-      "end": 1.734
+      "start": 0.697,
+      "end": 1.698
      },
      {
       "w": "Baterai",
-      "start": 1.734,
-      "end": 2.327
+      "start": 1.698,
+      "end": 2.272
      },
      {
       "w": "memberi",
-      "start": 2.327,
-      "end": 2.921
+      "start": 2.272,
+      "end": 2.846
      },
      {
       "w": "tegangan",
-      "start": 2.921,
-      "end": 3.903
+      "start": 2.846,
+      "end": 3.811
      },
      {
       "w": "V,",
-      "start": 3.903,
-      "end": 4.101
+      "start": 3.811,
+      "end": 4.002
      },
      {
       "w": "arus",
-      "start": 4.101,
-      "end": 4.496
+      "start": 4.002,
+      "end": 4.385
      },
      {
       "w": "I",
-      "start": 4.496,
-      "end": 4.694
+      "start": 4.385,
+      "end": 4.576
      },
      {
       "w": "mengalir,",
-      "start": 4.694,
-      "end": 5.446
+      "start": 4.576,
+      "end": 5.312
      },
      {
       "w": "dan",
-      "start": 5.446,
-      "end": 5.644
+      "start": 5.312,
+      "end": 5.503
      },
      {
       "w": "hambatan",
-      "start": 5.644,
-      "end": 6.237
+      "start": 5.503,
+      "end": 6.077
      },
      {
       "w": "R",
-      "start": 6.237,
-      "end": 6.435
+      "start": 6.077,
+      "end": 6.268
      },
      {
       "w": "menahannya.",
-      "start": 6.435,
-      "end": 7.584
+      "start": 6.268,
+      "end": 7.391
      },
      {
       "w": "Itulah",
-      "start": 7.584,
-      "end": 8.177
+      "start": 7.391,
+      "end": 7.965
      },
      {
       "w": "hukum",
-      "start": 8.177,
-      "end": 8.972
+      "start": 7.965,
+      "end": 8.749
      },
      {
       "w": "Ohm:",
-      "start": 8.972,
-      "end": 9.17
+      "start": 8.749,
+      "end": 8.941
      },
      {
       "w": "V",
-      "start": 9.17,
-      "end": 9.367
+      "start": 8.941,
+      "end": 9.132
      },
      {
       "w": "sama",
-      "start": 9.367,
-      "end": 9.763
+      "start": 9.132,
+      "end": 9.515
      },
      {
       "w": "dengan",
-      "start": 9.763,
-      "end": 10.158
+      "start": 9.515,
+      "end": 9.897
      },
      {
       "w": "I",
-      "start": 10.158,
-      "end": 10.356
+      "start": 9.897,
+      "end": 10.088
      },
      {
       "w": "kali",
-      "start": 10.356,
-      "end": 10.752
+      "start": 10.088,
+      "end": 10.471
      },
      {
       "w": "R.",
-      "start": 10.752,
-      "end": 11.154
+      "start": 10.471,
+      "end": 10.867
      }
     ]
    }
