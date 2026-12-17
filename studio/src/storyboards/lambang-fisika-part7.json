@@ -1,0 +1,1139 @@
+{
+ "id": "LambangFisikaPart7",
+ "judul": "Kode Rahasia Lambang Fisika — Part 7: Sejarah di Balik Lambang",
+ "pilar": "Ruang Semesta",
+ "kurikulum": "SMA Kelas 12 — Fisika Modern",
+ "rasio": "9:16",
+ "sumber": [
+  "Wikipedia, “Speed of light” — asal huruf c belum pasti (celeritas/constant); Weber & Kohlrausch 1856; Einstein pakai V (1905) lalu c (1907)",
+  "Baez/Gibbs, Physics FAQ, “Why is c the symbol for the speed of light?”",
+  "Wikipedia, “Planck constant” — h diduga dari Jerman Hilfsgröße “besaran bantu”; Planck 1900",
+  "Wikipedia, “Electron” — nama dibuat G. J. Stoney (1891) dari electric + -on",
+  "Etymonline, “electric” — dari Latin electrum, Yunani ēlektron “ambar”",
+  "BIPM, SI Brochure (9th ed.) — nilai pasti c, h, dan e sejak 2019"
+ ],
+ "thumbnail": {
+  "hook": "*c* di E = mc²\nArtinya Apa?",
+  "sub": "Kode Rahasia Lambang Fisika · Part 7",
+  "elemen": [
+   {
+    "jenis": "bintang",
+    "x": 780,
+    "y": 300,
+    "skala": 1.5
+   },
+   {
+    "jenis": "bohlam",
+    "x": 500,
+    "y": 1000,
+    "skala": 1.15
+   },
+   {
+    "jenis": "petir",
+    "x": 220,
+    "y": 420,
+    "skala": 1.2
+   }
+  ],
+  "tex": "\\g{E = mc^2}"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "title",
+   "durasi": 12.2,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "iris",
+   "narasi": "E sama dengan m c kuadrat. Rumus paling terkenal di dunia. Tapi huruf c itu singkatan apa? Ini tiga cerita sejarah di balik lambang fisika.",
+   "tts": "E sama dengan em ce kuadrat. Rumus paling terkenal di dunia. Tapi, huruf ce itu singkatan apa? Ini tiga cerita sejarah, di balik lambang fisika.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 7",
+    "judul": "E = mc²",
+    "sub": "Huruf c itu singkatan apa?",
+    "tandaTanya": true
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "bintang",
+      "x": 780,
+      "y": 1580,
+      "skala": 0.9,
+      "at": 0.4,
+      "gerak": "melayang"
+     },
+     {
+      "jenis": "bohlam",
+      "x": 240,
+      "y": 1740,
+      "skala": 0.9,
+      "at": 0.7
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part7/1-hook.mp3",
+    "durasi": 10.841,
+    "words": [
+     {
+      "w": "E",
+      "start": 0.0,
+      "end": 0.183
+     },
+     {
+      "w": "sama",
+      "start": 0.183,
+      "end": 0.55
+     },
+     {
+      "w": "dengan",
+      "start": 0.55,
+      "end": 0.916
+     },
+     {
+      "w": "m",
+      "start": 0.916,
+      "end": 1.275
+     },
+     {
+      "w": "c",
+      "start": 1.275,
+      "end": 1.458
+     },
+     {
+      "w": "kuadrat.",
+      "start": 1.458,
+      "end": 1.824
+     },
+     {
+      "w": "Rumus",
+      "start": 1.824,
+      "end": 2.532
+     },
+     {
+      "w": "paling",
+      "start": 2.532,
+      "end": 2.899
+     },
+     {
+      "w": "terkenal",
+      "start": 2.899,
+      "end": 3.448
+     },
+     {
+      "w": "di",
+      "start": 3.448,
+      "end": 3.632
+     },
+     {
+      "w": "dunia.",
+      "start": 3.632,
+      "end": 3.998
+     },
+     {
+      "w": "Tapi",
+      "start": 3.998,
+      "end": 4.365
+     },
+     {
+      "w": "huruf",
+      "start": 4.365,
+      "end": 5.218
+     },
+     {
+      "w": "c",
+      "start": 5.218,
+      "end": 5.401
+     },
+     {
+      "w": "itu",
+      "start": 5.401,
+      "end": 5.768
+     },
+     {
+      "w": "singkatan",
+      "start": 5.768,
+      "end": 6.317
+     },
+     {
+      "w": "apa?",
+      "start": 6.317,
+      "end": 6.684
+     },
+     {
+      "w": "Ini",
+      "start": 6.684,
+      "end": 7.543
+     },
+     {
+      "w": "tiga",
+      "start": 7.543,
+      "end": 7.91
+     },
+     {
+      "w": "cerita",
+      "start": 7.91,
+      "end": 8.459
+     },
+     {
+      "w": "sejarah",
+      "start": 8.459,
+      "end": 9.21
+     },
+     {
+      "w": "di",
+      "start": 9.21,
+      "end": 9.393
+     },
+     {
+      "w": "balik",
+      "start": 9.393,
+      "end": 9.759
+     },
+     {
+      "w": "lambang",
+      "start": 9.759,
+      "end": 10.126
+     },
+     {
+      "w": "fisika.",
+      "start": 10.126,
+      "end": 10.841
+     }
+    ]
+   }
+  },
+  {
+   "id": "c",
+   "type": "lambang",
+   "durasi": 18.0,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Kecepatan cahaya ditulis c. Konon dari bahasa Latin celeritas, artinya kecepatan. Faktanya, Einstein awalnya memakai V, lalu tahun 1907 beralih ke c. Nilainya sekitar 300 ribu kilometer per sekon.",
+   "tts": "Kecepatan cahaya ditulis ce. Konon, dari bahasa Latin, seleritas, artinya kecepatan. Faktanya, Einstein awalnya memakai ve, lalu tahun seribu sembilan ratus tujuh, beralih ke ce. Nilainya sekitar tiga ratus ribu kilometer per sekon.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 7",
+    "huruf": "c",
+    "kata": "celeritas",
+    "asal": "Latin: celeritas —",
+    "arti": "“kecepatan”",
+    "besaran": "kecepatan cahaya",
+    "satuan": "m/s",
+    "status": "konon",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "celeritas,",
+      "at": 4.91
+     },
+     {
+      "nama": "info",
+      "kata": "Einstein",
+      "at": 8.4
+     },
+     {
+      "nama": "rumus",
+      "kata": "Nilainya",
+      "at": 12.98
+     }
+    ],
+    "tex": "c \\approx 3 \\times 10^8\\ \\text{m/s}"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "matahari",
+      "x": 500,
+      "y": 1660,
+      "skala": 0.9,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part7/2-c.mp3",
+    "durasi": 16.666,
+    "words": [
+     {
+      "w": "Kecepatan",
+      "start": 0.0,
+      "end": 0.761
+     },
+     {
+      "w": "cahaya",
+      "start": 0.761,
+      "end": 1.332
+     },
+     {
+      "w": "ditulis",
+      "start": 1.332,
+      "end": 2.514
+     },
+     {
+      "w": "c.",
+      "start": 2.514,
+      "end": 2.704
+     },
+     {
+      "w": "Konon",
+      "start": 2.704,
+      "end": 3.22
+     },
+     {
+      "w": "dari",
+      "start": 3.22,
+      "end": 3.601
+     },
+     {
+      "w": "bahasa",
+      "start": 3.601,
+      "end": 4.171
+     },
+     {
+      "w": "Latin",
+      "start": 4.171,
+      "end": 4.708
+     },
+     {
+      "w": "celeritas,",
+      "start": 4.708,
+      "end": 5.734
+     },
+     {
+      "w": "artinya",
+      "start": 5.734,
+      "end": 6.305
+     },
+     {
+      "w": "kecepatan.",
+      "start": 6.305,
+      "end": 7.393
+     },
+     {
+      "w": "Faktanya,",
+      "start": 7.393,
+      "end": 8.196
+     },
+     {
+      "w": "Einstein",
+      "start": 8.197,
+      "end": 8.577
+     },
+     {
+      "w": "awalnya",
+      "start": 8.577,
+      "end": 9.148
+     },
+     {
+      "w": "memakai",
+      "start": 9.148,
+      "end": 9.718
+     },
+     {
+      "w": "V,",
+      "start": 9.718,
+      "end": 10.161
+     },
+     {
+      "w": "lalu",
+      "start": 10.161,
+      "end": 10.542
+     },
+     {
+      "w": "tahun",
+      "start": 10.542,
+      "end": 10.922
+     },
+     {
+      "w": "1907",
+      "start": 10.922,
+      "end": 11.683
+     },
+     {
+      "w": "beralih",
+      "start": 11.683,
+      "end": 12.394
+     },
+     {
+      "w": "ke",
+      "start": 12.394,
+      "end": 12.584
+     },
+     {
+      "w": "c.",
+      "start": 12.584,
+      "end": 12.775
+     },
+     {
+      "w": "Nilainya",
+      "start": 12.775,
+      "end": 13.633
+     },
+     {
+      "w": "sekitar",
+      "start": 13.633,
+      "end": 14.204
+     },
+     {
+      "w": "300",
+      "start": 14.204,
+      "end": 14.774
+     },
+     {
+      "w": "ribu",
+      "start": 14.774,
+      "end": 15.155
+     },
+     {
+      "w": "kilometer",
+      "start": 15.155,
+      "end": 15.916
+     },
+     {
+      "w": "per",
+      "start": 15.916,
+      "end": 16.106
+     },
+     {
+      "w": "sekon.",
+      "start": 16.106,
+      "end": 16.666
+     }
+    ]
+   }
+  },
+  {
+   "id": "h",
+   "type": "lambang",
+   "durasi": 16.7,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Konstanta Planck ditulis h. Diduga dari bahasa Jerman Hilfsgröße, artinya besaran bantu. Tahun 1900, Max Planck memakainya sebagai trik hitung. Ternyata h melahirkan fisika kuantum.",
+   "tts": "Konstanta Plank ditulis ha. Diduga, dari bahasa Jerman, hilfs-grösse, artinya besaran bantu. Tahun seribu sembilan ratus, Max Plank memakainya sebagai trik hitung. Ternyata, ha melahirkan fisika kuantum.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 7",
+    "huruf": "h",
+    "kata": "Hilfsgröße",
+    "asal": "Jerman: Hilfsgröße —",
+    "arti": "“besaran bantu”",
+    "besaran": "konstanta Planck",
+    "satuan": "J·s",
+    "status": "konon",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "Hilfsgröße,",
+      "at": 5.05
+     },
+     {
+      "nama": "info",
+      "kata": "1900,",
+      "at": 8.31
+     },
+     {
+      "nama": "rumus",
+      "kata": "kuantum.",
+      "at": 15.0
+     }
+    ],
+    "tex": "h \\approx 6{,}626 \\times 10^{-34}\\ \\text{J}\\cdot\\text{s}"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "bohlam",
+      "x": 500,
+      "y": 1740,
+      "skala": 1.1,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part7/3-h.mp3",
+    "durasi": 15.386,
+    "words": [
+     {
+      "w": "Konstanta",
+      "start": 0.0,
+      "end": 0.643
+     },
+     {
+      "w": "Planck",
+      "start": 0.643,
+      "end": 0.858
+     },
+     {
+      "w": "ditulis",
+      "start": 0.858,
+      "end": 1.501
+     },
+     {
+      "w": "h.",
+      "start": 1.501,
+      "end": 1.716
+     },
+     {
+      "w": "Diduga",
+      "start": 1.716,
+      "end": 2.78
+     },
+     {
+      "w": "dari",
+      "start": 2.78,
+      "end": 3.469
+     },
+     {
+      "w": "bahasa",
+      "start": 3.469,
+      "end": 4.113
+     },
+     {
+      "w": "Jerman",
+      "start": 4.113,
+      "end": 4.853
+     },
+     {
+      "w": "Hilfsgröße,",
+      "start": 4.853,
+      "end": 5.282
+     },
+     {
+      "w": "artinya",
+      "start": 5.282,
+      "end": 6.258
+     },
+     {
+      "w": "besaran",
+      "start": 6.258,
+      "end": 6.901
+     },
+     {
+      "w": "bantu.",
+      "start": 6.901,
+      "end": 7.33
+     },
+     {
+      "w": "Tahun",
+      "start": 7.33,
+      "end": 8.109
+     },
+     {
+      "w": "1900,",
+      "start": 8.109,
+      "end": 9.181
+     },
+     {
+      "w": "Max",
+      "start": 9.181,
+      "end": 9.604
+     },
+     {
+      "w": "Planck",
+      "start": 9.604,
+      "end": 9.818
+     },
+     {
+      "w": "memakainya",
+      "start": 9.818,
+      "end": 10.676
+     },
+     {
+      "w": "sebagai",
+      "start": 10.676,
+      "end": 11.319
+     },
+     {
+      "w": "trik",
+      "start": 11.319,
+      "end": 11.534
+     },
+     {
+      "w": "hitung.",
+      "start": 11.534,
+      "end": 12.258
+     },
+     {
+      "w": "Ternyata",
+      "start": 12.258,
+      "end": 12.901
+     },
+     {
+      "w": "h",
+      "start": 12.901,
+      "end": 13.297
+     },
+     {
+      "w": "melahirkan",
+      "start": 13.297,
+      "end": 14.154
+     },
+     {
+      "w": "fisika",
+      "start": 14.154,
+      "end": 14.798
+     },
+     {
+      "w": "kuantum.",
+      "start": 14.798,
+      "end": 15.386
+     }
+    ]
+   }
+  },
+  {
+   "id": "e",
+   "type": "lambang",
+   "durasi": 19.5,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Muatan elementer ditulis e, dari electron. Nama elektron dibuat George Stoney tahun 1891, dari kata electric. Dan electric berasal dari bahasa Yunani elektron, artinya batu ambar, yang bisa menarik bulu setelah digosok.",
+   "tts": "Muatan elementer ditulis e, dari, electron. Nama elektron dibuat George Stoni, tahun seribu delapan ratus sembilan puluh satu, dari kata, electric. Dan electric berasal dari bahasa Yunani, elektron, artinya batu ambar, yang bisa menarik bulu setelah digosok.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 7",
+    "huruf": "e",
+    "kata": "electron",
+    "asal": "Yunani: ēlektron —",
+    "arti": "“batu ambar”",
+    "besaran": "muatan elementer",
+    "satuan": "coulomb (C)",
+    "status": "jelas",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "electron.",
+      "at": 3.25
+     },
+     {
+      "nama": "info",
+      "kata": "Yunani",
+      "at": 12.38
+     },
+     {
+      "nama": "rumus",
+      "kata": "ambar,",
+      "at": 14.81
+     }
+    ],
+    "tex": "e \\approx 1{,}602 \\times 10^{-19}\\ \\text{C}"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "petir",
+      "x": 500,
+      "y": 1720,
+      "skala": 1.1,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part7/4-e.mp3",
+    "durasi": 18.207,
+    "words": [
+     {
+      "w": "Muatan",
+      "start": 0.0,
+      "end": 0.376
+     },
+     {
+      "w": "elementer",
+      "start": 0.376,
+      "end": 1.128
+     },
+     {
+      "w": "ditulis",
+      "start": 1.128,
+      "end": 1.829
+     },
+     {
+      "w": "e,",
+      "start": 1.829,
+      "end": 2.29
+     },
+     {
+      "w": "dari",
+      "start": 2.29,
+      "end": 3.054
+     },
+     {
+      "w": "electron.",
+      "start": 3.054,
+      "end": 3.617
+     },
+     {
+      "w": "Nama",
+      "start": 3.617,
+      "end": 4.448
+     },
+     {
+      "w": "elektron",
+      "start": 4.448,
+      "end": 5.012
+     },
+     {
+      "w": "dibuat",
+      "start": 5.012,
+      "end": 5.388
+     },
+     {
+      "w": "George",
+      "start": 5.388,
+      "end": 5.764
+     },
+     {
+      "w": "Stoney",
+      "start": 5.764,
+      "end": 6.14
+     },
+     {
+      "w": "tahun",
+      "start": 6.14,
+      "end": 6.725
+     },
+     {
+      "w": "1891,",
+      "start": 6.725,
+      "end": 7.665
+     },
+     {
+      "w": "dari",
+      "start": 7.665,
+      "end": 8.041
+     },
+     {
+      "w": "kata",
+      "start": 8.041,
+      "end": 8.417
+     },
+     {
+      "w": "electric.",
+      "start": 8.417,
+      "end": 9.216
+     },
+     {
+      "w": "Dan",
+      "start": 9.216,
+      "end": 9.404
+     },
+     {
+      "w": "electric",
+      "start": 9.404,
+      "end": 10.198
+     },
+     {
+      "w": "berasal",
+      "start": 10.198,
+      "end": 11.245
+     },
+     {
+      "w": "dari",
+      "start": 11.245,
+      "end": 11.62
+     },
+     {
+      "w": "bahasa",
+      "start": 11.62,
+      "end": 12.184
+     },
+     {
+      "w": "Yunani",
+      "start": 12.184,
+      "end": 12.748
+     },
+     {
+      "w": "elektron,",
+      "start": 12.748,
+      "end": 13.456
+     },
+     {
+      "w": "artinya",
+      "start": 13.456,
+      "end": 14.02
+     },
+     {
+      "w": "batu",
+      "start": 14.02,
+      "end": 14.609
+     },
+     {
+      "w": "ambar,",
+      "start": 14.609,
+      "end": 14.985
+     },
+     {
+      "w": "yang",
+      "start": 14.985,
+      "end": 15.173
+     },
+     {
+      "w": "bisa",
+      "start": 15.173,
+      "end": 15.549
+     },
+     {
+      "w": "menarik",
+      "start": 15.549,
+      "end": 16.392
+     },
+     {
+      "w": "bulu",
+      "start": 16.392,
+      "end": 16.768
+     },
+     {
+      "w": "setelah",
+      "start": 16.768,
+      "end": 17.332
+     },
+     {
+      "w": "digosok.",
+      "start": 17.332,
+      "end": 18.207
+     }
+    ]
+   }
+  },
+  {
+   "id": "rumus",
+   "type": "equation",
+   "durasi": 12.1,
+   "bg": "cokelat",
+   "transisi": "iris",
+   "narasi": "Lambang ini melahirkan dua rumus paling terkenal. E sama dengan h kali f untuk energi cahaya, dan E sama dengan m c kuadrat dari Einstein.",
+   "tts": "Lambang ini melahirkan dua rumus paling terkenal. E sama dengan ha kali ef, untuk energi cahaya. Dan e sama dengan em ce kuadrat, dari Einstein.",
+   "props": {
+    "judul": "Lambang yang mengubah dunia",
+    "size": 80,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "E = h \\cdot f",
+      "kata": "cahaya,",
+      "catatan": "energi satu foton",
+      "at": 6.72
+     },
+     {
+      "tex": "E = m c^2",
+      "kata": "Einstein.",
+      "catatan": "c ≈ 3 × 10⁸ m/s",
+      "at": 10.39
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part7/5-rumus.mp3",
+    "durasi": 10.762,
+    "words": [
+     {
+      "w": "Lambang",
+      "start": 0.0,
+      "end": 0.379
+     },
+     {
+      "w": "ini",
+      "start": 0.379,
+      "end": 0.758
+     },
+     {
+      "w": "melahirkan",
+      "start": 0.758,
+      "end": 1.516
+     },
+     {
+      "w": "dua",
+      "start": 1.516,
+      "end": 1.705
+     },
+     {
+      "w": "rumus",
+      "start": 1.705,
+      "end": 2.22
+     },
+     {
+      "w": "paling",
+      "start": 2.22,
+      "end": 2.598
+     },
+     {
+      "w": "terkenal.",
+      "start": 2.598,
+      "end": 3.538
+     },
+     {
+      "w": "E",
+      "start": 3.538,
+      "end": 3.727
+     },
+     {
+      "w": "sama",
+      "start": 3.727,
+      "end": 4.106
+     },
+     {
+      "w": "dengan",
+      "start": 4.106,
+      "end": 4.485
+     },
+     {
+      "w": "h",
+      "start": 4.485,
+      "end": 4.674
+     },
+     {
+      "w": "kali",
+      "start": 4.674,
+      "end": 5.053
+     },
+     {
+      "w": "f",
+      "start": 5.053,
+      "end": 5.57
+     },
+     {
+      "w": "untuk",
+      "start": 5.57,
+      "end": 5.949
+     },
+     {
+      "w": "energi",
+      "start": 5.949,
+      "end": 6.517
+     },
+     {
+      "w": "cahaya,",
+      "start": 6.517,
+      "end": 7.539
+     },
+     {
+      "w": "dan",
+      "start": 7.539,
+      "end": 7.729
+     },
+     {
+      "w": "E",
+      "start": 7.729,
+      "end": 7.918
+     },
+     {
+      "w": "sama",
+      "start": 7.918,
+      "end": 8.432
+     },
+     {
+      "w": "dengan",
+      "start": 8.432,
+      "end": 8.811
+     },
+     {
+      "w": "m",
+      "start": 8.811,
+      "end": 9.0
+     },
+     {
+      "w": "c",
+      "start": 9.0,
+      "end": 9.19
+     },
+     {
+      "w": "kuadrat",
+      "start": 9.19,
+      "end": 9.815
+     },
+     {
+      "w": "dari",
+      "start": 9.815,
+      "end": 10.194
+     },
+     {
+      "w": "Einstein.",
+      "start": 10.194,
+      "end": 10.762
+     }
+    ]
+   }
+  },
+  {
+   "id": "penutup",
+   "type": "outro",
+   "durasi": 10.3,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "fade",
+   "narasi": "Jadi lambang fisika bukan huruf asal pilih. Ada jejak bahasa, penemu, dan sejarah di baliknya. Mau seri apa lagi? Tulis di komentar.",
+   "tts": "Jadi, lambang fisika bukan huruf asal pilih. Ada jejak bahasa, penemu, dan sejarah di baliknya. Mau seri apa lagi? Tulis di komentar.",
+   "props": {
+    "kesimpulan": "Lambang fisika = jejak sejarah",
+    "tex": "\\g{E = mc^2}",
+    "ajakan": "Mau seri apa lagi? Tulis di komentar →"
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part7/6-penutup.mp3",
+    "durasi": 9.169,
+    "words": [
+     {
+      "w": "Jadi",
+      "start": 0.0,
+      "end": 0.332
+     },
+     {
+      "w": "lambang",
+      "start": 0.332,
+      "end": 0.843
+     },
+     {
+      "w": "fisika",
+      "start": 0.843,
+      "end": 1.342
+     },
+     {
+      "w": "bukan",
+      "start": 1.342,
+      "end": 1.674
+     },
+     {
+      "w": "huruf",
+      "start": 1.674,
+      "end": 2.006
+     },
+     {
+      "w": "asal",
+      "start": 2.006,
+      "end": 2.339
+     },
+     {
+      "w": "pilih.",
+      "start": 2.339,
+      "end": 2.671
+     },
+     {
+      "w": "Ada",
+      "start": 2.671,
+      "end": 3.332
+     },
+     {
+      "w": "jejak",
+      "start": 3.332,
+      "end": 3.664
+     },
+     {
+      "w": "bahasa,",
+      "start": 3.664,
+      "end": 4.163
+     },
+     {
+      "w": "penemu,",
+      "start": 4.163,
+      "end": 4.862
+     },
+     {
+      "w": "dan",
+      "start": 4.862,
+      "end": 5.028
+     },
+     {
+      "w": "sejarah",
+      "start": 5.028,
+      "end": 5.527
+     },
+     {
+      "w": "di",
+      "start": 5.527,
+      "end": 5.693
+     },
+     {
+      "w": "baliknya.",
+      "start": 5.693,
+      "end": 6.192
+     },
+     {
+      "w": "Mau",
+      "start": 6.192,
+      "end": 6.358
+     },
+     {
+      "w": "seri",
+      "start": 6.358,
+      "end": 7.03
+     },
+     {
+      "w": "apa",
+      "start": 7.03,
+      "end": 7.362
+     },
+     {
+      "w": "lagi?",
+      "start": 7.362,
+      "end": 7.695
+     },
+     {
+      "w": "Tulis",
+      "start": 7.695,
+      "end": 8.337
+     },
+     {
+      "w": "di",
+      "start": 8.337,
+      "end": 8.503
+     },
+     {
+      "w": "komentar.",
+      "start": 8.503,
+      "end": 9.169
+     }
+    ]
+   }
+  },
+  {
+   "id": "sumber",
+   "type": "sumber",
+   "durasi": 6.5,
+   "bg": "navy",
+   "narasi": "Sumber riset ada di layar.",
+   "props": {
+    "daftar": [
+     "Wikipedia, “Speed of light” — asal huruf c belum pasti (celeritas/constant); Weber & Kohlrausch 1856; Einstein pakai V (1905) lalu c (1907)",
+     "Baez/Gibbs, Physics FAQ, “Why is c the symbol for the speed of light?”",
+     "Wikipedia, “Planck constant” — h diduga dari Jerman Hilfsgröße “besaran bantu”; Planck 1900",
+     "Wikipedia, “Electron” — nama dibuat G. J. Stoney (1891) dari electric + -on",
+     "Etymonline, “electric” — dari Latin electrum, Yunani ēlektron “ambar”",
+     "BIPM, SI Brochure (9th ed.) — nilai pasti c, h, dan e sejak 2019"
+    ],
+    "catatan": "Asal huruf c dan h tidak tercatat pasti (diberi label konon/diduga). Nilai: c = 299 792 458 m/s, h = 6,626 × 10⁻³⁴ J·s, e = 1,602 × 10⁻¹⁹ C."
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part7/7-sumber.mp3",
+    "durasi": 1.802,
+    "words": [
+     {
+      "w": "Sumber",
+      "start": 0.0,
+      "end": 0.359
+     },
+     {
+      "w": "riset",
+      "start": 0.359,
+      "end": 0.718
+     },
+     {
+      "w": "ada",
+      "start": 0.718,
+      "end": 1.077
+     },
+     {
+      "w": "di",
+      "start": 1.077,
+      "end": 1.256
+     },
+     {
+      "w": "layar.",
+      "start": 1.256,
+      "end": 1.802
+     }
+    ]
+   }
+  }
+ ]
+}

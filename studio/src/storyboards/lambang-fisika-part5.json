@@ -1,0 +1,1061 @@
+{
+ "id": "LambangFisikaPart5",
+ "judul": "Kode Rahasia Lambang Fisika — Part 5: Gelombang",
+ "pilar": "Ruang Semesta",
+ "kurikulum": "SMP Kelas 8 & SMA Kelas 11 — Getaran & Gelombang",
+ "rasio": "9:16",
+ "sumber": [
+  "Wikipedia, “Lambda” — λ huruf ke-11 Yunani; huruf Latin L diturunkan darinya; λ lambang panjang gelombang",
+  "Etymonline, “frequency” — dari Latin frequentia “banyak, sering, ramai”",
+  "Etymonline, “period” — dari Yunani periodos “jalan berkeliling”",
+  "BIPM, SI Brochure (9th ed.) — satuan hertz (Hz) = s⁻¹",
+  "Wikipedia, “Heinrich Hertz” — membuktikan gelombang elektromagnetik (1887–1888)",
+  "Buku teks Fisika SMP/SMA (Kemendikbud) — Getaran & Gelombang"
+ ],
+ "thumbnail": {
+  "hook": "*λ* Itu\nHuruf L!",
+  "sub": "Kode Rahasia Lambang Fisika · Part 5",
+  "elemen": [
+   {
+    "jenis": "gong",
+    "x": 780,
+    "y": 400,
+    "skala": 1.15
+   },
+   {
+    "jenis": "ombak",
+    "x": 500,
+    "y": 930,
+    "skala": 3.0
+   }
+  ],
+  "tex": "\\g{\\lambda = L}"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "title",
+   "durasi": 8.3,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "iris",
+   "narasi": "Panjang gelombang ditulis λ, lambda. Huruf Yunani yang aneh ini sebenarnya huruf L. Kok bisa?",
+   "tts": "Panjang gelombang ditulis, lamda. Huruf Yunani yang aneh ini, sebenarnya huruf el. Kok bisa?",
+   "props": {
+    "kicker": "Lambang Fisika · Part 5",
+    "judul": "λ = L ?",
+    "sub": "Huruf Yunani di balik gelombang",
+    "tandaTanya": true
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "ombak",
+      "x": 500,
+      "y": 1700,
+      "skala": 1.6,
+      "at": 0.4
+     },
+     {
+      "jenis": "gong",
+      "x": 820,
+      "y": 1560,
+      "skala": 0.8,
+      "at": 0.7,
+      "gerak": "melayang"
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part5/1-hook.mp3",
+    "durasi": 7.001,
+    "words": [
+     {
+      "w": "Panjang",
+      "start": 0.0,
+      "end": 0.351
+     },
+     {
+      "w": "gelombang",
+      "start": 0.351,
+      "end": 0.879
+     },
+     {
+      "w": "ditulis",
+      "start": 0.879,
+      "end": 1.692
+     },
+     {
+      "w": "λ,",
+      "start": 1.692,
+      "end": 1.867
+     },
+     {
+      "w": "lambda.",
+      "start": 1.867,
+      "end": 2.684
+     },
+     {
+      "w": "Huruf",
+      "start": 2.684,
+      "end": 3.036
+     },
+     {
+      "w": "Yunani",
+      "start": 3.036,
+      "end": 3.563
+     },
+     {
+      "w": "yang",
+      "start": 3.563,
+      "end": 3.738
+     },
+     {
+      "w": "aneh",
+      "start": 3.738,
+      "end": 4.09
+     },
+     {
+      "w": "ini",
+      "start": 4.09,
+      "end": 4.441
+     },
+     {
+      "w": "sebenarnya",
+      "start": 4.441,
+      "end": 5.144
+     },
+     {
+      "w": "huruf",
+      "start": 5.144,
+      "end": 5.646
+     },
+     {
+      "w": "L.",
+      "start": 5.646,
+      "end": 6.239
+     },
+     {
+      "w": "Kok",
+      "start": 6.239,
+      "end": 6.415
+     },
+     {
+      "w": "bisa?",
+      "start": 6.415,
+      "end": 7.001
+     }
+    ]
+   }
+  },
+  {
+   "id": "lambda",
+   "type": "lambang",
+   "durasi": 14.6,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Lambda adalah huruf L dalam abjad Yunani. Huruf L kita pun turunan dari lambda. Konon, λ dipilih karena L untuk length, artinya panjang. Satuannya meter.",
+   "tts": "Lamda adalah huruf el dalam abjad Yunani. Huruf el kita pun, turunan dari lamda. Konon, lamda dipilih karena el, untuk, length, artinya panjang. Satuannya meter.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 5",
+    "huruf": "λ",
+    "kata": "Length",
+    "asal": "Yunani: lambda = huruf L —",
+    "arti": "“panjang” (length)",
+    "besaran": "panjang gelombang",
+    "satuan": "meter (m)",
+    "status": "konon",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "Yunani.",
+      "at": 2.75
+     },
+     {
+      "nama": "info",
+      "kata": "Konon,",
+      "at": 7.04
+     },
+     {
+      "nama": "rumus",
+      "kata": "meter.",
+      "at": 12.82
+     }
+    ],
+    "tex": "\\lambda = \\frac{v}{f}"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "ombak",
+      "x": 500,
+      "y": 1770,
+      "skala": 1.5,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part5/2-lambda.mp3",
+    "durasi": 13.244,
+    "words": [
+     {
+      "w": "Lambda",
+      "start": 0.0,
+      "end": 0.403
+     },
+     {
+      "w": "adalah",
+      "start": 0.403,
+      "end": 1.007
+     },
+     {
+      "w": "huruf",
+      "start": 1.007,
+      "end": 1.547
+     },
+     {
+      "w": "L",
+      "start": 1.547,
+      "end": 1.748
+     },
+     {
+      "w": "dalam",
+      "start": 1.748,
+      "end": 2.151
+     },
+     {
+      "w": "abjad",
+      "start": 2.151,
+      "end": 2.554
+     },
+     {
+      "w": "Yunani.",
+      "start": 2.554,
+      "end": 3.521
+     },
+     {
+      "w": "Huruf",
+      "start": 3.521,
+      "end": 3.924
+     },
+     {
+      "w": "L",
+      "start": 3.924,
+      "end": 4.125
+     },
+     {
+      "w": "kita",
+      "start": 4.125,
+      "end": 4.775
+     },
+     {
+      "w": "pun",
+      "start": 4.775,
+      "end": 4.976
+     },
+     {
+      "w": "turunan",
+      "start": 4.976,
+      "end": 5.884
+     },
+     {
+      "w": "dari",
+      "start": 5.884,
+      "end": 6.287
+     },
+     {
+      "w": "lambda.",
+      "start": 6.287,
+      "end": 6.836
+     },
+     {
+      "w": "Konon,",
+      "start": 6.836,
+      "end": 7.239
+     },
+     {
+      "w": "λ",
+      "start": 7.239,
+      "end": 7.441
+     },
+     {
+      "w": "dipilih",
+      "start": 7.441,
+      "end": 8.184
+     },
+     {
+      "w": "karena",
+      "start": 8.184,
+      "end": 9.094
+     },
+     {
+      "w": "L",
+      "start": 9.094,
+      "end": 9.578
+     },
+     {
+      "w": "untuk",
+      "start": 9.578,
+      "end": 10.346
+     },
+     {
+      "w": "length,",
+      "start": 10.346,
+      "end": 10.548
+     },
+     {
+      "w": "artinya",
+      "start": 10.548,
+      "end": 11.298
+     },
+     {
+      "w": "panjang.",
+      "start": 11.298,
+      "end": 12.012
+     },
+     {
+      "w": "Satuannya",
+      "start": 12.012,
+      "end": 12.616
+     },
+     {
+      "w": "meter.",
+      "start": 12.616,
+      "end": 13.244
+     }
+    ]
+   }
+  },
+  {
+   "id": "f",
+   "type": "lambang",
+   "durasi": 15.3,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Frekuensi ditulis f, dari frequency. Akarnya bahasa Latin frequentia, artinya sering atau ramai. Satuannya hertz, dari nama Heinrich Hertz, pembukti gelombang radio.",
+   "tts": "Frekuensi ditulis ef, dari, frequency. Akarnya bahasa Latin, frekuensia, artinya sering, atau ramai. Satuannya herts, dari nama Heinrich Herts, pembukti gelombang radio.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 5",
+    "huruf": "f",
+    "kata": "frequency",
+    "asal": "Latin: frequentia —",
+    "arti": "“sering, ramai”",
+    "besaran": "frekuensi",
+    "satuan": "hertz (Hz)",
+    "status": "jelas",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "frequency.",
+      "at": 2.88
+     },
+     {
+      "nama": "info",
+      "kata": "Latin",
+      "at": 5.41
+     },
+     {
+      "nama": "rumus",
+      "kata": "hertz,",
+      "at": 10.08
+     }
+    ],
+    "tex": "f = \\frac{1}{T}"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "gong",
+      "x": 500,
+      "y": 1740,
+      "skala": 1.1,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part5/3-f.mp3",
+    "durasi": 13.949,
+    "words": [
+     {
+      "w": "Frekuensi",
+      "start": 0.0,
+      "end": 0.67
+     },
+     {
+      "w": "ditulis",
+      "start": 0.67,
+      "end": 1.478
+     },
+     {
+      "w": "f,",
+      "start": 1.478,
+      "end": 2.019
+     },
+     {
+      "w": "dari",
+      "start": 2.019,
+      "end": 2.683
+     },
+     {
+      "w": "frequency.",
+      "start": 2.683,
+      "end": 3.129
+     },
+     {
+      "w": "Akarnya",
+      "start": 3.129,
+      "end": 4.25
+     },
+     {
+      "w": "bahasa",
+      "start": 4.25,
+      "end": 5.211
+     },
+     {
+      "w": "Latin",
+      "start": 5.211,
+      "end": 5.658
+     },
+     {
+      "w": "frequentia,",
+      "start": 5.658,
+      "end": 6.65
+     },
+     {
+      "w": "artinya",
+      "start": 6.65,
+      "end": 7.32
+     },
+     {
+      "w": "sering",
+      "start": 7.32,
+      "end": 7.934
+     },
+     {
+      "w": "atau",
+      "start": 7.934,
+      "end": 8.381
+     },
+     {
+      "w": "ramai.",
+      "start": 8.381,
+      "end": 9.212
+     },
+     {
+      "w": "Satuannya",
+      "start": 9.212,
+      "end": 9.883
+     },
+     {
+      "w": "hertz,",
+      "start": 9.883,
+      "end": 10.106
+     },
+     {
+      "w": "dari",
+      "start": 10.106,
+      "end": 10.727
+     },
+     {
+      "w": "nama",
+      "start": 10.727,
+      "end": 11.174
+     },
+     {
+      "w": "Heinrich",
+      "start": 11.174,
+      "end": 11.621
+     },
+     {
+      "w": "Hertz,",
+      "start": 11.621,
+      "end": 11.844
+     },
+     {
+      "w": "pembukti",
+      "start": 11.844,
+      "end": 12.679
+     },
+     {
+      "w": "gelombang",
+      "start": 12.679,
+      "end": 13.35
+     },
+     {
+      "w": "radio.",
+      "start": 13.35,
+      "end": 13.949
+     }
+    ]
+   }
+  },
+  {
+   "id": "t",
+   "type": "lambang",
+   "durasi": 17.9,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Periode ditulis T, konon dari time, artinya waktu. Kata periode sendiri dari bahasa Yunani periodos, artinya jalan berkeliling. Satu periode adalah waktu untuk satu getaran penuh. Satuannya sekon.",
+   "tts": "Periode ditulis te, konon dari, time, artinya waktu. Kata periode sendiri, dari bahasa Yunani, periodos, artinya jalan berkeliling. Satu periode adalah waktu untuk satu getaran penuh. Satuannya sekon.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 5",
+    "huruf": "T",
+    "kata": "Time",
+    "asal": "Inggris: time · Yunani: periodos —",
+    "arti": "“jalan berkeliling”",
+    "besaran": "periode",
+    "satuan": "sekon (s)",
+    "status": "konon",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "waktu.",
+      "at": 4.42
+     },
+     {
+      "nama": "info",
+      "kata": "Yunani",
+      "at": 7.92
+     },
+     {
+      "nama": "rumus",
+      "kata": "sekon.",
+      "at": 16.24
+     }
+    ],
+    "tex": "T = \\frac{1}{f}"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "jam",
+      "x": 500,
+      "y": 1740,
+      "skala": 1.1,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part5/4-t.mp3",
+    "durasi": 16.588,
+    "words": [
+     {
+      "w": "Periode",
+      "start": 0.0,
+      "end": 0.564
+     },
+     {
+      "w": "ditulis",
+      "start": 0.564,
+      "end": 1.284
+     },
+     {
+      "w": "T,",
+      "start": 1.284,
+      "end": 1.91
+     },
+     {
+      "w": "konon",
+      "start": 1.91,
+      "end": 2.286
+     },
+     {
+      "w": "dari",
+      "start": 2.286,
+      "end": 2.662
+     },
+     {
+      "w": "time,",
+      "start": 2.662,
+      "end": 3.318
+     },
+     {
+      "w": "artinya",
+      "start": 3.318,
+      "end": 4.224
+     },
+     {
+      "w": "waktu.",
+      "start": 4.224,
+      "end": 4.6
+     },
+     {
+      "w": "Kata",
+      "start": 4.6,
+      "end": 5.156
+     },
+     {
+      "w": "periode",
+      "start": 5.156,
+      "end": 6.213
+     },
+     {
+      "w": "sendiri",
+      "start": 6.213,
+      "end": 6.777
+     },
+     {
+      "w": "dari",
+      "start": 6.777,
+      "end": 7.154
+     },
+     {
+      "w": "bahasa",
+      "start": 7.154,
+      "end": 7.718
+     },
+     {
+      "w": "Yunani",
+      "start": 7.718,
+      "end": 8.567
+     },
+     {
+      "w": "periodos,",
+      "start": 8.567,
+      "end": 9.131
+     },
+     {
+      "w": "artinya",
+      "start": 9.131,
+      "end": 9.696
+     },
+     {
+      "w": "jalan",
+      "start": 9.696,
+      "end": 10.072
+     },
+     {
+      "w": "berkeliling.",
+      "start": 10.072,
+      "end": 10.824
+     },
+     {
+      "w": "Satu",
+      "start": 10.824,
+      "end": 11.608
+     },
+     {
+      "w": "periode",
+      "start": 11.608,
+      "end": 12.172
+     },
+     {
+      "w": "adalah",
+      "start": 12.172,
+      "end": 12.736
+     },
+     {
+      "w": "waktu",
+      "start": 12.736,
+      "end": 13.304
+     },
+     {
+      "w": "untuk",
+      "start": 13.304,
+      "end": 13.68
+     },
+     {
+      "w": "satu",
+      "start": 13.68,
+      "end": 14.178
+     },
+     {
+      "w": "getaran",
+      "start": 14.178,
+      "end": 14.742
+     },
+     {
+      "w": "penuh.",
+      "start": 14.742,
+      "end": 15.477
+     },
+     {
+      "w": "Satuannya",
+      "start": 15.477,
+      "end": 16.041
+     },
+     {
+      "w": "sekon.",
+      "start": 16.041,
+      "end": 16.588
+     }
+    ]
+   }
+  },
+  {
+   "id": "rumus",
+   "type": "equation",
+   "durasi": 16.8,
+   "bg": "cokelat",
+   "transisi": "iris",
+   "narasi": "Ketiganya bertemu dalam satu rumus: v sama dengan λ kali f. Gelombang tali dengan panjang gelombang 2 meter dan periode 0,5 sekon punya frekuensi 2 hertz. Jadi cepat rambatnya 4 meter per sekon.",
+   "tts": "Ketiganya bertemu dalam satu rumus. Ve, sama dengan lamda kali ef. Gelombang tali dengan panjang gelombang dua meter, dan periode nol koma lima sekon, punya frekuensi dua herts. Jadi, cepat rambatnya empat meter per sekon.",
+   "props": {
+    "judul": "Satu rumus, tiga lambang",
+    "size": 80,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "v = \\lambda \\cdot f",
+      "kata": "rumus:",
+      "at": 2.79
+     },
+     {
+      "tex": "\\lambda = 2\\ \\text{m},\\quad T = 0{,}5\\ \\text{s}",
+      "kata": "Gelombang",
+      "at": 5.72
+     },
+     {
+      "tex": "f = \\tfrac{1}{T} = 2\\ \\text{Hz}",
+      "kata": "frekuensi",
+      "at": 11.29
+     },
+     {
+      "tex": "v = 2 \\cdot 2 = \\g{4\\ \\text{m/s}}",
+      "kata": "cepat",
+      "at": 13.27
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part5/5-rumus.mp3",
+    "durasi": 15.491,
+    "words": [
+     {
+      "w": "Ketiganya",
+      "start": 0.0,
+      "end": 0.83
+     },
+     {
+      "w": "bertemu",
+      "start": 0.83,
+      "end": 1.452
+     },
+     {
+      "w": "dalam",
+      "start": 1.452,
+      "end": 1.867
+     },
+     {
+      "w": "satu",
+      "start": 1.867,
+      "end": 2.589
+     },
+     {
+      "w": "rumus:",
+      "start": 2.589,
+      "end": 3.146
+     },
+     {
+      "w": "v",
+      "start": 3.146,
+      "end": 3.354
+     },
+     {
+      "w": "sama",
+      "start": 3.354,
+      "end": 3.769
+     },
+     {
+      "w": "dengan",
+      "start": 3.769,
+      "end": 4.184
+     },
+     {
+      "w": "λ",
+      "start": 4.184,
+      "end": 4.391
+     },
+     {
+      "w": "kali",
+      "start": 4.391,
+      "end": 4.806
+     },
+     {
+      "w": "f.",
+      "start": 4.806,
+      "end": 5.516
+     },
+     {
+      "w": "Gelombang",
+      "start": 5.516,
+      "end": 6.138
+     },
+     {
+      "w": "tali",
+      "start": 6.138,
+      "end": 6.553
+     },
+     {
+      "w": "dengan",
+      "start": 6.553,
+      "end": 6.968
+     },
+     {
+      "w": "panjang",
+      "start": 6.968,
+      "end": 7.383
+     },
+     {
+      "w": "gelombang",
+      "start": 7.383,
+      "end": 8.005
+     },
+     {
+      "w": "2",
+      "start": 8.005,
+      "end": 8.213
+     },
+     {
+      "w": "meter",
+      "start": 8.213,
+      "end": 8.628
+     },
+     {
+      "w": "dan",
+      "start": 8.628,
+      "end": 8.835
+     },
+     {
+      "w": "periode",
+      "start": 8.835,
+      "end": 9.457
+     },
+     {
+      "w": "0,5",
+      "start": 9.457,
+      "end": 10.08
+     },
+     {
+      "w": "sekon",
+      "start": 10.08,
+      "end": 10.677
+     },
+     {
+      "w": "punya",
+      "start": 10.677,
+      "end": 11.092
+     },
+     {
+      "w": "frekuensi",
+      "start": 11.092,
+      "end": 11.715
+     },
+     {
+      "w": "2",
+      "start": 11.715,
+      "end": 11.922
+     },
+     {
+      "w": "hertz.",
+      "start": 11.922,
+      "end": 12.502
+     },
+     {
+      "w": "Jadi",
+      "start": 12.502,
+      "end": 13.068
+     },
+     {
+      "w": "cepat",
+      "start": 13.068,
+      "end": 13.483
+     },
+     {
+      "w": "rambatnya",
+      "start": 13.483,
+      "end": 14.105
+     },
+     {
+      "w": "4",
+      "start": 14.105,
+      "end": 14.312
+     },
+     {
+      "w": "meter",
+      "start": 14.312,
+      "end": 14.727
+     },
+     {
+      "w": "per",
+      "start": 14.727,
+      "end": 14.935
+     },
+     {
+      "w": "sekon.",
+      "start": 14.935,
+      "end": 15.491
+     }
+    ]
+   }
+  },
+  {
+   "id": "penutup",
+   "type": "outro",
+   "durasi": 9.1,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "fade",
+   "narasi": "Jadi di setiap gelombang ada jejak bahasa Yunani dan Latin. Di part berikutnya, kita bongkar lambang panas dan zat.",
+   "tts": "Jadi, di setiap gelombang, ada jejak bahasa Yunani dan Latin. Di part berikutnya, kita bongkar lambang panas dan zat.",
+   "props": {
+    "kesimpulan": "λ = panjang · f = sering · T = waktu",
+    "tex": "\\g{v = \\lambda \\cdot f}",
+    "ajakan": "Part 6: lambang panas & zat →"
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part5/6-penutup.mp3",
+    "durasi": 8.046,
+    "words": [
+     {
+      "w": "Jadi",
+      "start": 0.0,
+      "end": 0.382
+     },
+     {
+      "w": "di",
+      "start": 0.382,
+      "end": 0.573
+     },
+     {
+      "w": "setiap",
+      "start": 0.573,
+      "end": 1.103
+     },
+     {
+      "w": "gelombang",
+      "start": 1.103,
+      "end": 1.676
+     },
+     {
+      "w": "ada",
+      "start": 1.676,
+      "end": 2.058
+     },
+     {
+      "w": "jejak",
+      "start": 2.058,
+      "end": 2.44
+     },
+     {
+      "w": "bahasa",
+      "start": 2.44,
+      "end": 3.013
+     },
+     {
+      "w": "Yunani",
+      "start": 3.013,
+      "end": 3.586
+     },
+     {
+      "w": "dan",
+      "start": 3.586,
+      "end": 3.777
+     },
+     {
+      "w": "Latin.",
+      "start": 3.777,
+      "end": 4.548
+     },
+     {
+      "w": "Di",
+      "start": 4.548,
+      "end": 4.739
+     },
+     {
+      "w": "part",
+      "start": 4.739,
+      "end": 4.93
+     },
+     {
+      "w": "berikutnya,",
+      "start": 4.93,
+      "end": 5.849
+     },
+     {
+      "w": "kita",
+      "start": 5.849,
+      "end": 6.231
+     },
+     {
+      "w": "bongkar",
+      "start": 6.231,
+      "end": 6.613
+     },
+     {
+      "w": "lambang",
+      "start": 6.613,
+      "end": 6.995
+     },
+     {
+      "w": "panas",
+      "start": 6.995,
+      "end": 7.377
+     },
+     {
+      "w": "dan",
+      "start": 7.377,
+      "end": 7.568
+     },
+     {
+      "w": "zat.",
+      "start": 7.568,
+      "end": 8.046
+     }
+    ]
+   }
+  },
+  {
+   "id": "sumber",
+   "type": "sumber",
+   "durasi": 6.5,
+   "bg": "navy",
+   "narasi": "Sumber riset ada di layar.",
+   "props": {
+    "daftar": [
+     "Wikipedia, “Lambda” — λ huruf ke-11 Yunani; huruf Latin L diturunkan darinya; λ lambang panjang gelombang",
+     "Etymonline, “frequency” — dari Latin frequentia “banyak, sering, ramai”",
+     "Etymonline, “period” — dari Yunani periodos “jalan berkeliling”",
+     "BIPM, SI Brochure (9th ed.) — satuan hertz (Hz) = s⁻¹",
+     "Wikipedia, “Heinrich Hertz” — membuktikan gelombang elektromagnetik (1887–1888)",
+     "Buku teks Fisika SMP/SMA (Kemendikbud) — Getaran & Gelombang"
+    ],
+    "catatan": "Alasan λ dipilih untuk panjang gelombang tidak tercatat pasti (diberi label konon). Contoh gelombang tali: λ = 2 m, T = 0,5 s."
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part5/7-sumber.mp3",
+    "durasi": 1.802,
+    "words": [
+     {
+      "w": "Sumber",
+      "start": 0.0,
+      "end": 0.359
+     },
+     {
+      "w": "riset",
+      "start": 0.359,
+      "end": 0.718
+     },
+     {
+      "w": "ada",
+      "start": 0.718,
+      "end": 1.077
+     },
+     {
+      "w": "di",
+      "start": 1.077,
+      "end": 1.256
+     },
+     {
+      "w": "layar.",
+      "start": 1.256,
+      "end": 1.802
+     }
+    ]
+   }
+  }
+ ]
+}

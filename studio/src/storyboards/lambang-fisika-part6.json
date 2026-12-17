@@ -1,0 +1,1266 @@
+{
+ "id": "LambangFisikaPart6",
+ "judul": "Kode Rahasia Lambang Fisika — Part 6: Panas & Zat",
+ "pilar": "Ruang Semesta",
+ "kurikulum": "SMP Kelas 7 & SMA Kelas 11 — Suhu & Kalor",
+ "rasio": "9:16",
+ "sumber": [
+  "Uppsala University, “Anders Celsius and the Celsius temperature scale” — skala 1742: 0 = mendidih, 100 = membeku",
+  "Linda Hall Library, “Anders Celsius” — skala dibalik setelah Celsius wafat (1744)",
+  "Etymonline, “temperature” — dari Latin temperatura “campuran/takaran yang pas”",
+  "Wikipedia, “Latent heat” — Latin latens “tersembunyi”; diperkenalkan Joseph Black (abad ke-18)",
+  "BIPM, SI Brochure (9th ed.) — kelvin; T/K = t/°C + 273,15",
+  "Buku teks Fisika SMA Kelas 11 (Kemendikbud) — Suhu & Kalor"
+ ],
+ "thumbnail": {
+  "hook": "*100 °C*\nDulu = Beku!",
+  "sub": "Kode Rahasia Lambang Fisika · Part 6",
+  "elemen": [
+   {
+    "jenis": "matahari",
+    "x": 760,
+    "y": 330,
+    "skala": 1.3
+   },
+   {
+    "jenis": "hujan",
+    "x": 250,
+    "y": 390,
+    "skala": 1.3
+   },
+   {
+    "jenis": "ombak",
+    "x": 500,
+    "y": 930,
+    "skala": 3.0
+   }
+  ],
+  "tex": "\\g{0^\\circ \\leftrightarrow 100^\\circ}"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "title",
+   "durasi": 8.4,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "iris",
+   "narasi": "Tahukah kamu? Di skala Celsius yang asli, air mendidih di nol derajat, dan membeku di seratus derajat!",
+   "tts": "Tahukah kamu? Di skala Selsius yang asli, air mendidih di nol derajat, dan membeku di seratus derajat!",
+   "props": {
+    "kicker": "Lambang Fisika · Part 6",
+    "judul": "100 °C = beku?!",
+    "sub": "Skala Celsius dulu terbalik",
+    "tandaTanya": true
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "matahari",
+      "x": 780,
+      "y": 1560,
+      "skala": 0.9,
+      "at": 0.4
+     },
+     {
+      "jenis": "hujan",
+      "x": 250,
+      "y": 1600,
+      "skala": 0.9,
+      "at": 0.7
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/1-hook.mp3",
+    "durasi": 7.079,
+    "words": [
+     {
+      "w": "Tahukah",
+      "start": 0.0,
+      "end": 0.544
+     },
+     {
+      "w": "kamu?",
+      "start": 0.544,
+      "end": 1.266
+     },
+     {
+      "w": "Di",
+      "start": 1.266,
+      "end": 1.447
+     },
+     {
+      "w": "skala",
+      "start": 1.447,
+      "end": 1.81
+     },
+     {
+      "w": "Celsius",
+      "start": 1.81,
+      "end": 2.172
+     },
+     {
+      "w": "yang",
+      "start": 2.172,
+      "end": 2.354
+     },
+     {
+      "w": "asli,",
+      "start": 2.354,
+      "end": 2.717
+     },
+     {
+      "w": "air",
+      "start": 2.717,
+      "end": 3.149
+     },
+     {
+      "w": "mendidih",
+      "start": 3.149,
+      "end": 3.693
+     },
+     {
+      "w": "di",
+      "start": 3.693,
+      "end": 3.875
+     },
+     {
+      "w": "nol",
+      "start": 3.875,
+      "end": 4.056
+     },
+     {
+      "w": "derajat,",
+      "start": 4.056,
+      "end": 4.6
+     },
+     {
+      "w": "dan",
+      "start": 4.6,
+      "end": 5.094
+     },
+     {
+      "w": "membeku",
+      "start": 5.094,
+      "end": 5.638
+     },
+     {
+      "w": "di",
+      "start": 5.638,
+      "end": 5.82
+     },
+     {
+      "w": "seratus",
+      "start": 5.82,
+      "end": 6.364
+     },
+     {
+      "w": "derajat!",
+      "start": 6.364,
+      "end": 7.079
+     }
+    ]
+   }
+  },
+  {
+   "id": "suhu",
+   "type": "lambang",
+   "durasi": 19.6,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Suhu ditulis T, dari temperature. Akarnya bahasa Latin temperatura, artinya takaran campuran yang pas. Anders Celsius membuat skalanya tahun 1742, lalu skala itu dibalik setelah ia wafat. Satuan SI suhu adalah kelvin.",
+   "tts": "Suhu ditulis te, dari, temperature. Akarnya bahasa Latin, temperatura, artinya takaran campuran yang pas. Anders Selsius membuat skalanya tahun seribu tujuh ratus empat puluh dua, lalu skala itu dibalik setelah ia wafat. Satuan internasional suhu adalah kelvin.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 6",
+    "huruf": "T",
+    "kata": "temperature",
+    "asal": "Latin: temperatura —",
+    "arti": "“takaran yang pas”",
+    "besaran": "suhu",
+    "satuan": "kelvin (K) · °C",
+    "status": "jelas",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "temperature.",
+      "at": 2.51
+     },
+     {
+      "nama": "info",
+      "kata": "Celsius",
+      "at": 10.03
+     },
+     {
+      "nama": "rumus",
+      "kata": "kelvin.",
+      "at": 17.96
+     }
+    ],
+    "tex": "T_{\\text{K}} = t_{^\\circ\\text{C}} + 273{,}15"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "matahari",
+      "x": 500,
+      "y": 1640,
+      "skala": 0.9,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/2-suhu.mp3",
+    "durasi": 18.286,
+    "words": [
+     {
+      "w": "Suhu",
+      "start": 0.0,
+      "end": 0.391
+     },
+     {
+      "w": "ditulis",
+      "start": 0.391,
+      "end": 1.104
+     },
+     {
+      "w": "T,",
+      "start": 1.104,
+      "end": 1.582
+     },
+     {
+      "w": "dari",
+      "start": 1.582,
+      "end": 2.313
+     },
+     {
+      "w": "temperature.",
+      "start": 2.313,
+      "end": 3.698
+     },
+     {
+      "w": "Akarnya",
+      "start": 3.698,
+      "end": 4.284
+     },
+     {
+      "w": "bahasa",
+      "start": 4.284,
+      "end": 5.199
+     },
+     {
+      "w": "Latin",
+      "start": 5.199,
+      "end": 5.59
+     },
+     {
+      "w": "temperatura,",
+      "start": 5.59,
+      "end": 6.916
+     },
+     {
+      "w": "artinya",
+      "start": 6.916,
+      "end": 7.502
+     },
+     {
+      "w": "takaran",
+      "start": 7.502,
+      "end": 8.088
+     },
+     {
+      "w": "campuran",
+      "start": 8.088,
+      "end": 9.045
+     },
+     {
+      "w": "yang",
+      "start": 9.045,
+      "end": 9.24
+     },
+     {
+      "w": "pas.",
+      "start": 9.24,
+      "end": 9.436
+     },
+     {
+      "w": "Anders",
+      "start": 9.436,
+      "end": 9.826
+     },
+     {
+      "w": "Celsius",
+      "start": 9.826,
+      "end": 10.217
+     },
+     {
+      "w": "membuat",
+      "start": 10.217,
+      "end": 10.608
+     },
+     {
+      "w": "skalanya",
+      "start": 10.608,
+      "end": 11.194
+     },
+     {
+      "w": "tahun",
+      "start": 11.194,
+      "end": 11.585
+     },
+     {
+      "w": "1742,",
+      "start": 11.585,
+      "end": 12.561
+     },
+     {
+      "w": "lalu",
+      "start": 12.561,
+      "end": 13.277
+     },
+     {
+      "w": "skala",
+      "start": 13.277,
+      "end": 13.668
+     },
+     {
+      "w": "itu",
+      "start": 13.668,
+      "end": 14.058
+     },
+     {
+      "w": "dibalik",
+      "start": 14.058,
+      "end": 14.644
+     },
+     {
+      "w": "setelah",
+      "start": 14.644,
+      "end": 15.608
+     },
+     {
+      "w": "ia",
+      "start": 15.608,
+      "end": 15.804
+     },
+     {
+      "w": "wafat.",
+      "start": 15.804,
+      "end": 16.194
+     },
+     {
+      "w": "Satuan",
+      "start": 16.194,
+      "end": 16.585
+     },
+     {
+      "w": "SI",
+      "start": 16.585,
+      "end": 16.78
+     },
+     {
+      "w": "suhu",
+      "start": 16.78,
+      "end": 17.171
+     },
+     {
+      "w": "adalah",
+      "start": 17.171,
+      "end": 17.757
+     },
+     {
+      "w": "kelvin.",
+      "start": 17.757,
+      "end": 18.286
+     }
+    ]
+   }
+  },
+  {
+   "id": "q",
+   "type": "lambang",
+   "durasi": 13.1,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Kalor ditulis Q. Konon dari quantity of heat, artinya jumlah panas. Satuannya joule, sama seperti energi, karena kalor adalah energi yang berpindah.",
+   "tts": "Kalor ditulis kiu. Konon, dari, quantity of heat, artinya jumlah panas. Satuannya jul, sama seperti energi, karena kalor adalah energi yang berpindah.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 6",
+    "huruf": "Q",
+    "kata": "Quantity",
+    "asal": "Inggris: quantity of heat —",
+    "arti": "“jumlah panas”",
+    "besaran": "kalor",
+    "satuan": "joule (J)",
+    "status": "konon",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "quantity",
+      "at": 2.78
+     },
+     {
+      "nama": "info",
+      "kata": "artinya",
+      "at": 3.81
+     },
+     {
+      "nama": "rumus",
+      "kata": "joule,",
+      "at": 6.07
+     }
+    ],
+    "tex": "Q = m \\cdot c \\cdot \\Delta T"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "bohlam",
+      "x": 500,
+      "y": 1750,
+      "skala": 1.0,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/3-q.mp3",
+    "durasi": 11.807,
+    "words": [
+     {
+      "w": "Kalor",
+      "start": 0.0,
+      "end": 0.398
+     },
+     {
+      "w": "ditulis",
+      "start": 0.398,
+      "end": 0.994
+     },
+     {
+      "w": "Q.",
+      "start": 0.994,
+      "end": 1.193
+     },
+     {
+      "w": "Konon",
+      "start": 1.193,
+      "end": 1.995
+     },
+     {
+      "w": "dari",
+      "start": 1.995,
+      "end": 2.58
+     },
+     {
+      "w": "quantity",
+      "start": 2.58,
+      "end": 2.977
+     },
+     {
+      "w": "of",
+      "start": 2.977,
+      "end": 3.416
+     },
+     {
+      "w": "heat,",
+      "start": 3.416,
+      "end": 3.615
+     },
+     {
+      "w": "artinya",
+      "start": 3.615,
+      "end": 4.212
+     },
+     {
+      "w": "jumlah",
+      "start": 4.212,
+      "end": 4.877
+     },
+     {
+      "w": "panas.",
+      "start": 4.877,
+      "end": 5.275
+     },
+     {
+      "w": "Satuannya",
+      "start": 5.275,
+      "end": 5.871
+     },
+     {
+      "w": "joule,",
+      "start": 5.871,
+      "end": 6.6
+     },
+     {
+      "w": "sama",
+      "start": 6.6,
+      "end": 6.997
+     },
+     {
+      "w": "seperti",
+      "start": 6.997,
+      "end": 7.594
+     },
+     {
+      "w": "energi,",
+      "start": 7.594,
+      "end": 8.427
+     },
+     {
+      "w": "karena",
+      "start": 8.427,
+      "end": 9.024
+     },
+     {
+      "w": "kalor",
+      "start": 9.024,
+      "end": 9.628
+     },
+     {
+      "w": "adalah",
+      "start": 9.628,
+      "end": 10.225
+     },
+     {
+      "w": "energi",
+      "start": 10.225,
+      "end": 10.821
+     },
+     {
+      "w": "yang",
+      "start": 10.821,
+      "end": 11.02
+     },
+     {
+      "w": "berpindah.",
+      "start": 11.02,
+      "end": 11.807
+     }
+    ]
+   }
+  },
+  {
+   "id": "c",
+   "type": "lambang",
+   "durasi": 16.6,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Kalor jenis ditulis c kecil. Konon dari capacity, kapasitas menyimpan panas. Air punya kalor jenis tinggi, sekitar 4.200 joule per kilogram per derajat. Makanya laut lambat panas.",
+   "tts": "Kalor jenis ditulis ce kecil. Konon, dari, capacity, kapasitas menyimpan panas. Air punya kalor jenis tinggi, sekitar empat ribu dua ratus jul per kilogram per derajat. Makanya, laut lambat panas.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 6",
+    "huruf": "c",
+    "kata": "capacity",
+    "asal": "Inggris: heat capacity —",
+    "arti": "“kapasitas panas”",
+    "besaran": "kalor jenis",
+    "satuan": "J/(kg·K)",
+    "status": "konon",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "capacity,",
+      "at": 3.91
+     },
+     {
+      "nama": "info",
+      "kata": "Air",
+      "at": 7.37
+     },
+     {
+      "nama": "rumus",
+      "kata": "laut",
+      "at": 14.29
+     }
+    ],
+    "tex": "c_{\\text{air}} \\approx 4200\\ \\tfrac{\\text{J}}{\\text{kg}\\cdot\\text{K}}"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "ombak",
+      "x": 500,
+      "y": 1770,
+      "skala": 1.5,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/4-c.mp3",
+    "durasi": 15.308,
+    "words": [
+     {
+      "w": "Kalor",
+      "start": 0.0,
+      "end": 0.421
+     },
+     {
+      "w": "jenis",
+      "start": 0.421,
+      "end": 0.842
+     },
+     {
+      "w": "ditulis",
+      "start": 0.842,
+      "end": 1.639
+     },
+     {
+      "w": "c",
+      "start": 1.639,
+      "end": 1.849
+     },
+     {
+      "w": "kecil.",
+      "start": 1.849,
+      "end": 2.656
+     },
+     {
+      "w": "Konon",
+      "start": 2.656,
+      "end": 3.077
+     },
+     {
+      "w": "dari",
+      "start": 3.077,
+      "end": 3.711
+     },
+     {
+      "w": "capacity,",
+      "start": 3.711,
+      "end": 4.627
+     },
+     {
+      "w": "kapasitas",
+      "start": 4.627,
+      "end": 5.741
+     },
+     {
+      "w": "menyimpan",
+      "start": 5.741,
+      "end": 6.373
+     },
+     {
+      "w": "panas.",
+      "start": 6.373,
+      "end": 7.165
+     },
+     {
+      "w": "Air",
+      "start": 7.165,
+      "end": 7.375
+     },
+     {
+      "w": "punya",
+      "start": 7.375,
+      "end": 7.796
+     },
+     {
+      "w": "kalor",
+      "start": 7.796,
+      "end": 8.217
+     },
+     {
+      "w": "jenis",
+      "start": 8.217,
+      "end": 8.638
+     },
+     {
+      "w": "tinggi,",
+      "start": 8.638,
+      "end": 9.296
+     },
+     {
+      "w": "sekitar",
+      "start": 9.296,
+      "end": 9.927
+     },
+     {
+      "w": "4.200",
+      "start": 9.927,
+      "end": 10.979
+     },
+     {
+      "w": "joule",
+      "start": 10.979,
+      "end": 11.4
+     },
+     {
+      "w": "per",
+      "start": 11.4,
+      "end": 11.61
+     },
+     {
+      "w": "kilogram",
+      "start": 11.61,
+      "end": 12.242
+     },
+     {
+      "w": "per",
+      "start": 12.242,
+      "end": 12.452
+     },
+     {
+      "w": "derajat.",
+      "start": 12.452,
+      "end": 13.461
+     },
+     {
+      "w": "Makanya",
+      "start": 13.461,
+      "end": 14.092
+     },
+     {
+      "w": "laut",
+      "start": 14.092,
+      "end": 14.303
+     },
+     {
+      "w": "lambat",
+      "start": 14.303,
+      "end": 14.723
+     },
+     {
+      "w": "panas.",
+      "start": 14.723,
+      "end": 15.308
+     }
+    ]
+   }
+  },
+  {
+   "id": "l",
+   "type": "lambang",
+   "durasi": 15.5,
+   "bg": "navy",
+   "transisi": "iris",
+   "narasi": "Kalor laten ditulis L, dari latent. Bahasa Latin latens artinya tersembunyi. Joseph Black menamainya pada abad ke-18, karena panas ini masuk ke es, tapi suhunya tidak naik.",
+   "tts": "Kalor laten ditulis el, dari, latent. Bahasa Latin, latens, artinya tersembunyi. Joseph Blek menamainya pada abad kedelapan belas, karena panas ini masuk ke es, tapi suhunya tidak naik.",
+   "props": {
+    "kicker": "Lambang Fisika · Part 6",
+    "huruf": "L",
+    "kata": "latent",
+    "asal": "Latin: latens —",
+    "arti": "“tersembunyi”",
+    "besaran": "kalor laten",
+    "satuan": "J/kg",
+    "status": "jelas",
+    "momen": [
+     {
+      "nama": "urai",
+      "kata": "latent.",
+      "at": 2.97
+     },
+     {
+      "nama": "info",
+      "kata": "tersembunyi.",
+      "at": 6.3
+     },
+     {
+      "nama": "rumus",
+      "kata": "es,",
+      "at": 12.29
+     }
+    ],
+    "tex": "Q = m \\cdot L"
+   },
+   "ilustrasi": {
+    "elemen": [
+     {
+      "jenis": "gunung",
+      "x": 500,
+      "y": 1760,
+      "skala": 1.3,
+      "at": 0.4
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/5-l.mp3",
+    "durasi": 14.211,
+    "words": [
+     {
+      "w": "Kalor",
+      "start": 0.0,
+      "end": 0.407
+     },
+     {
+      "w": "laten",
+      "start": 0.407,
+      "end": 0.939
+     },
+     {
+      "w": "ditulis",
+      "start": 0.939,
+      "end": 1.55
+     },
+     {
+      "w": "L,",
+      "start": 1.55,
+      "end": 2.126
+     },
+     {
+      "w": "dari",
+      "start": 2.126,
+      "end": 2.774
+     },
+     {
+      "w": "latent.",
+      "start": 2.774,
+      "end": 3.181
+     },
+     {
+      "w": "Bahasa",
+      "start": 3.181,
+      "end": 4.181
+     },
+     {
+      "w": "Latin",
+      "start": 4.181,
+      "end": 4.588
+     },
+     {
+      "w": "latens",
+      "start": 4.588,
+      "end": 5.278
+     },
+     {
+      "w": "artinya",
+      "start": 5.278,
+      "end": 6.099
+     },
+     {
+      "w": "tersembunyi.",
+      "start": 6.099,
+      "end": 7.035
+     },
+     {
+      "w": "Joseph",
+      "start": 7.035,
+      "end": 7.865
+     },
+     {
+      "w": "Black",
+      "start": 7.865,
+      "end": 8.069
+     },
+     {
+      "w": "menamainya",
+      "start": 8.069,
+      "end": 8.883
+     },
+     {
+      "w": "pada",
+      "start": 8.883,
+      "end": 9.29
+     },
+     {
+      "w": "abad",
+      "start": 9.29,
+      "end": 9.698
+     },
+     {
+      "w": "ke-18,",
+      "start": 9.698,
+      "end": 9.901
+     },
+     {
+      "w": "karena",
+      "start": 9.901,
+      "end": 10.662
+     },
+     {
+      "w": "panas",
+      "start": 10.662,
+      "end": 11.069
+     },
+     {
+      "w": "ini",
+      "start": 11.069,
+      "end": 11.476
+     },
+     {
+      "w": "masuk",
+      "start": 11.476,
+      "end": 11.883
+     },
+     {
+      "w": "ke",
+      "start": 11.883,
+      "end": 12.087
+     },
+     {
+      "w": "es,",
+      "start": 12.087,
+      "end": 12.291
+     },
+     {
+      "w": "tapi",
+      "start": 12.291,
+      "end": 12.837
+     },
+     {
+      "w": "suhunya",
+      "start": 12.837,
+      "end": 13.448
+     },
+     {
+      "w": "tidak",
+      "start": 13.448,
+      "end": 13.855
+     },
+     {
+      "w": "naik.",
+      "start": 13.855,
+      "end": 14.211
+     }
+    ]
+   }
+  },
+  {
+   "id": "rumus",
+   "type": "equation",
+   "durasi": 14.1,
+   "bg": "cokelat",
+   "transisi": "iris",
+   "narasi": "Gabungkan. Memanaskan 1 kilogram air dari 25 ke 100 derajat butuh Q sama dengan m kali c kali delta T, sekitar 315 ribu joule.",
+   "tts": "Gabungkan. Memanaskan satu kilogram air, dari dua puluh lima, ke seratus derajat, butuh kiu, sama dengan em kali ce kali delta te. Sekitar tiga ratus lima belas ribu jul.",
+   "props": {
+    "judul": "Rebus 1 kg air",
+    "size": 80,
+    "finalEmas": true,
+    "langkah": [
+     {
+      "tex": "Q = m \\cdot c \\cdot \\Delta T",
+      "kata": "Gabungkan.",
+      "at": 0.2
+     },
+     {
+      "tex": "Q = 1 \\cdot 4200 \\cdot 75",
+      "kata": "butuh",
+      "catatan": "25 °C → 100 °C, ΔT = 75",
+      "at": 6.16
+     },
+     {
+      "tex": "Q = \\g{315\\,000\\ \\text{J}}",
+      "kata": "sekitar",
+      "at": 10.6
+     }
+    ]
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/6-rumus.mp3",
+    "durasi": 12.748,
+    "words": [
+     {
+      "w": "Gabungkan.",
+      "start": 0.0,
+      "end": 0.66
+     },
+     {
+      "w": "Memanaskan",
+      "start": 0.66,
+      "end": 1.917
+     },
+     {
+      "w": "1",
+      "start": 1.917,
+      "end": 2.137
+     },
+     {
+      "w": "kilogram",
+      "start": 2.137,
+      "end": 2.797
+     },
+     {
+      "w": "air",
+      "start": 2.797,
+      "end": 3.212
+     },
+     {
+      "w": "dari",
+      "start": 3.212,
+      "end": 3.652
+     },
+     {
+      "w": "25",
+      "start": 3.652,
+      "end": 4.092
+     },
+     {
+      "w": "ke",
+      "start": 4.092,
+      "end": 4.312
+     },
+     {
+      "w": "100",
+      "start": 4.312,
+      "end": 4.972
+     },
+     {
+      "w": "derajat",
+      "start": 4.972,
+      "end": 5.96
+     },
+     {
+      "w": "butuh",
+      "start": 5.96,
+      "end": 6.557
+     },
+     {
+      "w": "Q",
+      "start": 6.557,
+      "end": 7.004
+     },
+     {
+      "w": "sama",
+      "start": 7.004,
+      "end": 7.444
+     },
+     {
+      "w": "dengan",
+      "start": 7.444,
+      "end": 8.105
+     },
+     {
+      "w": "m",
+      "start": 8.105,
+      "end": 8.325
+     },
+     {
+      "w": "kali",
+      "start": 8.325,
+      "end": 8.765
+     },
+     {
+      "w": "c",
+      "start": 8.765,
+      "end": 8.985
+     },
+     {
+      "w": "kali",
+      "start": 8.985,
+      "end": 9.425
+     },
+     {
+      "w": "delta",
+      "start": 9.425,
+      "end": 9.865
+     },
+     {
+      "w": "T,",
+      "start": 9.865,
+      "end": 10.397
+     },
+     {
+      "w": "sekitar",
+      "start": 10.397,
+      "end": 11.057
+     },
+     {
+      "w": "315",
+      "start": 11.057,
+      "end": 11.717
+     },
+     {
+      "w": "ribu",
+      "start": 11.717,
+      "end": 12.157
+     },
+     {
+      "w": "joule.",
+      "start": 12.157,
+      "end": 12.748
+     }
+    ]
+   }
+  },
+  {
+   "id": "penutup",
+   "type": "outro",
+   "durasi": 10.8,
+   "bg": "navy",
+   "bingkai": true,
+   "transisi": "fade",
+   "narasi": "Jadi lambang panas menyimpan jejak bahasa Latin dan para ilmuwan. Di part berikutnya, kita bongkar cerita sejarah paling seru di balik lambang fisika.",
+   "tts": "Jadi, lambang panas menyimpan jejak bahasa Latin dan para ilmuwan. Di part berikutnya, kita bongkar cerita sejarah paling seru di balik lambang fisika.",
+   "props": {
+    "kesimpulan": "latens = tersembunyi · temperatura = takaran pas",
+    "tex": "\\g{Q = m \\cdot c \\cdot \\Delta T}",
+    "ajakan": "Part 7: sejarah di balik lambang →"
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/7-penutup.mp3",
+    "durasi": 9.718,
+    "words": [
+     {
+      "w": "Jadi",
+      "start": 0.0,
+      "end": 0.36
+     },
+     {
+      "w": "lambang",
+      "start": 0.36,
+      "end": 0.884
+     },
+     {
+      "w": "panas",
+      "start": 0.884,
+      "end": 1.245
+     },
+     {
+      "w": "menyimpan",
+      "start": 1.245,
+      "end": 1.785
+     },
+     {
+      "w": "jejak",
+      "start": 1.785,
+      "end": 2.145
+     },
+     {
+      "w": "bahasa",
+      "start": 2.145,
+      "end": 2.686
+     },
+     {
+      "w": "Latin",
+      "start": 2.686,
+      "end": 3.046
+     },
+     {
+      "w": "dan",
+      "start": 3.046,
+      "end": 3.226
+     },
+     {
+      "w": "para",
+      "start": 3.226,
+      "end": 3.587
+     },
+     {
+      "w": "ilmuwan.",
+      "start": 3.587,
+      "end": 4.127
+     },
+     {
+      "w": "Di",
+      "start": 4.127,
+      "end": 4.685
+     },
+     {
+      "w": "part",
+      "start": 4.685,
+      "end": 4.865
+     },
+     {
+      "w": "berikutnya,",
+      "start": 4.865,
+      "end": 5.586
+     },
+     {
+      "w": "kita",
+      "start": 5.586,
+      "end": 5.946
+     },
+     {
+      "w": "bongkar",
+      "start": 5.946,
+      "end": 6.306
+     },
+     {
+      "w": "cerita",
+      "start": 6.306,
+      "end": 6.847
+     },
+     {
+      "w": "sejarah",
+      "start": 6.847,
+      "end": 7.387
+     },
+     {
+      "w": "paling",
+      "start": 7.387,
+      "end": 7.747
+     },
+     {
+      "w": "seru",
+      "start": 7.747,
+      "end": 8.108
+     },
+     {
+      "w": "di",
+      "start": 8.108,
+      "end": 8.288
+     },
+     {
+      "w": "balik",
+      "start": 8.288,
+      "end": 8.648
+     },
+     {
+      "w": "lambang",
+      "start": 8.648,
+      "end": 9.008
+     },
+     {
+      "w": "fisika.",
+      "start": 9.008,
+      "end": 9.718
+     }
+    ]
+   }
+  },
+  {
+   "id": "sumber",
+   "type": "sumber",
+   "durasi": 6.5,
+   "bg": "navy",
+   "narasi": "Sumber riset ada di layar.",
+   "props": {
+    "daftar": [
+     "Uppsala University, “Anders Celsius and the Celsius temperature scale” — skala 1742: 0 = mendidih, 100 = membeku",
+     "Linda Hall Library, “Anders Celsius” — skala dibalik setelah Celsius wafat (1744)",
+     "Etymonline, “temperature” — dari Latin temperatura “campuran/takaran yang pas”",
+     "Wikipedia, “Latent heat” — Latin latens “tersembunyi”; diperkenalkan Joseph Black (abad ke-18)",
+     "BIPM, SI Brochure (9th ed.) — kelvin; T/K = t/°C + 273,15",
+     "Buku teks Fisika SMA Kelas 11 (Kemendikbud) — Suhu & Kalor"
+    ],
+    "catatan": "Siapa yang membalik skala Celsius masih diperdebatkan (Linnaeus/Christin). Asal lambang Q dan c tidak tercatat pasti (konon). c air ≈ 4 186 J/(kg·K) ≈ 4 200."
+   },
+   "vo": {
+    "file": "audio/lambang-fisika-part6/8-sumber.mp3",
+    "durasi": 1.802,
+    "words": [
+     {
+      "w": "Sumber",
+      "start": 0.0,
+      "end": 0.359
+     },
+     {
+      "w": "riset",
+      "start": 0.359,
+      "end": 0.718
+     },
+     {
+      "w": "ada",
+      "start": 0.718,
+      "end": 1.077
+     },
+     {
+      "w": "di",
+      "start": 1.077,
+      "end": 1.256
+     },
+     {
+      "w": "layar.",
+      "start": 1.256,
+      "end": 1.802
+     }
+    ]
+   }
+  }
+ ]
+}

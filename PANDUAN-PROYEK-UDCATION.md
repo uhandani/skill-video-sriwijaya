@@ -57,6 +57,9 @@ Skill Claude Code per pilar: `video-ruang-hitung` (inti), `video-ruang-semesta`,
 | LambangFisikaPart2 | P Itu Daya atau Tekanan? (Huruf Kembar) | Ruang Semesta | Besaran & satuan | Selesai + VO |
 | LambangFisikaPart3 | Arus Listrik Kok I, Bukan C? | Ruang Semesta | SMP 9/SMA 12 — Listrik dinamis | Selesai + VO |
 | LambangFisikaPart4 | F = m·a Itu Singkatan! | Ruang Semesta | SMP 8/SMA 10 — Hukum Newton, Usaha & Energi | Selesai + VO |
+| LambangFisikaPart5 | λ Itu Huruf L! | Ruang Semesta | SMP 8/SMA 11 — Getaran & Gelombang | Selesai + VO |
+| LambangFisikaPart6 | 100 °C Dulu = Beku! | Ruang Semesta | SMP 7/SMA 11 — Suhu & Kalor | Selesai + VO |
+| LambangFisikaPart7 | c di E = mc² Artinya Apa? | Ruang Semesta | SMA 12 — Fisika Modern | Selesai + VO |
 
 ### Seri "Kode Rahasia Lambang Fisika" (urutan posting)
 
@@ -64,9 +67,9 @@ Skill Claude Code per pilar: `video-ruang-hitung` (inti), `video-ruang-semesta`,
 2. ✅ Huruf Kembar (P, V/v, T, W/w)
 3. ✅ Lambang Listrik (I, Q, V, R, Ω)
 4. ✅ Gaya & Energi (F, m, g, E, satuan N & J)
-5. ⏳ Gelombang (λ, f, T, v)
-6. ⏳ Panas & Zat (Q, c, ρ, P)
-7. ⏳ Cerita sejarah di balik lambang
+5. ✅ Gelombang (λ, f, T, v)
+6. ✅ Panas & Zat (T, Q, c, L; kisah skala Celsius terbalik)
+7. ✅ Cerita sejarah di balik lambang (c, h, e; E = hf, E = mc²)
 
 ## 6. Ide konten Ruang Hitung
 
