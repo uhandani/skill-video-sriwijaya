@@ -36,12 +36,13 @@ Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/ske
 | `src/urutan.ts` | penanda urutan permintaan: balasan yang terlambat diabaikan |
 | `src/data/tipe.ts` | antarmuka `Data` (kelas, profil, baca data) |
 | `src/data/supabase.ts`, `memori.ts` | implementasi `Data` produksi & demo/tes (hanya membaca; tidak menulis jawaban) |
-| `src/data/layanan.ts` | antarmuka `Layanan` (`soalBaru`, `jawab`, `diagnostikMulai`, `dompet`): pintu ke server game |
+| `src/data/layanan.ts` | antarmuka `Layanan` (`soalBaru`, `jawab`, `diagnostikMulai`, `dompet`, `profil`, `aksi`): pintu ke server game |
 | `src/data/layananServer.ts` | `Layanan` produksi: memanggil Edge Function `udcation` |
 | `src/data/layananDemo.ts` | `Layanan` demo: logika server yang sama berjalan di browser |
 | `src/sinyal.ts`, `src/PenjagaSinyal.tsx` | penjaga sinyal (timeout, ulang otomatis, jalan keluar) dan lapisan "Menunggu sinyal" |
 | `src/latihan.ts`, `src/ringkasKelas.ts` | logika murni (dites) |
-| `src/siswa/`, `src/guru/` | layar |
+| `src/siswa/`, `src/guru/` | layar; game: `/peta`, `/kerajaan`, `/avatar`, `/tokoh`, `/museum`, `/event` (lobby & Titah di `/`) |
+| `src/game/` | pembantu tampilan game dan aksi |
 | `supabase/skema.sql`, `migrasi-02-server.sql`, `migrasi-03-game.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; tabel game & `terapkan_aksi`; uji keamanan |
 | `supabase/functions/udcation/index.ts` | hasil bundel Edge Function (di-commit, jangan diedit) |
 | `scripts/bundel-fungsi.mjs`, `cek-bundel.mjs` | pembuat bundel itu; pemeriksa bundel usang (bagian dari `npm run cek`) |
@@ -51,7 +52,7 @@ Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/ske
 Soal, penilaian, dan hadiah ada di server (arsitektur: `../README.md`, bagian "Server game"). Layar hanya
 memakai antarmuka `Layanan`:
 
-- `layananServer.ts` (produksi) mengirim `POST /soal`, `/jawab`, `/diagnostik` dan `GET /dompet` ke
+- `layananServer.ts` (produksi) mengirim `POST /soal`, `/jawab`, `/diagnostik`, `/aksi` dan `GET /dompet`, `/profil` ke
   `<VITE_SUPABASE_URL>/functions/v1/udcation` dengan header `Authorization: Bearer <token sesi>` dan `apikey`.
   Status 4xx menjadi `GalatLayanan` (jawaban pasti, tidak diulang); 408, 429, 5xx, dan galat jaringan menjadi `Error` biasa.
   Balasan 200 yang bukan JSON juga dilempar sebagai `GalatLayanan` (`balasan-tak-sah`).
@@ -91,6 +92,17 @@ membangun ulang kunci jawaban.
 Menambah tabel pilihan game `bangunan_milik`, `avatar`, `titah_klaim`, `event_klaim` (HP hanya membaca miliknya)
 dan fungsi atomik `terapkan_aksi` (hanya `service_role`) untuk aksi bangun/naikkan/pakai/klaim. Sejauh ini hanya
 diuji lokal (`npm run uji-rls`: skema baru, skema lama + migrasi, dan uji aksi serentak). Aman diulang.
+
+### Urutan deploy layar game (belum dijalankan)
+
+`migrasi-03-game.sql` dan fungsi versi baru belum ada di remote. Jalankan berurutan:
+
+1. `supabase/migrasi-02-server.sql` (aman diulang),
+2. `supabase/migrasi-03-game.sql`,
+3. deploy fungsi `udcation` (bundel terbaru),
+4. deploy web di Vercel.
+
+Vercel membangun otomatis saat push ke cabang produksi, jadi gabungkan ke cabang itu hanya setelah langkah 1–3.
 
 ### CORS
 

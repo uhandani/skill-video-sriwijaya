@@ -58,11 +58,14 @@ jadi jalan di browser dan Deno):
 | `server/gudang.ts` | antarmuka penyimpanan (`Gudang`), tipe `SoalAktif`, `Dompet` |
 | `server/gudangMemori.ts` | gudang di memori: untuk tes dan mode demo web |
 | `server/gudangSupabase.ts` | gudang di Postgres; klien Supabase disuntikkan, tidak mengimpor supabase-js |
-| `server/fungsi.ts` | router HTTP murni (`tangani`): `GET /dompet`, `POST /soal`, `/jawab`, `/diagnostik`, CORS, batas body |
+| `server/fungsi.ts` | router HTTP murni (`tangani`): `GET /dompet`, `/profil`, `POST /soal`, `/jawab`, `/diagnostik`, `/aksi`, CORS, batas body |
 | `server/entriFungsi.ts` | titik masuk Deno; satu-satunya berkas yang menyentuh `Deno` dan supabase-js (dikecualikan dari `tsconfig`) |
 | `server/hadiah.ts` | aturan hadiah (XP, bintang, material) dan Api Obor |
 | `server/tanggal.ts` | tanggal zona WIB (UTC+7) |
 | `server/latihan.ts` | aturan "lancar" (10 jawaban terakhir, akurasi >= 0,9, rata-rata detik < target) |
+| `server/kontenGame.ts` | membaca `konten/game/*.json` + `validasiKonten` |
+| `server/profilGame.ts` | keadaan game turunan (`susunProfil`, `titahHari`) |
+| `server/aksi.ts` | validasi aksi (`bacaAksi`) dan rencana perubahan (`rencanaAksi`) |
 
 Cara bundel, deploy, dan sambungan dari web: lihat `web/README.md`.
 
@@ -78,6 +81,62 @@ Angka ada di `konten/game/`:
 Setelah mengubah JSON: `npm test`, lalu **bundel ulang dan deploy ulang fungsi** (esbuild menyisipkan JSON ke
 dalam bundel, jadi fungsi yang sudah ter-deploy tidak ikut berubah): `cd web && npm run bundel-fungsi`, lalu deploy
 seperti di `web/README.md`.
+
+## Layar game (Jejak Nusantara, Babak 1)
+
+### Isi: `konten/game/*.json`
+
+| Berkas | Isi |
+|---|---|
+| `kerajaan.json` | 6 kerajaan: jalur yang dimiliki, tokoh penjaga, peninggalan (jumlah keping, fakta, sumber, `konon`) |
+| `tokoh.json` | koleksi tokoh: kategori, tingkat, syarat, fakta, sumber, `konon` |
+| `bangunan.json` | bangunan di Kerajaanku: biaya material dan syarat per level |
+| `avatar.json` | pakaian & bingkai beserta syaratnya |
+| `gelar.json` | gelar berurutan menurut `xpMin` |
+| `titah.json` | daftar Titah Raja harian: jenis, target, hadiah |
+| `event.json` | event: rentang tanggal WIB (inklusif), jalur, tingkat poin dan hadiah |
+| `hadiah.json`, `material.json` | angka hadiah belajar (lihat di atas) |
+
+`syarat` bernilai `null` (bebas) atau objek berisi `kerajaan` (menyala), `dikuasai`, `gelar` (minimal), atau
+`event` (tingkat terakhirnya sudah diklaim); semua kunci yang diisi harus terpenuhi.
+
+### Menambah bangunan, tokoh, atau event
+
+- Bangunan: tambah objek di `bangunan.json` (`id`, `nama`, `ikon`, 1–3 `level`; database membatasi level 3).
+  Pulau hanya punya 9 petak.
+- Tokoh: tambah di `tokoh.json`; `fakta` dan `sumber` wajib, klaim yang belum pasti `konon: true`.
+  Tokoh penjaga kerajaan selalu terbuka saat kerajaannya dikuasai (`syarat`-nya diabaikan).
+- Event: tambah di `event.json` dengan `poin` tingkat yang naik. Pakaian/tokoh hadiah event harus punya
+  `syarat: { "event": "<id>" }` dan dicantumkan di tingkat terakhir (validator tidak memeriksa pasangan ini).
+- Jangan mengganti `id` yang sudah dipakai: pilihan dan klaim siswa disimpan menurut `id`.
+
+`npm test` memvalidasi isi (id ganda, rujukan tak dikenal, fakta/sumber kosong, tanggal, hadiah, dll.; sebagian tes
+juga mengunci isi Babak 1, jadi sesuaikan bila sengaja berubah). Lalu bundel & deploy ulang fungsi; web ikut
+membaca JSON ini, jadi perlu dibangun ulang juga.
+
+### Aturan turunan
+
+Yang disimpan hanya pilihan siswa (bangunan, avatar, klaim Titah & event). Sisanya dihitung server tiap kali
+(gudang Supabase membaca paling banyak 5.000 jawaban benar terbaru):
+
+- Kerajaan **menyala** bila minimal separuh simpul jalurnya berstatus `kuasai`; **dikuasai** bila semuanya.
+- **Keping**: tiap jawaban benar pada templat tingkat >= 4 memberi 1 keping untuk kerajaan pemilik jalurnya.
+  Keping mengisi peninggalan berurutan; kelebihannya dibuang.
+- **Titah**: 3 per hari (jenis `benar`, `simpul`, `langkah`), dipilih dari hash `siswaId|tanggal`; kemajuan
+  dihitung dari jawaban benar hari itu dan berganti pukul 00.00 WIB.
+- **Poin event**: jawaban benar pada jalur event dalam rentang tanggalnya. Klaim hanya selama event aktif.
+- **Gelar** dari XP; **kemakmuran** = 10 x jumlah level bangunan + 5 x tokoh terbuka + 20 x peninggalan utuh.
+
+### Rute
+
+- `GET /udcation/profil` → `ProfilGame` (tanggal dari jam server).
+- `POST /udcation/aksi` → `{ profil }` atau `400 { galat }`. Body: `{jenis:"bangun", bangunan, petak}`,
+  `{jenis:"naikkan", bangunan}`, `{jenis:"pakai", pakaian?, bingkai?}`, `{jenis:"klaim-titah", titah}`,
+  `{jenis:"klaim-event", event, tingkat}` (`tingkat` mulai dari 0). Ditulis atomik lewat `terapkan_aksi`,
+  sehingga ketukan ganda tidak memotong material dua kali.
+
+`web/supabase/migrasi-03-game.sql` dan fungsi versi baru **belum diterapkan/di-deploy ke remote**; urutannya ada
+di `web/README.md`.
 
 ## Aplikasi web
 
