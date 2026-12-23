@@ -5,6 +5,7 @@ import { buatSoal, type Jawaban, type Soal } from "../src/templat";
 import { buatInti, type Galat, type HasilJawab } from "../server/inti";
 import { gudangMemori } from "../server/gudangMemori";
 import { persamaanSoal } from "../server/latihan";
+import { titahHari, type ProfilGame } from "../server/profilGame";
 
 const SISWA = { id: "siswa-1", kelasId: "kelas-1" };
 const LAIN = { id: "siswa-2", kelasId: "kelas-1" };
@@ -328,5 +329,133 @@ describe("diagnostik", () => {
     const { inti } = siapkan();
     expect(await inti.diagnostikMulai(SISWA, "J99")).toEqual({ galat: "simpul-tak-dikenal" });
     expect(await inti.diagnostikMulai(SISWA, "J01")).toEqual({ galat: "simpul-tak-dikenal" });
+  });
+});
+
+describe("keping & aksi game", () => {
+  const HARI = "2026-11-29"; // tanggal WIB dari AWAL
+
+  /** Jawab benar satu soal latihan di simpul itu (maju 3 detik dulu supaya tidak terlalu-cepat). */
+  async function jawabBenar(t: ReturnType<typeof siapkan>, simpul: string) {
+    const s = soalOk(await t.inti.soalBaru(SISWA, simpul, "latihan"));
+    t.maju(3000);
+    return hasil(await t.inti.jawab(SISWA, s.soalId, { teks: await t.kunci(s.soalId) }, 3));
+  }
+  /** Jawab benar J07-07 (bata) & J12-07 (kayu) bergantian sampai cukup untuk lumbung (bata 20, kayu 15). */
+  async function kumpulkanLumbung(t: ReturnType<typeof siapkan>) {
+    for (let i = 0; i < 40; i++) {
+      const d = await t.g.dompet(SISWA.id);
+      if (d.bata >= 20 && d.kayu >= 15) return d;
+      await jawabBenar(t, d.bata < 20 ? "J07-07" : "J12-07");
+    }
+    throw new Error("material tidak terkumpul");
+  }
+  function profilOk(x: { profil: ProfilGame } | { galat: string }): { profil: ProfilGame } {
+    if ("galat" in x) throw new Error(`galat: ${x.galat}`);
+    return x;
+  }
+
+  it("jawab benar T-J07-07-A (tingkat 4) → kepingKerajaan sriwijaya; tingkat < 4 → null", async () => {
+    const t = siapkan();
+    await t.g.simpanSoal({ id: "soal-a", siswaId: SISWA.id, templatId: "T-J07-07-A", seed: 7, simpul: "J07-07", mode: "latihan", sesiId: null, dibuat: AWAL, hasil: null });
+    t.maju(3000);
+    const h = hasil(await t.inti.jawab(SISWA, "soal-a", { teks: await t.kunci("soal-a") }, 3));
+    expect(h.status).toBe("benar");
+    expect(h.kepingKerajaan).toBe("sriwijaya");
+
+    const ringan = await jawabBenar(t, "J07-01"); // J07-01 tingkat 1–2
+    expect(ringan.kepingKerajaan).toBeNull();
+    const salah = soalOk(await t.inti.soalBaru(SISWA, "J07-07", "latihan"));
+    t.maju(3000);
+    expect(hasil(await t.inti.jawab(SISWA, salah.soalId, { teks: "999999" }, 3)).kepingKerajaan).toBeNull();
+  });
+
+  it("profil memuat keping dari jawaban benar", async () => {
+    const t = siapkan();
+    await jawabBenar(t, "J07-07");
+    const p = await t.inti.profil(SISWA);
+    expect(p.peninggalan.filter((x) => x.kerajaan === "sriwijaya").reduce((n, x) => n + x.keping, 0)).toBe(1);
+    expect(p.dompet).toEqual(await t.g.dompet(SISWA.id));
+  });
+
+  it("jawab benar sampai bata cukup → aksi bangun → profil memuat bangunan, dompet berkurang", async () => {
+    const t = siapkan();
+    const d = await kumpulkanLumbung(t);
+    const r = profilOk(await t.inti.aksi(SISWA, { jenis: "bangun", bangunan: "lumbung", petak: 4 }));
+    expect(r.profil.bangunan).toEqual([{ id: "lumbung", level: 1, petak: 4 }]);
+    expect(r.profil.dompet).toMatchObject({ bata: d.bata - 20, kayu: d.kayu - 15, xp: d.xp });
+    expect(await t.g.dompet(SISWA.id)).toEqual(r.profil.dompet);
+    // ketuk ganda → sudah-dibangun, dompet tetap
+    expect(await t.inti.aksi(SISWA, { jenis: "bangun", bangunan: "lumbung", petak: 4 })).toEqual({ galat: "sudah-dibangun" });
+    expect(await t.g.dompet(SISWA.id)).toEqual(r.profil.dompet);
+  });
+
+  it("material kurang → material-kurang, dompet tidak berubah; body salah → aksi-tidak-sah; bukan siswa", async () => {
+    const t = siapkan();
+    await jawabBenar(t, "J07-07");
+    const sebelum = await t.g.dompet(SISWA.id);
+    expect(await t.inti.aksi(SISWA, { jenis: "bangun", bangunan: "lumbung", petak: 0 })).toEqual({ galat: "material-kurang" });
+    expect(await t.g.dompet(SISWA.id)).toEqual(sebelum);
+    expect(await t.inti.aksi(SISWA, { jenis: "x" })).toEqual({ galat: "aksi-tidak-sah" });
+    expect(await t.inti.aksi({ id: "guru-1", kelasId: "" }, { jenis: "naikkan", bangunan: "lumbung" })).toEqual({ galat: "bukan-siswa" });
+  });
+
+  it("klaim titah dua kali beruntun → kedua sudah, XP bertambah sekali", async () => {
+    const t = siapkan();
+    const [titah] = titahHari(SISWA.id, HARI);
+    for (let i = 0; i < titah.target; i++) await jawabBenar(t, "J07-01");
+    const xp = (await t.g.dompet(SISWA.id)).xp;
+    const r = profilOk(await t.inti.aksi(SISWA, { jenis: "klaim-titah", titah: titah.id }));
+    expect(r.profil.titah.find((x) => x.id === titah.id)).toMatchObject({ selesai: true, diklaim: true });
+    expect(await t.inti.aksi(SISWA, { jenis: "klaim-titah", titah: titah.id })).toEqual({ galat: "sudah" });
+    expect((await t.g.dompet(SISWA.id)).xp).toBe(xp + (titah.hadiah.xp ?? 0));
+  });
+
+  it("klaim titah serentak (Promise.all) → satu ok, satu sudah; hadiah sekali", async () => {
+    const t = siapkan();
+    const [titah] = titahHari(SISWA.id, HARI);
+    for (let i = 0; i < titah.target; i++) await jawabBenar(t, "J07-01");
+    const xp = (await t.g.dompet(SISWA.id)).xp;
+    const hasilnya = await Promise.all([1, 2].map(() => t.inti.aksi(SISWA, { jenis: "klaim-titah", titah: titah.id })));
+    expect(hasilnya.filter((x) => "profil" in x)).toHaveLength(1);
+    expect(hasilnya.filter((x) => "galat" in x)).toEqual([{ galat: "sudah" }]);
+    expect((await t.g.dompet(SISWA.id)).xp).toBe(xp + (titah.hadiah.xp ?? 0));
+  });
+
+  it("dua aksi bangun serentak, material cukup untuk satu → satu ok, satu galat; dompet tidak negatif", async () => {
+    const t = siapkan();
+    await kumpulkanLumbung(t);
+    const d = await t.g.dompet(SISWA.id);
+    expect(d.bata < 40 || d.kayu < 30).toBe(true); // memang hanya cukup untuk satu
+    const hasilnya = await Promise.all([
+      t.inti.aksi(SISWA, { jenis: "bangun", bangunan: "lumbung", petak: 0 }),
+      t.inti.aksi(SISWA, { jenis: "bangun", bangunan: "lumbung", petak: 1 }),
+    ]);
+    expect(hasilnya.filter((x) => "profil" in x)).toHaveLength(1);
+    const g = hasilnya.find((x) => "galat" in x) as { galat: string };
+    expect(["material-kurang", "sudah-dibangun"]).toContain(g.galat);
+    const akhir = await t.g.dompet(SISWA.id);
+    expect(akhir).toMatchObject({ bata: d.bata - 20, kayu: d.kayu - 15 });
+    expect(Object.values(akhir).every((v) => typeof v !== "number" || v >= 0)).toBe(true);
+    expect((await t.inti.profil(SISWA)).bangunan).toHaveLength(1);
+  });
+
+  it("dua bangunan berbeda serentak di petak sama → satu petak-terisi", async () => {
+    const t = siapkan();
+    for (let i = 0; i < 40 && ((await t.g.dompet(SISWA.id)).bata < 50 || (await t.g.dompet(SISWA.id)).kayu < 45); i++)
+      await jawabBenar(t, (await t.g.dompet(SISWA.id)).bata < 50 ? "J07-07" : "J12-07");
+    const hasilnya = await Promise.all([
+      t.inti.aksi(SISWA, { jenis: "bangun", bangunan: "lumbung", petak: 2 }),
+      t.inti.aksi(SISWA, { jenis: "bangun", bangunan: "pendopo", petak: 2 }),
+    ]);
+    expect(hasilnya.filter((x) => "profil" in x)).toHaveLength(1);
+    expect(hasilnya.find((x) => "galat" in x)).toEqual({ galat: "petak-terisi" });
+  });
+
+  it("pakai bingkai terbuka → avatar tersimpan", async () => {
+    const t = siapkan();
+    const r = profilOk(await t.inti.aksi(SISWA, { jenis: "pakai", bingkai: "bingkai-kayu" }));
+    expect(r.profil.avatar).toEqual({ pakaian: null, bingkai: "bingkai-kayu" });
+    expect(await t.inti.aksi(SISWA, { jenis: "pakai", pakaian: "kebaya-kartini" })).toEqual({ galat: "terkunci" });
   });
 });

@@ -95,6 +95,11 @@ export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
       if (data !== "ok" && data !== "sudah-dijawab") throw new Error(`rekam: hasil rpc tak dikenal (${JSON.stringify(data)})`);
       return data;
     },
+    // Aksi game: diimplementasikan di Task 5 (tabel milik game + RPC terapkan_aksi).
+    async statusSemua() { throw new Error("belum diimplementasikan"); },
+    async jawabanBenar() { throw new Error("belum diimplementasikan"); },
+    async milikGame() { throw new Error("belum diimplementasikan"); },
+    async terapkanAksi() { throw new Error("belum diimplementasikan"); },
     async kelasId(siswaId) {
       const b = await satu("kelasId", klien.from("anggota").select("kelas_id").eq("siswa_id", siswaId));
       return b ? (b.kelas_id as string) : null;

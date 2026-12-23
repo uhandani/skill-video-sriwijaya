@@ -10,8 +10,11 @@ import { bacaPersamaan, cekLangkah } from "../src/langkah";
 import { simpulJalur, type Peta, type Simpul, type Status } from "../src/peta";
 import { catatHasil, perluRemedi, profilBaru } from "../src/profil";
 import { buatSoal, type Soal, type Templat } from "../src/templat";
+import { bacaAksi, rencanaAksi, type GalatAksi } from "./aksi";
 import type { Dompet, Gudang, ModeSoal, SoalAktif, SumberStatus } from "./gudang";
 import { apiObor, hitungHadiah, type Hadiah, type Material } from "./hadiah";
+import { kerajaanJalur } from "./kontenGame";
+import { susunProfil, TINGKAT_KEPING, type ProfilGame } from "./profilGame";
 import { persamaanSoal, sudahLancar, type CatatanLatihan } from "./latihan";
 import { tanggalWIB } from "./tanggal";
 import { templatTingkat } from "./templatTingkat";
@@ -20,6 +23,8 @@ export type HasilJawab = {
   status: HasilCek["status"]; polaId: string | null; umpan: { sebut: string; tunjukkan: string } | null;
   jatuhDi: number | null; hadiah: Hadiah; dompet: Dompet; lancar: boolean; remedi: boolean;
   berikut: { soalId: string; teks: string; simpul: string } | null; ringkasan: Record<string, Status> | null;
+  /** id kerajaan bila jawaban ini memberi 1 kepingan peninggalan; null bila tidak. */
+  kepingKerajaan: string | null;
 };
 export type Galat = { galat: "tidak-ada" | "bukan-milikmu" | "kedaluwarsa" | "terlalu-cepat" | "bukan-siswa" | "simpul-tak-dikenal" };
 type Siswa = { id: string; kelasId: string };
@@ -141,7 +146,9 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     const benar = n.cek.status === "benar";
     const polaId = n.cek.polaId ?? null;
     const dompetLama = await g.dompet(siswa.id);
-    const dasar = { status: n.cek.status, polaId, umpan: umpanPola(polaId), jatuhDi: n.jatuhDi, berikut: null, ringkasan: null };
+    const dasar = {
+      status: n.cek.status, polaId, umpan: umpanPola(polaId), jatuhDi: n.jatuhDi, berikut: null, ringkasan: null, kepingKerajaan: null,
+    };
 
     // Latihan: tak terbaca tidak disimpan; soal tetap terbuka supaya penulisan bisa diperbaiki (seperti web).
     if (!diagnostik && n.cek.status === "tak-terbaca")
@@ -185,9 +192,11 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
       sesiDiag = { id: muat.id, st };
     }
 
-    const hadiah = hitungHadiah({ status: n.cek.status, tingkat: templatTingkat(s.templatId), jalur: info.jalur, belajarDariSalah, lancarBaru });
+    const tingkat = templatTingkat(s.templatId);
+    const hadiah = hitungHadiah({ status: n.cek.status, tingkat, jalur: info.jalur, belajarDariSalah, lancarBaru });
+    const kepingKerajaan = benar && tingkat >= TINGKAT_KEPING ? kerajaanJalur(info.jalur)?.id ?? null : null;
     const hasil: HasilJawab = {
-      ...dasar, hadiah, dompet: tambahDompet(dompetLama, hadiah, tanggalWIB(kini)), lancar, remedi, berikut, ringkasan: ringkas,
+      ...dasar, hadiah, dompet: tambahDompet(dompetLama, hadiah, tanggalWIB(kini)), lancar, remedi, berikut, ringkasan: ringkas, kepingKerajaan,
     };
     const mode: ModeSoal = diagnostik ? "diagnostik" : n.langkah ? "langkah" : "latihan";
     const r = await g.rekam({
@@ -231,5 +240,28 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     return { ...soal, nomor: 1 };
   }
 
-  return { soalBaru, jawab, diagnostikMulai };
+  /** Keadaan game siswa, diturunkan dari dompet, status simpul, jawaban benar, dan pilihan game. */
+  async function profil(siswa: Siswa, tanggal = tanggalWIB(sekarang())): Promise<ProfilGame> {
+    const [dompet, status, benar, milik] = await Promise.all([
+      g.dompet(siswa.id), g.statusSemua(siswa.id), g.jawabanBenar(siswa.id), g.milikGame(siswa.id, tanggal),
+    ]);
+    return susunProfil({ siswaId: siswa.id, tanggal, dompet, status, benar, milik });
+  }
+
+  /** Aksi game (bangun, naikkan, pakai, klaim): divalidasi terhadap profil, ditulis atomik, lalu profil baru. */
+  async function aksi(siswa: Siswa, body: unknown): Promise<{ profil: ProfilGame } | Galat | { galat: GalatAksi }> {
+    if (!siswaSah(siswa)) return { galat: "bukan-siswa" };
+    const a = bacaAksi(body);
+    if ("galat" in a) return a;
+    const tanggal = tanggalWIB(sekarang());
+    const rencana = rencanaAksi(a, await profil(siswa, tanggal), tanggal);
+    if ("galat" in rencana) return rencana;
+    const r = await g.terapkanAksi(siswa.id, rencana);
+    if (r === "kurang") return { galat: "material-kurang" };
+    if (r === "petak-terisi") return { galat: "petak-terisi" };
+    if (r === "sudah") return { galat: rencana.bangunan ? "sudah-dibangun" : "sudah" }; // kalah balapan / ketuk ganda
+    return { profil: await profil(siswa, tanggal) };
+  }
+
+  return { soalBaru, jawab, diagnostikMulai, profil, aksi };
 }

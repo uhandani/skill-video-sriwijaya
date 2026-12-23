@@ -24,7 +24,7 @@ export type ProfilGame = {
   bangunan: MilikGame["bangunan"]; avatar: MilikGame["avatar"]; titah: TitahSaya[]; event: EventSaya[]; kemakmuran: number;
 };
 
-const TINGKAT_KEPING = 4; // jawaban benar pada templat setingkat ini ke atas memberi 1 keping
+export const TINGKAT_KEPING = 4; // jawaban benar pada templat setingkat ini ke atas memberi 1 keping
 const PETA = petaJson as Peta;
 const JALUR_SIMPUL = new Map(PETA.simpul.map((s) => [s.id, s.jalur]));
 const JENIS_TITAH: readonly JenisTitah[] = ["benar", "simpul", "langkah"];

@@ -1,6 +1,9 @@
 // Gudang di memori: untuk tes & mode demo di browser. Salinan dalam (structuredClone) meniru basis data.
 import type { Status } from "../src/peta";
-import { dompetKosong, type BarisJawabanServer, type Dompet, type Gudang, type SoalAktif, type SumberStatus } from "./gudang";
+import {
+  dompetKosong, type BarisJawabanServer, type Dompet, type Gudang, type Penghitung, type SoalAktif, type SumberStatus,
+} from "./gudang";
+import type { MilikGame } from "./profilGame";
 
 const salin = <T>(x: T): T => structuredClone(x);
 
@@ -9,7 +12,15 @@ export type GudangMemori = Gudang & {
   statusSiswa(siswaId: string): Record<string, { status: Status; sumber: SumberStatus }>;
   /** Untuk tes/demo: baris jawaban siswa, urut lama → baru. */
   jawabanSiswa(siswaId: string): (BarisJawabanServer & { id: string })[];
+  /** Untuk tes/demo: timpa sebagian isi dompet siswa. */
+  isiDompet(siswaId: string, d: Partial<Dompet>): void;
 };
+
+type MilikTersimpan = {
+  bangunan: MilikGame["bangunan"]; avatar: MilikGame["avatar"];
+  titah: { tanggal: string; id: string }[]; event: MilikGame["eventDiklaim"];
+};
+const milikKosong = (): MilikTersimpan => ({ bangunan: [], avatar: { pakaian: null, bingkai: null }, titah: [], event: [] });
 
 export function gudangMemori(): GudangMemori {
   const soal = new Map<string, SoalAktif>();
@@ -17,6 +28,7 @@ export function gudangMemori(): GudangMemori {
   const dompet = new Map<string, Dompet>();
   const status = new Map<string, Record<string, { status: Status; sumber: SumberStatus }>>();
   const sesi = new Map<string, { id: string; siswaId: string; jalur: string; state: unknown; selesai: boolean }>();
+  const milik = new Map<string, MilikTersimpan>();
 
   return {
     async simpanSoal(s) { soal.set(s.id, salin(s)); },
@@ -50,6 +62,48 @@ export function gudangMemori(): GudangMemori {
       status.set(r.siswaId, st);
       return "ok";
     },
+    async statusSemua(siswaId) {
+      return Object.fromEntries(Object.entries(status.get(siswaId) ?? {}).map(([simpul, x]) => [simpul, x.status]));
+    },
+    async jawabanBenar(siswaId) {
+      return jawaban
+        .filter((j) => j.siswaId === siswaId && j.status === "benar")
+        .map((j) => ({ simpul: j.simpul, templatId: j.templatId, mode: j.mode, dibuat: j.dibuat }));
+    },
+    async milikGame(siswaId, tanggal) {
+      const m = milik.get(siswaId) ?? milikKosong();
+      return salin({
+        bangunan: m.bangunan, avatar: m.avatar,
+        titahDiklaim: m.titah.filter((t) => t.tanggal === tanggal).map((t) => t.id), eventDiklaim: m.event,
+      });
+    },
+    async terapkanAksi(siswaId, p) {
+      // Satu utas JS: tidak ada await di antara cek & tulis → atomik. Semua cek dulu, baru ubah.
+      const m = milik.get(siswaId) ?? milikKosong();
+      const d = dompet.get(siswaId) ?? dompetKosong();
+      if (p.titah && m.titah.some((t) => t.tanggal === p.titah!.tanggal && t.id === p.titah!.id)) return "sudah";
+      if (p.event && m.event.some((e) => e.event === p.event!.id && e.tingkat === p.event!.tingkat)) return "sudah";
+      const b = p.bangunan;
+      if (b) {
+        const ada = m.bangunan.find((x) => x.id === b.id);
+        if (b.level === 1 ? !!ada : ada?.level !== b.level - 1) return "sudah";
+        if (m.bangunan.some((x) => x.id !== b.id && x.petak === b.petak)) return "petak-terisi";
+      }
+      const biaya = Object.entries(p.biaya) as [Penghitung, number][];
+      if (biaya.some(([k, n]) => d[k] < n)) return "kurang";
+
+      const baru: Dompet = { ...d };
+      for (const [k, n] of biaya) baru[k] -= n;
+      for (const [k, n] of Object.entries(p.tambah) as [Penghitung, number][]) baru[k] += n;
+      dompet.set(siswaId, baru);
+      if (b) m.bangunan = [...m.bangunan.filter((x) => x.id !== b.id), { ...b }];
+      if (p.avatar) m.avatar = { ...m.avatar, ...p.avatar };
+      if (p.titah) m.titah.push({ ...p.titah });
+      if (p.event) m.event.push({ event: p.event.id, tingkat: p.event.tingkat });
+      milik.set(siswaId, m);
+      return "ok";
+    },
+    isiDompet(siswaId, isi) { dompet.set(siswaId, { ...(dompet.get(siswaId) ?? dompetKosong()), ...salin(isi) }); },
     statusSiswa(siswaId) { return salin(status.get(siswaId) ?? {}); },
     jawabanSiswa(siswaId) { return salin(jawaban.filter((j) => j.siswaId === siswaId)); },
   };

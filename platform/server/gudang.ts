@@ -1,7 +1,9 @@
 // Antarmuka penyimpanan server. Implementasi: gudangMemori (tes & mode demo), gudangSupabase (Edge Function).
 import type { HasilCek } from "../src/cek";
 import type { Status } from "../src/peta";
+import type { Material } from "./hadiah";
 import type { HasilJawab } from "./inti";
+import type { JawabanBenar, MilikGame } from "./profilGame";
 
 export type ModeSoal = "diagnostik" | "latihan" | "langkah";
 export type SumberStatus = "diagnostik" | "latihan";
@@ -24,6 +26,15 @@ export const dompetKosong = (): Dompet => ({
 export type BarisJawabanServer = {
   siswaId: string; kelasId: string; mode: ModeSoal; simpul: string; templatId: string; seed: number;
   teksJawaban: string; status: HasilCek["status"]; polaId: string | null; detik: number; dibuat: string;
+};
+
+/** Penghitung dompet yang boleh dikurangi/ditambah aksi game. */
+export type Penghitung = "xp" | "bintang" | Material;
+/** Perubahan satu aksi game, ditulis atomik oleh `terapkanAksi`. */
+export type PerubahanAksi = {
+  biaya: Partial<Record<Penghitung, number>>; tambah: Partial<Record<Penghitung, number>>;
+  bangunan?: { id: string; level: number; petak: number }; avatar?: { pakaian?: string; bingkai?: string };
+  titah?: { tanggal: string; id: string }; event?: { id: string; tingkat: number };
 };
 
 export type CatatanRiwayat = { benar: boolean; detik: number; polaId: string | null };
@@ -50,4 +61,17 @@ export interface Gudang {
     soalId: string; siswaId: string; kelasId: string; baris: BarisJawabanServer; hasil: HasilJawab; dompetBaru: Dompet;
     status: { simpul: string; status: Status; sumber: SumberStatus }[];
   }): Promise<"ok" | "sudah-dijawab">;
+  /** Semua status simpul siswa yang sudah direkam (simpul → status). */
+  statusSemua(siswaId: string): Promise<Record<string, Status>>;
+  /** Semua jawaban benar siswa (semua mode), urut lama → baru. */
+  jawabanBenar(siswaId: string): Promise<JawabanBenar[]>;
+  /** Pilihan game siswa; `titahDiklaim` hanya untuk `tanggal` (WIB). */
+  milikGame(siswaId: string, tanggal: string): Promise<MilikGame>;
+  /**
+   * Atomik: cek ulang lalu tulis satu aksi game. Tidak mengubah apa pun bila hasilnya bukan "ok".
+   * - "sudah": klaim titah/event yang sama sudah ada, bangunan sudah dibangun (level 1), atau sudah dinaikkan ke level itu.
+   * - "petak-terisi": petak dipakai bangunan lain.
+   * - "kurang": dompet saat ini tidak cukup untuk `biaya`.
+   */
+  terapkanAksi(siswaId: string, p: PerubahanAksi): Promise<"ok" | "kurang" | "sudah" | "petak-terisi">;
 }
