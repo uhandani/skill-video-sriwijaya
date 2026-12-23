@@ -226,6 +226,179 @@ do $$ begin
   if (select count(*) from jawaban) <> 0 then raise exception 'guru2 melihat jawaban kelas lain'; end if;
 end $$; commit;
 
+-- ═══ Game: bangunan_milik, avatar, titah_klaim, event_klaim, terapkan_aksi ═══
+-- Bantu uji: argumen terapkan_aksi persis seperti Gudang.terapkanAksi (p = {siswaId, perubahan: PerubahanAksi}).
+create function public.uji_aksi(siswa text, u jsonb) returns text language sql as $$
+  select terapkan_aksi(jsonb_build_object('siswaId', siswa, 'perubahan', u))
+$$;
+grant execute on function public.uji_aksi(text, jsonb) to anon, authenticated, service_role;
+create function public.uji_dompet(siswa text) returns text language sql as $$
+  select row(xp, bintang, bata, kayu, emas, rempah, songket)::text from dompet where siswa_id = siswa::uuid
+$$;
+grant execute on function public.uji_dompet(text) to service_role;
+
+-- A: dompet (42 xp, 2 bintang, bata 10, kayu 5, emas 5); C: belum punya dompet sama sekali.
+update dompet set bata = 10, kayu = 5, emas = 5 where siswa_id = '00000000-0000-0000-0000-0000000000b1';
+begin; set local role service_role;
+do $$ declare
+  a constant text := '00000000-0000-0000-0000-0000000000b1';
+  b constant text := '00000000-0000-0000-0000-0000000000b2';
+  c constant text := '00000000-0000-0000-0000-0000000000b3';
+  r text;
+begin
+  -- bangun ok → dompet berkurang tepat sebesar biaya
+  r := uji_aksi(a, '{"biaya":{"bata":4,"kayu":2},"tambah":{},"bangunan":{"id":"candi","level":1,"petak":0}}');
+  if r <> 'ok' then raise exception 'bangun candi: %', r; end if;
+  if uji_dompet(a) <> '(42,2,6,3,5,0,0)' then raise exception 'dompet setelah bangun: %', uji_dompet(a); end if;
+  if (select row(level, petak)::text from bangunan_milik where siswa_id = a::uuid and bangunan = 'candi') <> '(1,0)' then
+    raise exception 'bangunan candi tidak tersimpan'; end if;
+  -- kirim ulang (ketuk ganda) → sudah, dompet tidak terpotong dua kali
+  r := uji_aksi(a, '{"biaya":{"bata":4,"kayu":2},"tambah":{},"bangunan":{"id":"candi","level":1,"petak":0}}');
+  if r <> 'sudah' then raise exception 'bangun ganda: %', r; end if;
+  -- loncat level (1 → 3) → sudah
+  r := uji_aksi(a, '{"biaya":{"bata":1},"tambah":{},"bangunan":{"id":"candi","level":3,"petak":0}}');
+  if r <> 'sudah' then raise exception 'loncat level: %', r; end if;
+  -- naik level ke bangunan yang belum ada → sudah
+  r := uji_aksi(a, '{"biaya":{"bata":1},"tambah":{},"bangunan":{"id":"gapura","level":2,"petak":5}}');
+  if r <> 'sudah' then raise exception 'naik bangunan yang belum ada: %', r; end if;
+  if uji_dompet(a) <> '(42,2,6,3,5,0,0)' then raise exception 'dompet berubah saat sudah: %', uji_dompet(a); end if;
+  -- petak bentrok → petak-terisi, tidak ada yang berubah
+  r := uji_aksi(a, '{"biaya":{"bata":1},"tambah":{},"bangunan":{"id":"pura","level":1,"petak":0}}');
+  if r <> 'petak-terisi' then raise exception 'petak bentrok: %', r; end if;
+  -- biaya melebihi dompet → kurang, dompet & bangunan tidak berubah
+  r := uji_aksi(a, '{"biaya":{"bata":1,"emas":99},"tambah":{},"bangunan":{"id":"pura","level":1,"petak":1}}');
+  if r <> 'kurang' then raise exception 'biaya melebihi dompet: %', r; end if;
+  if uji_dompet(a) <> '(42,2,6,3,5,0,0)' then raise exception 'dompet berubah saat petak-terisi/kurang: %', uji_dompet(a); end if;
+  if exists (select 1 from bangunan_milik where siswa_id = a::uuid and bangunan = 'pura') then raise exception 'pura tersimpan padahal gagal'; end if;
+  -- naik level 1 → 2 menghabiskan material tepat sampai 0
+  r := uji_aksi(a, '{"biaya":{"bata":6,"kayu":3},"tambah":{},"bangunan":{"id":"candi","level":2,"petak":0}}');
+  if r <> 'ok' then raise exception 'naik candi: %', r; end if;
+  if uji_dompet(a) <> '(42,2,0,0,5,0,0)' then raise exception 'dompet setelah naik: %', uji_dompet(a); end if;
+  if (select level from bangunan_milik where siswa_id = a::uuid and bangunan = 'candi') <> 2 then raise exception 'level candi tidak naik'; end if;
+  r := uji_aksi(a, '{"biaya":{"bata":1},"tambah":{},"bangunan":{"id":"candi","level":2,"petak":0}}');
+  if r <> 'sudah' then raise exception 'naik ganda: %', r; end if;
+
+  -- klaim titah dua kali → ok lalu sudah, XP bertambah sekali
+  r := uji_aksi(a, '{"biaya":{},"tambah":{"xp":10,"bata":2},"titah":{"tanggal":"2026-12-23","id":"benar-5"}}');
+  if r <> 'ok' then raise exception 'klaim titah: %', r; end if;
+  r := uji_aksi(a, '{"biaya":{},"tambah":{"xp":10,"bata":2},"titah":{"tanggal":"2026-12-23","id":"benar-5"}}');
+  if r <> 'sudah' then raise exception 'klaim titah ganda: %', r; end if;
+  if uji_dompet(a) <> '(52,2,2,0,5,0,0)' then raise exception 'xp titah tidak bertambah sekali: %', uji_dompet(a); end if;
+  -- titah sama di hari lain → boleh
+  r := uji_aksi(a, '{"biaya":{},"tambah":{"xp":10},"titah":{"tanggal":"2026-12-24","id":"benar-5"}}');
+  if r <> 'ok' then raise exception 'klaim titah hari lain: %', r; end if;
+  if (select count(*) from titah_klaim where siswa_id = a::uuid) <> 2 then raise exception 'titah_klaim bukan 2 baris'; end if;
+  -- klaim event per tingkat
+  r := uji_aksi(a, '{"biaya":{},"tambah":{"xp":5,"songket":1},"event":{"id":"kartini","tingkat":0}}');
+  if r <> 'ok' then raise exception 'klaim event: %', r; end if;
+  r := uji_aksi(a, '{"biaya":{},"tambah":{"xp":5,"songket":1},"event":{"id":"kartini","tingkat":0}}');
+  if r <> 'sudah' then raise exception 'klaim event ganda: %', r; end if;
+  r := uji_aksi(a, '{"biaya":{},"tambah":{"xp":5},"event":{"id":"kartini","tingkat":1}}');
+  if r <> 'ok' then raise exception 'klaim event tingkat 2: %', r; end if;
+  if uji_dompet(a) <> '(72,2,2,0,5,0,1)' then raise exception 'dompet setelah event: %', uji_dompet(a); end if;
+
+  -- urutan cek: sudah > petak-terisi > kurang
+  r := uji_aksi(a, '{"biaya":{"emas":999},"tambah":{},"titah":{"tanggal":"2026-12-23","id":"benar-5"}}');
+  if r <> 'sudah' then raise exception 'urutan sudah vs kurang: %', r; end if;
+  r := uji_aksi(a, '{"biaya":{"emas":999},"tambah":{},"bangunan":{"id":"pura","level":1,"petak":0}}');
+  if r <> 'petak-terisi' then raise exception 'urutan petak-terisi vs kurang: %', r; end if;
+  -- klaim baru yang gagal karena kurang tidak meninggalkan klaim
+  r := uji_aksi(a, '{"biaya":{"emas":999},"tambah":{"xp":1},"titah":{"tanggal":"2026-12-25","id":"simpul-1"}}');
+  if r <> 'kurang' then raise exception 'klaim + kurang: %', r; end if;
+  if exists (select 1 from titah_klaim where siswa_id = a::uuid and tanggal = '2026-12-25') then raise exception 'klaim tersimpan padahal kurang'; end if;
+  if uji_dompet(a) <> '(72,2,2,0,5,0,1)' then raise exception 'dompet berubah saat kurang: %', uji_dompet(a); end if;
+
+  -- avatar: hanya kolom yang diberikan yang ditimpa
+  r := uji_aksi(a, '{"biaya":{},"tambah":{},"avatar":{"pakaian":"jarik"}}');
+  if r <> 'ok' then raise exception 'avatar pakaian: %', r; end if;
+  r := uji_aksi(a, '{"biaya":{"emas":5},"tambah":{},"avatar":{"bingkai":"emas"}}');
+  if r <> 'ok' then raise exception 'avatar bingkai: %', r; end if;
+  if (select row(pakaian, bingkai)::text from avatar where siswa_id = a::uuid) <> '(jarik,emas)' then
+    raise exception 'avatar salah: %', (select row(v.*)::text from avatar v where siswa_id = a::uuid); end if;
+  if uji_dompet(a) <> '(72,2,2,0,0,0,1)' then raise exception 'biaya avatar: %', uji_dompet(a); end if;
+
+  -- siswa tanpa baris dompet: kurang → dompet tetap tidak ada; klaim → dompet dibuat
+  r := uji_aksi(c, '{"biaya":{"bata":1},"tambah":{},"bangunan":{"id":"candi","level":1,"petak":0}}');
+  if r <> 'kurang' then raise exception 'C tanpa dompet: %', r; end if;
+  if exists (select 1 from dompet where siswa_id = c::uuid) then raise exception 'dompet C dibuat padahal kurang'; end if;
+  r := uji_aksi(c, '{"biaya":{},"tambah":{"xp":3},"titah":{"tanggal":"2026-12-23","id":"benar-5"}}');
+  if r <> 'ok' then raise exception 'C klaim: %', r; end if;
+  if uji_dompet(c) <> '(3,0,0,0,0,0,0)' then raise exception 'dompet C: %', uji_dompet(c); end if;
+  -- petak & bangunan per siswa: B boleh memakai petak 0 walau A sudah
+  update dompet set bata = 4, kayu = 2 where siswa_id = b::uuid;
+  r := uji_aksi(b, '{"biaya":{"bata":4,"kayu":2},"tambah":{},"bangunan":{"id":"candi","level":1,"petak":0}}');
+  if r <> 'ok' then raise exception 'B bangun di petak 0: %', r; end if;
+  r := uji_aksi(b, '{"biaya":{},"tambah":{},"titah":{"tanggal":"2026-12-23","id":"benar-5"}}');
+  if r <> 'ok' then raise exception 'B klaim titah yang sudah diklaim A: %', r; end if;
+  r := uji_aksi(b, '{"biaya":{},"tambah":{},"event":{"id":"kartini","tingkat":0}}');
+  if r <> 'ok' then raise exception 'B klaim event: %', r; end if;
+  r := uji_aksi(b, '{"biaya":{},"tambah":{},"avatar":{"pakaian":"kebaya","bingkai":"perak"}}');
+  if r <> 'ok' then raise exception 'B avatar: %', r; end if;
+
+  -- argumen tidak sah → galat (bukan hasil), tidak ada yang berubah
+  begin perform terapkan_aksi('{"perubahan":{"biaya":{},"tambah":{}}}'); raise exception 'SEHARUSNYA GAGAL: tanpa siswaId';
+  exception when invalid_parameter_value then null; end;
+  begin perform terapkan_aksi(jsonb_build_object('siswaId', a)); raise exception 'SEHARUSNYA GAGAL: tanpa perubahan';
+  exception when invalid_parameter_value then null; end;
+  begin perform uji_aksi(a, '{"biaya":{"permata":1},"tambah":{}}'); raise exception 'SEHARUSNYA GAGAL: penghitung tak dikenal';
+  exception when invalid_parameter_value then null; end;
+  begin perform uji_aksi(a, '{"biaya":{"bata":-5},"tambah":{}}'); raise exception 'SEHARUSNYA GAGAL: biaya negatif';
+  exception when invalid_parameter_value then null; end;
+  begin perform uji_aksi(a, '{"biaya":{},"tambah":{"xp":1.5}}'); raise exception 'SEHARUSNYA GAGAL: tambah pecahan';
+  exception when invalid_parameter_value then null; end;
+  begin perform uji_aksi(a, '{"biaya":{},"tambah":{},"bangunan":{"id":"x","level":4,"petak":2}}'); raise exception 'SEHARUSNYA GAGAL: level 4';
+  exception when invalid_parameter_value then null; end;
+  begin perform uji_aksi(a, '{"biaya":{},"tambah":{},"bangunan":{"id":"x","level":1,"petak":9}}'); raise exception 'SEHARUSNYA GAGAL: petak 9';
+  exception when invalid_parameter_value then null; end;
+  begin perform uji_aksi(a, '{"biaya":{},"tambah":{},"titah":{"id":"benar-5"}}'); raise exception 'SEHARUSNYA GAGAL: titah tanpa tanggal';
+  exception when invalid_parameter_value then null; end;
+  begin perform uji_aksi(a, '{"biaya":{},"tambah":{},"event":{"id":"kartini","tingkat":-1}}'); raise exception 'SEHARUSNYA GAGAL: tingkat negatif';
+  exception when invalid_parameter_value then null; end;
+  if uji_dompet(a) <> '(72,2,2,0,0,0,1)' then raise exception 'dompet berubah karena argumen tidak sah: %', uji_dompet(a); end if;
+end $$;
+commit;
+
+-- Siswa A: hanya BACA milik sendiri di 4 tabel game; semua tulis ditolak; tidak bisa memanggil terapkan_aksi
+begin; set local role authenticated; set local request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000b1"}';
+do $$ begin
+  if (select count(*) from bangunan_milik) <> 1 or (select count(*) from bangunan_milik where siswa_id <> auth.uid()) <> 0 then
+    raise exception 'A tidak melihat bangunannya saja'; end if;
+  if (select count(*) from avatar) <> 1 or (select pakaian from avatar) <> 'jarik' then raise exception 'A tidak melihat avatarnya saja'; end if;
+  if (select count(*) from titah_klaim) <> 2 then raise exception 'A tidak melihat titahnya saja'; end if;
+  if (select count(*) from event_klaim) <> 2 then raise exception 'A tidak melihat eventnya saja'; end if;
+  perform uji_harus_ditolak($q$insert into bangunan_milik (siswa_id, bangunan, level, petak) values (auth.uid(), 'pura', 1, 3)$q$);
+  perform uji_harus_ditolak($q$update bangunan_milik set level = 3$q$);
+  perform uji_harus_ditolak($q$delete from bangunan_milik$q$);
+  perform uji_harus_ditolak($q$insert into avatar (siswa_id, pakaian) values (auth.uid(), 'curang') on conflict (siswa_id) do update set pakaian = 'curang'$q$);
+  perform uji_harus_ditolak($q$update avatar set bingkai = 'curang'$q$);
+  perform uji_harus_ditolak($q$delete from avatar$q$);
+  perform uji_harus_ditolak($q$insert into titah_klaim (siswa_id, tanggal, titah) values (auth.uid(), '2026-12-30', 'benar-5')$q$);
+  perform uji_harus_ditolak($q$update titah_klaim set tanggal = '2027-01-01'$q$);
+  perform uji_harus_ditolak($q$delete from titah_klaim$q$);
+  perform uji_harus_ditolak($q$insert into event_klaim (siswa_id, event, tingkat) values (auth.uid(), 'kartini', 5)$q$);
+  perform uji_harus_ditolak($q$update event_klaim set tingkat = 9$q$);
+  perform uji_harus_ditolak($q$delete from event_klaim$q$);
+  begin
+    perform uji_aksi(auth.uid()::text, '{"biaya":{},"tambah":{"xp":9999},"titah":{"tanggal":"2026-12-31","id":"benar-5"}}');
+    raise exception 'SEHARUSNYA GAGAL: siswa memanggil terapkan_aksi';
+  exception when insufficient_privilege then null; end;
+end $$; commit;
+begin; set local role anon;
+do $$ begin
+  if (select count(*) from bangunan_milik) + (select count(*) from avatar) + (select count(*) from titah_klaim) + (select count(*) from event_klaim) <> 0 then
+    raise exception 'anon melihat data game'; end if;
+  perform uji_harus_ditolak($q$insert into titah_klaim (siswa_id, tanggal, titah) values ('00000000-0000-0000-0000-0000000000b1', '2026-12-30', 'x')$q$);
+  begin
+    perform uji_aksi('00000000-0000-0000-0000-0000000000b1', '{"biaya":{},"tambah":{"xp":9999}}');
+    raise exception 'SEHARUSNYA GAGAL: anon memanggil terapkan_aksi';
+  exception when insufficient_privilege then null; end;
+end $$; commit;
+do $$ begin
+  if (select xp from dompet where siswa_id = '00000000-0000-0000-0000-0000000000b1') <> 72 then raise exception 'dompet A berubah oleh klien'; end if;
+end $$;
+
+drop function public.uji_aksi(text, jsonb);
+drop function public.uji_dompet(text);
 drop function public.uji_p(uuid, uuid, int, int, int, int, text, text);
 drop function public.uji_harus_ditolak(text);
 do $$ begin raise notice 'RLS: LULUS'; end $$;

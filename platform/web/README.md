@@ -18,8 +18,8 @@ npm run uji-rls        # uji keamanan database di Postgres lokal sementara
 Mode demo: `/?demo=1` (siswa, kode kelas `KAWUNG7`) dan `/?demo=1&peran=guru`. Data demo hanya di memori.
 
 Produksi: buat `.env.local` berisi `VITE_SUPABASE_URL=…` dan `VITE_SUPABASE_ANON_KEY=…` (kunci publik).
-Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/skema.sql` saja (sudah memuat migrasi 02);
-**proyek lama** (sudah punya skema awal) jalankan `supabase/migrasi-02-server.sql` saja (lihat "Server game"). Login Google: `PANDUAN-LOGIN-GOOGLE.md`.
+Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/skema.sql` saja (sudah memuat migrasi 02 & 03);
+**proyek lama** (sudah punya skema awal) jalankan `supabase/migrasi-02-server.sql` lalu `migrasi-03-game.sql` (lihat "Server game"). Login Google: `PANDUAN-LOGIN-GOOGLE.md`.
 
 ## Online
 
@@ -42,7 +42,7 @@ Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/ske
 | `src/sinyal.ts`, `src/PenjagaSinyal.tsx` | penjaga sinyal (timeout, ulang otomatis, jalan keluar) dan lapisan "Menunggu sinyal" |
 | `src/latihan.ts`, `src/ringkasKelas.ts` | logika murni (dites) |
 | `src/siswa/`, `src/guru/` | layar |
-| `supabase/skema.sql`, `migrasi-02-server.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; uji keamanan |
+| `supabase/skema.sql`, `migrasi-02-server.sql`, `migrasi-03-game.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; tabel game & `terapkan_aksi`; uji keamanan |
 | `supabase/functions/udcation/index.ts` | hasil bundel Edge Function (di-commit, jangan diedit) |
 | `scripts/bundel-fungsi.mjs`, `cek-bundel.mjs` | pembuat bundel itu; pemeriksa bundel usang (bagian dari `npm run cek`) |
 
@@ -85,6 +85,12 @@ setelah migrasi; fungsi tanpa migrasi tidak punya tabelnya. Aman diulang.
 
 Siswa tidak bisa membaca `soal_aktif` (tanpa kebijakan baca, `select` dicabut): `templat_id` + `seed` cukup untuk
 membangun ulang kunci jawaban.
+
+### Migrasi `migrasi-03-game.sql` (belum diterapkan ke remote)
+
+Menambah tabel pilihan game `bangunan_milik`, `avatar`, `titah_klaim`, `event_klaim` (HP hanya membaca miliknya)
+dan fungsi atomik `terapkan_aksi` (hanya `service_role`) untuk aksi bangun/naikkan/pakai/klaim. Sejauh ini hanya
+diuji lokal (`npm run uji-rls`: skema baru, skema lama + migrasi, dan uji aksi serentak). Aman diulang.
 
 ### CORS
 
