@@ -98,6 +98,17 @@ describe("validator menolak isi rusak", () => {
     ["tanggal", (s) => { s.event[0].selesai = "2027-02-30"; }, "kartini"],
     ["gelar turun", (s) => { s.gelar[2].xpMin = 100; }, "bekel"],
     ["hadiah event", (s) => { s.event[0].tingkat[2].pakaian = "baju-hantu"; }, "baju-hantu"],
+    ["kunci syarat salah ketik", (s) => { s.pakaian[0].syarat = { dikuasa: "kutai" } as never; }, "dikuasa"],
+    ["syarat hilang", (s) => { delete (s.bangunan[5].level[0] as Partial<{ syarat: unknown }>).syarat; }, "Bangunan keraton level 1: syarat"],
+    ["syarat kosong", (s) => { s.tokoh[0].syarat = {}; }, "Tokoh mulawarman: syarat"],
+    ["kerajaan tanpa tokoh", (s) => { delete (s.kerajaan[0] as Partial<{ tokoh: string }>).tokoh; }, "Kerajaan kutai: tokoh"],
+    ["tingkat tanpa hadiah", (s) => { delete (s.event[0].tingkat[0] as Partial<{ hadiah: unknown }>).hadiah; }, "Event kartini: hadiah"],
+    ["titah tanpa hadiah", (s) => { delete (s.titah[0] as Partial<{ hadiah: unknown }>).hadiah; }, "Titah benar-5: hadiah"],
+    ["tingkat kosong", (s) => { s.event[0].tingkat = []; }, "Event kartini: tingkat kosong"],
+    ["kunci hadiah salah ketik", (s) => { s.titah[0].hadiah = { materail: { bata: 5 } } as never; }, "materail"],
+    ["nama kosong", (s) => { s.gelar[1].nama = " "; }, "gelar jajar: nama"],
+    ["teks hilang", (s) => { delete (s.titah[0] as Partial<{ teks: string }>).teks; }, "titah benar-5: teks"],
+    ["ikon kosong", (s) => { s.bingkai[0].ikon = ""; }, "bingkai bingkai-kayu: ikon"],
   ];
   it.each(kasus)("%s", (_nama, rusak, disebut) => {
     const s = salinan();

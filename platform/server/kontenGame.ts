@@ -60,6 +60,11 @@ const MATERIAL: readonly string[] = ["bata", "kayu", "emas", "rempah", "songket"
 const TINGKAT_TOKOH: readonly string[] = ["perunggu", "perak", "emas", "legenda"];
 const JENIS_TITAH: readonly string[] = ["benar", "simpul", "langkah"];
 
+const KUNCI_SYARAT: readonly string[] = ["kerajaan", "dikuasai", "gelar", "event"];
+const KUNCI_HADIAH: readonly string[] = ["xp", "material"];
+
+const objek = (x: unknown): x is object => typeof x === "object" && x !== null && !Array.isArray(x);
+const terisi = (x: unknown) => typeof x === "string" && x.trim() !== "";
 const bulatPositif = (n: number) => Number.isInteger(n) && n > 0;
 
 function tanggalSah(t: string): boolean {
@@ -86,7 +91,11 @@ export function validasiKonten(k: Konten): string[] {
   ];
   for (const [jenis, daftar] of kumpulan) {
     const terlihat = new Set<string>();
-    for (const { id } of daftar) {
+    for (const x of daftar) {
+      const { id } = x;
+      // Teks yang tampil di layar: wajib ada pada jenis yang memilikinya.
+      const wajib = jenis === "titah" ? ["teks"] : ["bangunan", "pakaian", "bingkai"].includes(jenis) ? ["nama", "ikon"] : ["nama"];
+      for (const f of wajib) if (!terisi((x as Record<string, unknown>)[f])) galat.push(`${jenis} ${id}: ${f} kosong`);
       if (terlihat.has(id)) galat.push(`Id ${jenis} ganda: ${id}`);
       terlihat.add(id);
     }
@@ -97,7 +106,12 @@ export function validasiKonten(k: Konten): string[] {
     if (id !== undefined && !ada(daftar, id)) galat.push(`${asal}: ${jenis} tak dikenal "${id}"`);
   };
   const cekSyarat = (s: Syarat, asal: string) => {
-    if (!s) return;
+    if (s === null) return;
+    if (!objek(s) || Object.keys(s).length === 0) {
+      galat.push(`${asal}: syarat harus null atau objek berisi ${KUNCI_SYARAT.join("/")}`);
+      return;
+    }
+    for (const kunci of Object.keys(s)) if (!KUNCI_SYARAT.includes(kunci)) galat.push(`${asal}: kunci syarat tak dikenal "${kunci}"`);
     rujuk(k.kerajaan, s.kerajaan, "kerajaan", asal);
     rujuk(k.kerajaan, s.dikuasai, "kerajaan", asal);
     rujuk(k.gelar, s.gelar, "gelar", asal);
@@ -114,6 +128,11 @@ export function validasiKonten(k: Konten): string[] {
     }
   };
   const cekHadiah = (h: TingkatEvent["hadiah"], asal: string) => {
+    if (!objek(h)) {
+      galat.push(`${asal}: hadiah tidak ada`);
+      return;
+    }
+    for (const kunci of Object.keys(h)) if (!KUNCI_HADIAH.includes(kunci)) galat.push(`${asal}: kunci hadiah tak dikenal "${kunci}"`);
     if (h.xp !== undefined && !bulatPositif(h.xp)) galat.push(`${asal}: xp harus bilangan bulat > 0`);
     cekMaterial(h.material ?? {}, asal);
   };
@@ -132,7 +151,8 @@ export function validasiKonten(k: Konten): string[] {
       if (lain) galat.push(`${asal}: jalur "${j}" sudah dimiliki ${lain}`);
       else pemilikJalur.set(j, x.id);
     }
-    rujuk(k.tokoh, x.tokoh, "tokoh", asal);
+    if (!terisi(x.tokoh)) galat.push(`${asal}: tokoh penjaga wajib diisi`);
+    else rujuk(k.tokoh, x.tokoh, "tokoh", asal);
     for (const p of x.peninggalan) {
       cekSumber(p, `Peninggalan ${p.id}`);
       if (!bulatPositif(p.keping) || p.keping > 10) galat.push(`Peninggalan ${p.id}: keping harus 1–10`);
@@ -176,6 +196,7 @@ export function validasiKonten(k: Konten): string[] {
     if (!tanggalSah(e.mulai) || !tanggalSah(e.selesai)) galat.push(`${asal}: tanggal harus YYYY-MM-DD yang sah`);
     else if (e.mulai > e.selesai) galat.push(`${asal}: mulai setelah selesai`);
     cekJalur(e.jalur, asal);
+    if (e.tingkat.length === 0) galat.push(`${asal}: tingkat kosong`);
     let poinLalu = 0;
     for (const t of e.tingkat) {
       if (!bulatPositif(t.poin) || t.poin <= poinLalu) galat.push(`${asal}: poin tingkat harus naik (${t.poin})`);
