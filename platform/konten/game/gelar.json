@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cantrik",
+    "nama": "Cantrik",
+    "xpMin": 0
+  },
+  {
+    "id": "jajar",
+    "nama": "Jajar",
+    "xpMin": 200
+  },
+  {
+    "id": "bekel",
+    "nama": "Bekel",
+    "xpMin": 600
+  },
+  {
+    "id": "demang",
+    "nama": "Demang",
+    "xpMin": 1500
+  },
+  {
+    "id": "tumenggung",
+    "nama": "Tumenggung",
+    "xpMin": 3500
+  },
+  {
+    "id": "patih",
+    "nama": "Patih",
+    "xpMin": 7000
+  },
+  {
+    "id": "mahapatih",
+    "nama": "Mahapatih",
+    "xpMin": 12000
+  }
+]

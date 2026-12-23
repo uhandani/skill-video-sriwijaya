@@ -1,0 +1,197 @@
+[
+  {
+    "id": "lumbung",
+    "nama": "Lumbung",
+    "ikon": "🌾",
+    "level": [
+      {
+        "biaya": {
+          "bata": 20,
+          "kayu": 15
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "bata": 45,
+          "kayu": 35
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "bata": 90,
+          "kayu": 70,
+          "rempah": 20
+        },
+        "syarat": null
+      }
+    ]
+  },
+  {
+    "id": "pendopo",
+    "nama": "Pendopo",
+    "ikon": "🛖",
+    "level": [
+      {
+        "biaya": {
+          "bata": 30,
+          "kayu": 30
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "bata": 60,
+          "kayu": 60,
+          "emas": 15
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "bata": 120,
+          "kayu": 120,
+          "emas": 40
+        },
+        "syarat": {
+          "gelar": "bekel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pasar",
+    "nama": "Pasar",
+    "ikon": "🏪",
+    "level": [
+      {
+        "biaya": {
+          "kayu": 40,
+          "rempah": 20
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "kayu": 80,
+          "rempah": 45
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "kayu": 140,
+          "rempah": 90,
+          "emas": 30
+        },
+        "syarat": {
+          "kerajaan": "mataram-kuno"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pelabuhan",
+    "nama": "Pelabuhan",
+    "ikon": "⚓",
+    "level": [
+      {
+        "biaya": {
+          "kayu": 60,
+          "bata": 30
+        },
+        "syarat": {
+          "kerajaan": "sriwijaya"
+        }
+      },
+      {
+        "biaya": {
+          "kayu": 110,
+          "bata": 60,
+          "rempah": 30
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "kayu": 180,
+          "bata": 100,
+          "rempah": 60,
+          "emas": 30
+        },
+        "syarat": null
+      }
+    ]
+  },
+  {
+    "id": "candi",
+    "nama": "Candi",
+    "ikon": "🛕",
+    "level": [
+      {
+        "biaya": {
+          "bata": 80,
+          "emas": 20
+        },
+        "syarat": {
+          "gelar": "jajar"
+        }
+      },
+      {
+        "biaya": {
+          "bata": 160,
+          "emas": 50
+        },
+        "syarat": null
+      },
+      {
+        "biaya": {
+          "bata": 300,
+          "emas": 100,
+          "songket": 30
+        },
+        "syarat": {
+          "dikuasai": "mataram-kuno"
+        }
+      }
+    ]
+  },
+  {
+    "id": "keraton",
+    "nama": "Keraton",
+    "ikon": "🏯",
+    "level": [
+      {
+        "biaya": {
+          "emas": 200,
+          "songket": 80
+        },
+        "syarat": {
+          "gelar": "tumenggung"
+        }
+      },
+      {
+        "biaya": {
+          "emas": 350,
+          "songket": 150,
+          "bata": 200
+        },
+        "syarat": {
+          "gelar": "patih"
+        }
+      },
+      {
+        "biaya": {
+          "emas": 500,
+          "songket": 250,
+          "bata": 350,
+          "kayu": 300
+        },
+        "syarat": {
+          "gelar": "mahapatih"
+        }
+      }
+    ]
+  }
+]

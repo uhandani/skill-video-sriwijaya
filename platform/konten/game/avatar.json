@@ -1,0 +1,81 @@
+{
+  "pakaian": [
+    {
+      "id": "beskap",
+      "nama": "Beskap & Blangkon",
+      "daerah": "Jawa Tengah",
+      "ikon": "🤵",
+      "syarat": null
+    },
+    {
+      "id": "baju-kurung",
+      "nama": "Baju Kurung",
+      "daerah": "Riau",
+      "ikon": "👘",
+      "syarat": null
+    },
+    {
+      "id": "ulos",
+      "nama": "Ulos",
+      "daerah": "Sumatra Utara",
+      "ikon": "🧣",
+      "syarat": {
+        "gelar": "jajar"
+      }
+    },
+    {
+      "id": "baju-bodo",
+      "nama": "Baju Bodo",
+      "daerah": "Sulawesi Selatan",
+      "ikon": "👚",
+      "syarat": {
+        "gelar": "bekel"
+      }
+    },
+    {
+      "id": "payas-agung",
+      "nama": "Payas Agung",
+      "daerah": "Bali",
+      "ikon": "👑",
+      "syarat": {
+        "dikuasai": "majapahit"
+      }
+    },
+    {
+      "id": "kebaya-kartini",
+      "nama": "Kebaya Kartini",
+      "daerah": "Jawa Tengah",
+      "ikon": "👗",
+      "syarat": {
+        "event": "kartini"
+      }
+    }
+  ],
+  "bingkai": [
+    {
+      "id": "bingkai-kayu",
+      "nama": "Bingkai Kayu Jati",
+      "daerah": "Jawa Tengah",
+      "ikon": "🟫",
+      "syarat": null
+    },
+    {
+      "id": "bingkai-kawung",
+      "nama": "Bingkai Kawung",
+      "daerah": "Yogyakarta",
+      "ikon": "💠",
+      "syarat": {
+        "gelar": "bekel"
+      }
+    },
+    {
+      "id": "bingkai-emas",
+      "nama": "Bingkai Foil Emas",
+      "daerah": "Nusantara",
+      "ikon": "🟨",
+      "syarat": {
+        "gelar": "tumenggung"
+      }
+    }
+  ]
+}
