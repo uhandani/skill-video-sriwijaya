@@ -358,8 +358,47 @@ describe("gudangSupabase: game", () => {
     ]);
     expect(log[0].rantai).toEqual([
       ["select", ["simpul, templat_id, mode, dibuat"]], ["eq", ["siswa_id", "u1"]], ["eq", ["status", "benar"]],
-      ["order", ["dibuat", { ascending: false }]], ["limit", [5000]],
+      ["order", ["dibuat", { ascending: false }]], ["order", ["id", { ascending: false }]], ["range", [0, 999]],
     ]);
+  });
+  /** Meniru "Max rows" Supabase: tiap tanggapan paling banyak 1000 baris. `baris` sudah urut terbaru dulu. */
+  function klienBerbatas(baris: unknown[]) {
+    const halaman: [number, number][] = [];
+    const klien = {
+      from() {
+        let dari = 0;
+        let sampai = Infinity;
+        const q: unknown = new Proxy({}, {
+          get(_t, m: string) {
+            if (m === "then") return (res: (v: unknown) => unknown) =>
+              Promise.resolve({ data: baris.slice(dari, Math.min(sampai + 1, dari + 1000)), error: null }).then(res);
+            return (...a: unknown[]) => {
+              if (m === "range") { [dari, sampai] = a as [number, number]; halaman.push([dari, sampai]); }
+              return q;
+            };
+          },
+        });
+        return q;
+      },
+    } as unknown as KlienDb;
+    return { g: buatGudangSupabase(klien), halaman };
+  }
+  const jawabanKe = (n: number) => Array.from({ length: n }, (_, i) => ({
+    simpul: "J07-01", templat_id: `t${n - 1 - i}`, mode: "latihan", dibuat: new Date(AWAL + (n - 1 - i) * 1000).toISOString(),
+  }));
+
+  it("jawabanBenar: 2500 baris dengan batas 1000 per tanggapan → semua kembali, urut lama → baru", async () => {
+    const { g, halaman } = klienBerbatas(jawabanKe(2500));
+    const d = await g.jawabanBenar("u1");
+    expect(d.map((j) => j.templatId)).toEqual(Array.from({ length: 2500 }, (_, i) => `t${i}`));
+    expect(halaman).toEqual([[0, 999], [1000, 1999], [2000, 2999]]);
+  });
+  it("jawabanBenar: berhenti di 5000 terbaru", async () => {
+    const { g, halaman } = klienBerbatas(jawabanKe(6200));
+    const d = await g.jawabanBenar("u1");
+    expect(d).toHaveLength(5000);
+    expect([d[0].templatId, d.at(-1)!.templatId]).toEqual(["t1200", "t6199"]);
+    expect(halaman).toHaveLength(5);
   });
   it("milikGame: 4 tabel, titah disaring tanggal", async () => {
     const { g, log } = klienTabel({

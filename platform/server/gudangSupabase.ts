@@ -13,6 +13,7 @@ export interface Kueri extends PromiseLike<{ data: unknown; error: GalatDb | nul
   neq(kolom: string, nilai: unknown): Kueri;
   order(kolom: string, opsi?: { ascending?: boolean }): Kueri;
   limit(n: number): Kueri;
+  range(dari: number, sampai: number): Kueri;
   maybeSingle(): Kueri;
 }
 export interface KlienDb {
@@ -27,6 +28,7 @@ export type GudangSupabase = Gudang & {
 
 type Baris = Record<string, unknown>;
 const MAKS_JAWABAN = 5000;
+const HALAMAN = 1000; // "Max rows" bawaan Supabase: kueri lebih besar dipotong diam-diam.
 
 // Kolom uuid: nilai non-UUID dari klien ditolak PostgREST (jadi 500). Anggap "tidak ada" tanpa menyentuh DB.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -104,8 +106,15 @@ export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
     },
     async jawabanBenar(siswaId) {
       // Diambil dari yang terbaru supaya batas tidak membuang jawaban hari ini (Titah), lalu dibalik: lama → baru.
-      const d = await banyak("jawabanBenar", klien.from("jawaban").select("simpul, templat_id, mode, dibuat")
-        .eq("siswa_id", siswaId).eq("status", "benar").order("dibuat", { ascending: false }).limit(MAKS_JAWABAN));
+      const d: Baris[] = [];
+      while (d.length < MAKS_JAWABAN) {
+        // `id` sebagai kunci urut kedua supaya batas halaman stabil bila `dibuat` sama.
+        const h = await banyak("jawabanBenar", klien.from("jawaban").select("simpul, templat_id, mode, dibuat")
+          .eq("siswa_id", siswaId).eq("status", "benar").order("dibuat", { ascending: false }).order("id", { ascending: false })
+          .range(d.length, Math.min(d.length + HALAMAN, MAKS_JAWABAN) - 1));
+        d.push(...h);
+        if (h.length < HALAMAN) break;
+      }
       return d.reverse().map((r) => ({
         simpul: r.simpul as string, templatId: r.templat_id as string, mode: r.mode as ModeSoal,
         dibuat: new Date(r.dibuat as string).toISOString(),
