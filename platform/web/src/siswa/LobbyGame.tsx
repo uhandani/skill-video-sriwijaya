@@ -2,22 +2,18 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../konteks";
 import { GalatDitinggalkan, GalatLayanan } from "../sinyal";
-import { ikonPakaian, kemajuanGelar, kemajuanTitah, MATERIAL } from "../game/tampil";
+import { ikonPakaian, kemajuanGelar, kemajuanTitah, MATERIAL, teksHadiah } from "../game/tampil";
 import { useProfil } from "../game/useProfil";
-import type { ProfilGame } from "../data/layanan";
 
 /** Menu game; `siap: false` = layar menyusul (belum ada rute). */
 const MENU = [
   { ke: "/peta", ikon: "🗺️", nama: "Peta", siap: true },
-  { ke: "/kerajaan", ikon: "🏯", nama: "Kerajaanku", siap: false },
-  { ke: "/tokoh", ikon: "🎴", nama: "Tokoh", siap: false },
-  { ke: "/museum", ikon: "🏛️", nama: "Museum", siap: false },
-  { ke: "/avatar", ikon: "👘", nama: "Avatar", siap: false },
-  { ke: "/event", ikon: "🎉", nama: "Event", siap: false },
+  { ke: "/kerajaan", ikon: "🏯", nama: "Kerajaanku", siap: true },
+  { ke: "/tokoh", ikon: "🎴", nama: "Tokoh", siap: true },
+  { ke: "/museum", ikon: "🏛️", nama: "Museum", siap: true },
+  { ke: "/avatar", ikon: "👘", nama: "Avatar", siap: true },
+  { ke: "/event", ikon: "🎉", nama: "Event", siap: true },
 ];
-
-const teksHadiah = (h: ProfilGame["titah"][number]["hadiah"]) =>
-  [h.xp ? `+${h.xp} XP` : "", ...MATERIAL.filter((m) => h.material?.[m.id]).map((m) => `+${h.material![m.id]} ${m.ikon}`)].filter(Boolean).join(" ");
 
 export default function LobbyGame() {
   const { layanan } = useApp();

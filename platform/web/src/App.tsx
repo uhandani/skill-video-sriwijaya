@@ -7,6 +7,11 @@ import Diagnostik from "./siswa/Diagnostik";
 import Hasil from "./siswa/Hasil";
 import Latihan from "./siswa/Latihan";
 import Peta from "./siswa/Peta";
+import Kerajaanku from "./siswa/Kerajaanku";
+import Avatar from "./siswa/Avatar";
+import Tokoh from "./siswa/Tokoh";
+import Museum from "./siswa/Museum";
+import Event from "./siswa/Event";
 import KelasSaya from "./guru/KelasSaya";
 import Dasbor from "./guru/Dasbor";
 import PenjagaSinyal from "./PenjagaSinyal";
@@ -45,6 +50,11 @@ function Rute() {
       <Route path="/hasil/:jalur" element={<Hasil />} />
       <Route path="/latihan/:simpul" element={<Latihan />} />
       <Route path="/peta" element={<Peta />} />
+      <Route path="/kerajaan" element={<Kerajaanku />} />
+      <Route path="/avatar" element={<Avatar />} />
+      <Route path="/tokoh" element={<Tokoh />} />
+      <Route path="/museum" element={<Museum />} />
+      <Route path="/event" element={<Event />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

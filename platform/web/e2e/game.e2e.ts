@@ -109,3 +109,86 @@ it("klaim titah: ketuk ganda → hadiah masuk sekali, titah jadi 'Diklaim'", asy
   await expect(p.getByRole("alert").count()).resolves.toBe(0);
   expect(await xp()).toBe(sebelum + hadiahXp);
 });
+
+async function masukDemo(p: Page) {
+  await p.goto(`${url}/?demo=1`);
+  await p.getByRole("button", { name: "Masuk dengan Google" }).click();
+  await p.getByLabel("Kode kelas").fill("kawung7");
+  await p.getByRole("button", { name: "Gabung" }).click();
+  await p.getByText("Titah Raja").waitFor();
+}
+const keLayar = async (p: Page, menu: RegExp, judul: RegExp) => {
+  await p.getByRole("navigation", { name: "Menu game" }).getByRole("link", { name: menu }).click();
+  await p.getByRole("heading", { name: judul }).waitFor();
+};
+const keBeranda = async (p: Page) => { await p.getByRole("link", { name: /Beranda/ }).click(); await p.getByText("Titah Raja").waitFor(); };
+
+it("kerajaanku: material kurang → material cukup → bangun Lumbung (ketuk ganda) → petak terisi, kemakmuran 10", async () => {
+  const p = await halamanHp(browser);
+  await masukDemo(p);
+  await keLayar(p, /Kerajaanku/, /Kerajaanku/);
+  expect(await p.getByTestId("kemakmuran").innerText()).toMatch(/\b0\b/);
+  await expect(p.getByTestId("petak").count()).resolves.toBe(9);
+
+  // Dompet awal 0 → Lumbung: pesan ramah material kurang
+  await p.getByRole("button", { name: "Petak 1 kosong" }).click();
+  const lumbung = p.locator('[data-testid="pilihan-bangunan"][data-id="lumbung"]');
+  await expect(lumbung.innerText()).resolves.toMatch(/kurang/i);
+  await lumbung.getByRole("button", { name: "Bangun Lumbung" }).click();
+  await p.getByText("Material belum cukup — ayo latihan lagi!").waitFor();
+
+  // Kait uji demo: material seharga Lumbung level 1 (20 bata, 15 kayu)
+  await p.evaluate(() => (window as any).__udcationDemo.beriMaterial({ bata: 20, kayu: 15 }) as Promise<void>);
+  await keBeranda(p);
+  await keLayar(p, /Kerajaanku/, /Kerajaanku/);
+  await p.getByRole("button", { name: "Petak 1 kosong" }).click();
+  await expect(lumbung.innerText()).resolves.toMatch(/cukup/i);
+  await lumbung.getByRole("button", { name: "Bangun Lumbung" }).dblclick();
+
+  const petak = p.locator('[data-testid="petak"][data-petak="0"]');
+  await petak.getByText("Lumbung").waitFor();
+  await expect(petak.innerText()).resolves.toContain("🌾");
+  expect(await p.getByTestId("kemakmuran").innerText()).toMatch(/\b10\b/);
+  await expect(p.getByRole("alert").count()).resolves.toBe(0);
+  await expect(p.getByTestId("dompet").innerText()).resolves.toMatch(/🧱 0 bata/); // terpotong sekali, tidak minus
+
+  // Bangunan milik → Naikkan (biaya level 2)
+  await petak.click();
+  await expect(p.getByTestId("detail-bangunan").innerText()).resolves.toMatch(/45/);
+  await expect(p.getByRole("button", { name: /Naikkan/ }).count()).resolves.toBe(1);
+});
+
+it("avatar, tokoh, museum, event kartini", async () => {
+  const p = await halamanHp(browser);
+  await masukDemo(p);
+
+  // Avatar: pakaian bebas syarat bisa dipakai; kebaya kartini terkunci dengan syaratnya
+  await keLayar(p, /Avatar/, /Avatar/);
+  const beskap = p.locator('[data-testid="pakaian"][data-id="beskap"]');
+  await beskap.getByRole("button", { name: "Pakai" }).click();
+  await beskap.getByText("Dipakai").waitFor();
+  await expect(p.getByTestId("avatar-besar").innerText()).resolves.toContain("🤵");
+  const kebaya = p.locator('[data-testid="pakaian"][data-id="kebaya-kartini"]');
+  await expect(kebaya.getByRole("button", { name: "Pakai" }).count()).resolves.toBe(0);
+  await expect(kebaya.innerText()).resolves.toMatch(/🔒[\s\S]*Hari Kartini/);
+  await keBeranda(p);
+  await expect(p.getByLabel("Avatar").innerText()).resolves.toContain("🤵");
+
+  // Tokoh: 11 kartu, terkunci dengan syarat
+  await keLayar(p, /Tokoh/, /Tokoh/);
+  await expect(p.getByTestId("tokoh").count()).resolves.toBe(11);
+  await expect(p.locator('[data-testid="tokoh"][data-id="mulawarman"]').innerText()).resolves.toMatch(/Kuasai Kutai/);
+  await keBeranda(p);
+
+  // Museum: 12 peninggalan, ensiklopedia 0/12
+  await keLayar(p, /Museum/, /Museum/);
+  await expect(p.getByTestId("peninggalan").count()).resolves.toBe(12);
+  await expect(p.getByTestId("ensiklopedia").innerText()).resolves.toContain("0/12");
+  await keBeranda(p);
+
+  // Event: Hari Kartini, jadwal 14–28 April, di luar tanggal → klaim nonaktif
+  await keLayar(p, /Event/, /Hari Kartini/);
+  await expect(p.getByTestId("jadwal").innerText()).resolves.toContain("14–28 April 2027");
+  await expect(p.getByTestId("status-event").innerText()).resolves.toMatch(/Belum mulai/);
+  for (const b of await p.getByRole("button", { name: /Klaim/ }).all()) expect(await b.isDisabled()).toBe(true);
+});

@@ -28,3 +28,49 @@
 .chip { animation: muncul .35s ease-out both; background: #fff3d1; box-shadow: inset 0 0 0 1px var(--emas); }
 .chip.keping { background: #efe6ff; box-shadow: inset 0 0 0 1px #8a6fd1; }
 @keyframes muncul { from { transform: scale(.6); opacity: 0; } }
+
+/* Kerajaanku, Avatar, Tokoh, Museum, Event */
+.kemakmuran { font: 700 1.15rem var(--serif); color: var(--marun); margin: 0; }
+.kemakmuran b { font-size: 1.5rem; color: var(--navy); }
+.pulau { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; padding: 12px; border-radius: 22px;
+  background: radial-gradient(circle at 50% 45%, #cfe6b0 0 58%, #9fd0d9 60% 100%); }
+.petak { aspect-ratio: 1; border: 0; border-radius: 12px; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 2px rgba(38,43,74,.15);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 800 .78rem var(--sans); color: var(--navy); cursor: pointer; }
+.petak > span[aria-hidden] { font-size: 1.6rem; color: var(--redup); }
+.petak.terisi { background: var(--krem); box-shadow: inset 0 0 0 2px var(--emas); }
+.petak.terisi b { font-size: 1.9rem; }
+.petak small { font-weight: 700; color: var(--redup); }
+.petak.dipilih { box-shadow: inset 0 0 0 3px var(--marun); }
+.pilihan { border-top: 1px solid #ece7f2; padding: 10px 0; list-style: none; }
+.pilihan:first-of-type { border-top: 0; }
+.pilihan-baris { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.pilihan .tombol { padding: 8px 14px; font-size: .88rem; }
+.pilihan.terkunci { opacity: .75; }
+.biaya { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; font-weight: 700; font-size: .9rem; }
+.biaya .cukup { color: var(--kuasai); } .biaya .kurang { color: var(--bolong); }
+.syarat { margin: 4px 0 0; font-size: .88rem; color: var(--redup); }
+.daftar-avatar { margin: 0; padding: 0; }
+.avatar-tampil { display: flex; flex-direction: column; align-items: center; }
+.avatar.besar { width: 96px; height: 96px; font-size: 3.2rem; }
+.avatar.bingkai-bingkai-kayu { box-shadow: inset 0 0 0 5px #8b5a2b; }
+.avatar.bingkai-bingkai-kawung { box-shadow: inset 0 0 0 5px #3d6fb0, 0 0 0 3px #a9c4ea; }
+.avatar.bingkai-bingkai-emas { box-shadow: inset 0 0 0 5px var(--emas), 0 0 12px var(--emas-muda); }
+.kartu-tokoh { border: 3px solid #b9b4c6; }
+.kartu-tokoh.tingkat-perunggu { border-color: #b07a45; }
+.kartu-tokoh.tingkat-perak { border-color: #a3abb8; }
+.kartu-tokoh.tingkat-emas { border-color: var(--emas); }
+.kartu-tokoh.tingkat-legenda { border-color: #8a6fd1; background: linear-gradient(180deg, #f6f0ff, #fff); }
+.kartu-tokoh.terkunci { filter: grayscale(.85); opacity: .8; }
+.tokoh-kepala { display: flex; gap: 12px; align-items: center; }
+.tokoh-kepala h3 { margin: 0; }
+.tokoh-ikon { font-size: 2.2rem; }
+.cap-tingkat, .cap-konon { display: inline-block; font: 800 .72rem var(--sans); padding: 2px 8px; border-radius: 999px; background: var(--krem); color: var(--navy); text-transform: uppercase; letter-spacing: .04em; }
+.cap-konon { background: #fde8c8; color: #8a4b0f; text-transform: none; font-style: italic; }
+.sumber { font-size: .8rem; color: var(--redup); margin: 4px 0 0; }
+.ensiklopedia { font-weight: 700; }
+.peninggalan { border-top: 1px solid #ece7f2; padding: 10px 0; }
+.peninggalan:first-of-type { border-top: 0; }
+.tahukah { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #fffaf0; box-shadow: inset 0 0 0 1px var(--emas); }
+.tahukah p { margin: 4px 0; }
+.event .cap-keadaan { display: inline-block; margin: 0 0 8px; }
+.status-aktif { background: #dff2e5 !important; color: var(--kuasai) !important; }

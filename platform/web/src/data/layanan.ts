@@ -25,4 +25,6 @@ export interface LayananDemo extends Layanan {
   kunci(soalId: string): Promise<string | null>;
   /** Jumlah baris jawaban yang direkam untuk pengguna demo. */
   jumlahJawaban(): number;
+  /** Tambah material dompet pengguna demo (hanya untuk uji E2E demo). */
+  beriMaterial(isi: Partial<Record<import("../../../server/hadiah").Material, number>>): Promise<void>;
 }
