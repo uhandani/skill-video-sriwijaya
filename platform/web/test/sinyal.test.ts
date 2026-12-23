@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { GalatLayanan, denganSinyal, layananBersinyal } from "../src/sinyal";
+import { BATAS_KELUAR_MS, GalatDitinggalkan, GalatLayanan, buatKendali, denganSinyal, layananBersinyal } from "../src/sinyal";
+import { layananServer } from "../src/data/layananServer";
 import type { Layanan } from "../src/data/layanan";
 
 beforeEach(() => vi.useFakeTimers());
@@ -100,5 +101,86 @@ describe("layananBersinyal", () => {
     const l = dasar();
     await expect(layananBersinyal(l, () => {}).soalBaru("J07-02", "latihan")).resolves.toMatchObject({ simpul: "J07-02" });
     expect(l.soalBaru).toHaveBeenCalledWith("J07-02", "latihan");
+  });
+});
+
+describe("jalan keluar saat putus lama", () => {
+  const selaluPutus = () => vi.fn(async (): Promise<string> => { throw new TypeError("Failed to fetch"); });
+
+  it("saatMenyerah(true) setelah BATAS_KELUAR_MS, ulang otomatis tetap jalan; false saat tersambung", async () => {
+    let sambung = false;
+    const fn = vi.fn(async () => { if (!sambung) throw new Error("putus"); return "ok"; });
+    const menyerah: boolean[] = [];
+    const p = denganSinyal(fn, () => {}, { saatMenyerah: (b) => menyerah.push(b) });
+    await vi.advanceTimersByTimeAsync(BATAS_KELUAR_MS - 1);
+    expect(menyerah).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(menyerah).toEqual([true]);
+    const n = fn.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(8000);
+    expect(fn.mock.calls.length).toBe(n + 1);
+    sambung = true;
+    await vi.advanceTimersByTimeAsync(8000);
+    await expect(p).resolves.toBe("ok");
+    expect(menyerah).toEqual([true, false]);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("cobaLagi() memotong jeda", async () => {
+    const fn = selaluPutus();
+    const kendali = buatKendali();
+    const p = denganSinyal(fn, () => {}, { kendali });
+    const cek = expect(p).rejects.toBeInstanceOf(GalatDitinggalkan);
+    await vi.advanceTimersByTimeAsync(BATAS_KELUAR_MS);
+    const n = fn.mock.calls.length;
+    kendali.cobaLagi();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fn.mock.calls.length).toBe(n + 1);
+    kendali.tinggalkan();
+    await cek;
+  });
+
+  it.each([
+    ["saat jeda", selaluPutus()],
+    ["saat percobaan menggantung", vi.fn().mockRejectedValueOnce(new Error("putus")).mockImplementation(() => new Promise<string>(() => {}))],
+  ])("tinggalkan() %s menolak panggilan, menutup penjaga, dan membersihkan timer", async (_, fn) => {
+    const kendali = buatKendali();
+    const putus: boolean[] = [], menyerah: boolean[] = [];
+    const p = denganSinyal(fn, (b) => putus.push(b), { kendali, saatMenyerah: (b) => menyerah.push(b) });
+    const cek = expect(p).rejects.toBeInstanceOf(GalatDitinggalkan);
+    await vi.advanceTimersByTimeAsync(BATAS_KELUAR_MS + 500);
+    kendali.tinggalkan();
+    await cek;
+    expect(putus).toEqual([true, false]);
+    expect(menyerah).toEqual([true, false]);
+    expect(vi.getTimerCount()).toBe(0);
+    const n = fn.mock.calls.length;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(fn.mock.calls.length).toBe(n);
+  });
+});
+
+describe("layananServer di balik penjaga sinyal", () => {
+  const server = (...balasan: Response[]) => {
+    const ambil = vi.fn(async () => balasan.shift()!);
+    return { ambil, l: layananServer("https://x.test", "anon", async () => "t", ambil as unknown as typeof fetch) };
+  };
+
+  it("200 bukan JSON → dilempar, tidak diulang", async () => {
+    const { ambil, l } = server(new Response("<html>portal wifi</html>", { status: 200 }));
+    const saat = vi.fn();
+    await expect(denganSinyal(() => l.dompet(), saat)).rejects.toMatchObject({ name: "GalatLayanan", status: 200, galat: "balasan-tak-sah" });
+    expect(ambil).toHaveBeenCalledTimes(1);
+    expect(saat).not.toHaveBeenCalled();
+  });
+
+  it.each([408, 429])("%i dianggap putus & diulang", async (status) => {
+    const { ambil, l } = server(new Response("", { status }), Response.json({ xp: 1 }));
+    const putus: boolean[] = [];
+    const p = denganSinyal(() => l.dompet(), (b) => putus.push(b));
+    await vi.advanceTimersByTimeAsync(1000);
+    await expect(p).resolves.toEqual({ xp: 1 });
+    expect(ambil).toHaveBeenCalledTimes(2);
+    expect(putus).toEqual([true, false]);
   });
 });

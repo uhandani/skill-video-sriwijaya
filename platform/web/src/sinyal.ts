@@ -11,35 +11,82 @@ export class GalatLayanan extends Error {
 
 const BATAS_MS = 8000;
 const JEDA = [1000, 2000, 4000, 8000];
+/** Sesudah putus selama ini, lapisan penjaga menawarkan "Coba lagi" & "Kembali ke beranda". */
+export const BATAS_KELUAR_MS = 45_000;
 const tidur = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-function denganBatas<T>(p: Promise<T>, ms: number): Promise<T> {
-  let t: ReturnType<typeof setTimeout> | undefined;
-  const habis = new Promise<never>((_, tolak) => { t = setTimeout(() => tolak(new Error("batas waktu")), ms); });
-  return Promise.race([p, habis]).finally(() => clearTimeout(t));
+/** Panggilan dihentikan pengguna ("Kembali ke beranda") selagi putus; layar cukup mengabaikannya. */
+export class GalatDitinggalkan extends Error {
+  constructor() {
+    super("ditinggalkan");
+    this.name = "GalatDitinggalkan";
+  }
 }
+
+type Perintah = "coba" | "tinggal";
+/** Saluran tombol lapisan penjaga ke semua panggilan yang sedang putus. */
+export function buatKendali() {
+  const pendengar = new Set<(p: Perintah) => void>();
+  const kirim = (p: Perintah) => [...pendengar].forEach((f) => f(p));
+  return {
+    cobaLagi: () => kirim("coba"),
+    tinggalkan: () => kirim("tinggal"),
+    dengar(f: (p: Perintah) => void) { pendengar.add(f); return () => { pendengar.delete(f); }; },
+  };
+}
+export type Kendali = ReturnType<typeof buatKendali>;
+
+export type OpsiSinyal = {
+  batasMs?: number; jeda?: number[];
+  /** true sekali setelah putus BATAS_KELUAR_MS; false sekali saat panggilan itu selesai. */
+  saatMenyerah?: (menyerah: boolean) => void;
+  kendali?: Kendali;
+};
 
 /**
  * Jalankan `fn`; gagal jaringan / > batasMs / 5xx = putus → `saatPutus(true)`, ulang terus dengan jeda 1s, 2s, 4s, 8s, lalu 8s.
  * GalatLayanan dilempar tanpa diulang. Setelah putus, `saatPutus(false)` dipanggil tepat sekali saat selesai.
+ * Selagi putus, `kendali.cobaLagi()` memotong jeda dan `kendali.tinggalkan()` menolak dengan GalatDitinggalkan.
  */
-export async function denganSinyal<T>(
-  fn: () => Promise<T>, saatPutus: (putus: boolean) => void, opsi: { batasMs?: number; jeda?: number[] } = {},
-): Promise<T> {
+export async function denganSinyal<T>(fn: () => Promise<T>, saatPutus: (putus: boolean) => void, opsi: OpsiSinyal = {}): Promise<T> {
   const batas = opsi.batasMs ?? BATAS_MS;
   const jeda = opsi.jeda?.length ? opsi.jeda : JEDA;
-  let putus = false;
+  let putus = false, menyerah = false;
+  let timerKeluar: ReturnType<typeof setTimeout> | undefined;
+  // Mengakhiri penantian yang sedang berjalan: dengan galat = tolak; tanpa galat = bangunkan jeda.
+  let potong: ((galat?: Error) => void) | undefined;
+  const tunggu = <U>(ms: number, pasang: (ok: (v: U) => void, tolak: (e: unknown) => void) => { waktuHabis(): void; potong(e?: Error): void }) => {
+    let t: ReturnType<typeof setTimeout> | undefined;
+    return new Promise<U>((ok, tolak) => {
+      const p = pasang(ok, tolak);
+      t = setTimeout(p.waktuHabis, ms);
+      potong = p.potong;
+    }).finally(() => { clearTimeout(t); potong = undefined; });
+  };
+  const lepas = opsi.kendali?.dengar((perintah) => {
+    if (putus) potong?.(perintah === "tinggal" ? new GalatDitinggalkan() : undefined);
+  });
   try {
     for (let i = 0; ; i++) {
       try {
-        return await denganBatas(Promise.resolve().then(fn), batas);
+        return await tunggu<T>(batas, (ok, tolak) => {
+          Promise.resolve().then(fn).then(ok, tolak);
+          return { waktuHabis: () => tolak(new Error("batas waktu")), potong: (e) => { if (e) tolak(e); } };
+        });
       } catch (e) {
-        if (e instanceof GalatLayanan) throw e;
-        if (!putus) { putus = true; saatPutus(true); }
-        await tidur(jeda[Math.min(i, jeda.length - 1)]);
+        if (e instanceof GalatLayanan || e instanceof GalatDitinggalkan) throw e;
+        if (!putus) {
+          putus = true;
+          saatPutus(true);
+          timerKeluar = setTimeout(() => { menyerah = true; opsi.saatMenyerah?.(true); }, BATAS_KELUAR_MS);
+        }
+        await tunggu<void>(jeda[Math.min(i, jeda.length - 1)], (ok, tolak) => ({ waktuHabis: () => ok(), potong: (g) => (g ? tolak(g) : ok()) }));
       }
     }
   } finally {
+    lepas?.();
+    clearTimeout(timerKeluar);
+    if (menyerah) opsi.saatMenyerah?.(false);
     if (putus) saatPutus(false);
   }
 }
@@ -48,9 +95,9 @@ export async function denganSinyal<T>(
 const putusUji = () => !!(globalThis as { __udcationPutus?: boolean }).__udcationPutus;
 
 /** Bungkus layanan: tiap panggilan lewat penjaga sinyal (dan kait uji). */
-export function layananBersinyal(l: Layanan, saatPutus: (putus: boolean) => void): Layanan {
+export function layananBersinyal(l: Layanan, saatPutus: (putus: boolean) => void, opsi: OpsiSinyal = {}): Layanan {
   const jaga = <T>(f: () => Promise<T>) =>
-    denganSinyal(() => (putusUji() ? Promise.reject(new Error("putus (uji)")) : f()), saatPutus);
+    denganSinyal(() => (putusUji() ? Promise.reject(new Error("putus (uji)")) : f()), saatPutus, opsi);
   return {
     soalBaru: (simpul, mode) => jaga(() => l.soalBaru(simpul, mode)),
     jawab: (soalId, isi, detik) => jaga(() => l.jawab(soalId, isi, detik)),

@@ -82,4 +82,18 @@ it("alur siswa: masuk → gabung → diagnostik → hasil → latihan dengan fee
   await p.getByRole("button", { name: "Periksa" }).click();
   await p.getByText("Benar!").waitFor();
   expect(await p.getByTestId("dompet").innerText()).toMatch(/[1-9]\d* XP.*[1-9]\d* bata/);
+
+  // Putus lama (jam palsu) → tombol keluar muncul; "Kembali ke beranda" menutup lapisan.
+  await p.clock.install();
+  await p.evaluate(() => { (window as any).__udcationPutus = true; });
+  await p.getByRole("button", { name: "Soal berikutnya" }).click();
+  await p.getByText("Menunggu sinyal").waitFor();
+  await expect(p.getByRole("button", { name: "Kembali ke beranda" }).count()).resolves.toBe(0);
+  await p.clock.runFor(46_000);
+  await expect(p.getByRole("button", { name: "Coba lagi" }).isVisible()).resolves.toBe(true);
+  await p.getByRole("button", { name: "Kembali ke beranda" }).click();
+  await p.getByRole("link", { name: /Mulai tes|Latihan|Lanjut/ }).first().waitFor();
+  expect(new URL(p.url()).pathname).toBe("/");
+  await expect(p.getByText("Menunggu sinyal").count()).resolves.toBe(0);
+  await expect(p.getByRole("alert").count()).resolves.toBe(0);
 });

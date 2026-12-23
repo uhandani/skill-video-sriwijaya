@@ -5,7 +5,7 @@ import { persamaanSoal } from "../../../server/latihan";
 import { useApp } from "../konteks";
 import { infoSimpul } from "../konten";
 import { simpulLatihanBerikut } from "../latihan";
-import { GalatLayanan, jawabSabar } from "../sinyal";
+import { GalatDitinggalkan, GalatLayanan, jawabSabar } from "../sinyal";
 import type { HasilJawab, SoalTampil } from "../data/layanan";
 import IsianJawaban from "./IsianJawaban";
 import KartuModul from "./KartuModul";
@@ -59,7 +59,7 @@ function Latihan() {
       const c = contohPola ? await contohPola(s.soalId) : null;
       if (!tetap()) return;
       setSoal(s); setContoh(c); setMulai(Date.now());
-    } catch (e) { if (tetap()) setGalat(pesanGalat(e)); }
+    } catch (e) { if (tetap() && !(e instanceof GalatDitinggalkan)) setGalat(pesanGalat(e)); }
   }, [layanan, info, simpul, contohPola, urutan]);
 
   useEffect(() => { void soalBaru(); return () => urutan.batal(); }, [soalBaru, urutan]);
@@ -84,7 +84,7 @@ function Latihan() {
       if (e instanceof GalatLayanan && (e.galat === "kedaluwarsa" || e.galat === "tidak-ada")) {
         setPesan("Soal tadi sudah kedaluwarsa — ini soal baru.");
         await soalBaru();
-      } else setGalat(pesanGalat(e));
+      } else if (!(e instanceof GalatDitinggalkan)) setGalat(pesanGalat(e));
     } finally { setSibuk(false); }
   }
 

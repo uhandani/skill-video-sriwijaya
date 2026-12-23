@@ -18,7 +18,8 @@ npm run uji-rls        # uji keamanan database di Postgres lokal sementara
 Mode demo: `/?demo=1` (siswa, kode kelas `KAWUNG7`) dan `/?demo=1&peran=guru`. Data demo hanya di memori.
 
 Produksi: buat `.env.local` berisi `VITE_SUPABASE_URL=…` dan `VITE_SUPABASE_ANON_KEY=…` (kunci publik).
-Database: jalankan `supabase/skema.sql`, lalu `supabase/migrasi-02-server.sql` (lihat "Server game") di proyek Supabase. Login Google: `PANDUAN-LOGIN-GOOGLE.md`.
+Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/skema.sql` saja (sudah memuat migrasi 02);
+**proyek lama** (sudah punya skema awal) jalankan `supabase/migrasi-02-server.sql` saja (lihat "Server game"). Login Google: `PANDUAN-LOGIN-GOOGLE.md`.
 
 ## Online
 
@@ -30,18 +31,20 @@ Database: jalankan `supabase/skema.sql`, lalu `supabase/migrasi-02-server.sql` (
 
 | Path | Isi |
 |---|---|
-| `src/penilai.ts` | akses mesin & modul di browser (`ambilSoal`, `nilaiJawaban`, `nilaiLangkah`, modul); penilaian resmi ada di server |
+| `src/konten.ts` | satu-satunya pintu ke konten tanpa kunci: peta, modul, info pola salah |
+| `src/penilai.ts` | khusus demo: `contohPolaSoal`/`kunciSoal` (membaca templat & kunci), dimuat lewat `layananDemo` |
+| `src/urutan.ts` | penanda urutan permintaan: balasan yang terlambat diabaikan |
 | `src/data/tipe.ts` | antarmuka `Data` (kelas, profil, baca data) |
 | `src/data/supabase.ts`, `memori.ts` | implementasi `Data` produksi & demo/tes (hanya membaca; tidak menulis jawaban) |
 | `src/data/layanan.ts` | antarmuka `Layanan` (`soalBaru`, `jawab`, `diagnostikMulai`, `dompet`): pintu ke server game |
 | `src/data/layananServer.ts` | `Layanan` produksi: memanggil Edge Function `udcation` |
 | `src/data/layananDemo.ts` | `Layanan` demo: logika server yang sama berjalan di browser |
-| `src/sinyal.ts`, `src/PenjagaSinyal.tsx` | penjaga sinyal (timeout, ulang otomatis) dan lapisan "Menunggu sinyal" |
+| `src/sinyal.ts`, `src/PenjagaSinyal.tsx` | penjaga sinyal (timeout, ulang otomatis, jalan keluar) dan lapisan "Menunggu sinyal" |
 | `src/latihan.ts`, `src/ringkasKelas.ts` | logika murni (dites) |
 | `src/siswa/`, `src/guru/` | layar |
 | `supabase/skema.sql`, `migrasi-02-server.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; uji keamanan |
 | `supabase/functions/udcation/index.ts` | hasil bundel Edge Function (di-commit, jangan diedit) |
-| `scripts/bundel-fungsi.mjs` | pembuat bundel itu |
+| `scripts/bundel-fungsi.mjs`, `cek-bundel.mjs` | pembuat bundel itu; pemeriksa bundel usang (bagian dari `npm run cek`) |
 
 ## Server game: cara web bicara dengan server
 
@@ -50,14 +53,16 @@ memakai antarmuka `Layanan`:
 
 - `layananServer.ts` (produksi) mengirim `POST /soal`, `/jawab`, `/diagnostik` dan `GET /dompet` ke
   `<VITE_SUPABASE_URL>/functions/v1/udcation` dengan header `Authorization: Bearer <token sesi>` dan `apikey`.
-  Status 4xx menjadi `GalatLayanan` (jawaban pasti, tidak diulang); 5xx dan galat jaringan menjadi `Error` biasa.
+  Status 4xx menjadi `GalatLayanan` (jawaban pasti, tidak diulang); 408, 429, 5xx, dan galat jaringan menjadi `Error` biasa.
+  Balasan 200 yang bukan JSON juga dilempar sebagai `GalatLayanan` (`balasan-tak-sah`).
 - `layananDemo.ts` dipakai pada `/?demo=1`: `buatInti` yang sama jalan di browser di atas `gudangMemori`
   (tanpa jeda 2 detik antarjawaban). Dimuat lewat `import()` dinamis di `konteks.tsx`, sehingga templat dan kunci
   tidak masuk chunk utama produksi.
 - `sinyal.ts`: `denganSinyal(fn, saatPutus)` membatasi tiap panggilan 8 detik. Jika gagal jaringan, lewat 8 detik,
   atau 5xx, panggilan diulang terus dengan jeda 1 dtk, 2 dtk, 4 dtk, 8 dtk, lalu tetap 8 dtk. `GalatLayanan`
   (4xx) langsung dilempar. `layananBersinyal` membungkus semua panggilan; `PenjagaSinyal.tsx` menampilkan lapisan
-  "Menunggu sinyal..." selama putus. Tidak ada latihan offline dan tidak ada antrean jawaban: tanpa sinyal, siswa menunggu.
+  "Menunggu sinyal..." selama putus. Setelah putus 45 detik (`BATAS_KELUAR_MS`) muncul tombol "Coba lagi" dan
+  "Kembali ke beranda" (menghentikan pengulangan: panggilan ditolak dengan `GalatDitinggalkan`). Tidak ada latihan offline dan tidak ada antrean jawaban: tanpa sinyal, siswa menunggu.
 - `jawabSabar` mengirim ulang `soalId` yang sama bila server menjawab `terlalu-cepat` (jeda antarjawaban < 2 dtk).
 
 ### Bundel & deploy fungsi

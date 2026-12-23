@@ -196,6 +196,16 @@ describe("jawab", () => {
     expect(h2.remedi).toBe(true);
   });
 
+  it("gabungan 20 langkah × 500 karakter dipotong ke 500 (batas kolom teks_jawaban)", async () => {
+    const { g, inti, maju } = siapkan();
+    const s = soalOk(await inti.soalBaru(SISWA, "J12-02", "langkah"));
+    maju(5000);
+    hasil(await inti.jawab(SISWA, s.soalId, { langkah: Array(20).fill("x = 1".padEnd(500, "1")) }, 5));
+    const [baris] = g.jawabanSiswa(SISWA.id);
+    expect(baris.mode).toBe("langkah");
+    expect(baris.teksJawaban.length).toBeLessThanOrEqual(500);
+  });
+
   it("mode langkah dinilai per langkah (cekLangkah)", async () => {
     const { g, inti, maju, kunci, soalLengkap } = siapkan();
     const s = soalOk(await inti.soalBaru(SISWA, "J12-02", "langkah"));

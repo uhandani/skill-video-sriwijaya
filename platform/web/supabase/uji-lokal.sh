@@ -2,6 +2,11 @@
 # Uji skema + RLS di Postgres lokal sementara (tanpa Supabase). Pakai: bash supabase/uji-lokal.sh
 set -euo pipefail
 DIR=$(cd "$(dirname "$0")" && pwd)
+# rekam_jawaban ditulis di dua berkas (proyek baru & migrasi): isinya harus sama.
+blok() { sed -n '/^create or replace function public\.rekam_jawaban/,/^end \$\$;/p' "$1"; }
+[ -n "$(blok "$DIR/skema.sql")" ] || { echo "rekam_jawaban tidak ditemukan di skema.sql"; exit 1; }
+diff <(blok "$DIR/skema.sql") <(blok "$DIR/migrasi-02-server.sql") \
+  || { echo "rekam_jawaban berbeda antara skema.sql dan migrasi-02-server.sql"; exit 1; }
 TMP=$(mktemp -d /tmp/udcation-pg-XXXX); chmod 777 "$TMP"
 BIN=/usr/lib/postgresql/16/bin
 jalan() { if [ "$(id -u)" = 0 ]; then su postgres -s /bin/bash -c "$*"; else bash -c "$*"; fi; }

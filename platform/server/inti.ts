@@ -62,7 +62,7 @@ function nilai(soal: Soal, isi: { teks?: string; langkah?: string[] }, bolehLang
   if (awal && bacaPersamaan(awal)) {
     const r = cekLangkah(awal, langkah, "x", POLA_LANGKAH);
     const cek: HasilCek = r.benar ? { status: "benar" } : r.polaId ? { status: "pola", polaId: r.polaId } : { status: "tak-dikenal" };
-    return { cek, jatuhDi: r.jatuhDi ?? null, langkah: true, teks: langkah.join("\n") };
+    return { cek, jatuhDi: r.jatuhDi ?? null, langkah: true, teks: langkah.join("\n").slice(0, MAKS_TEKS) };
   }
   const teks = String(isi.teks ?? "").slice(0, MAKS_TEKS);
   return { cek: cekJawaban(soal, teks), jatuhDi: null, langkah: false, teks };

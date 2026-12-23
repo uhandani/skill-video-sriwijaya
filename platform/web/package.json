@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "cek": "tsc --noEmit",
+    "cek": "tsc --noEmit && node scripts/cek-bundel.mjs",
     "e2e": "vite build && vitest run -c vitest.e2e.config.ts",
     "uji-rls": "bash supabase/uji-lokal.sh",
     "bundel-fungsi": "node scripts/bundel-fungsi.mjs"
@@ -24,6 +24,7 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "0.25.12",
     "jsdom": "^26.1.0",
     "typescript": "^5.9.3",
     "vite": "^6.3.5",

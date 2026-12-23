@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const web = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const masuk = resolve(web, "../server/entriFungsi.ts");
-const keluar = resolve(web, "supabase/functions/udcation/index.ts");
+// Argumen opsional = tujuan lain (dipakai cek-bundel.mjs).
+const keluar = resolve(process.argv[2] ?? resolve(web, "supabase/functions/udcation/index.ts"));
 
 await build({
   entryPoints: [masuk],

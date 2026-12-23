@@ -5,7 +5,7 @@ import { dataSupabase } from "./data/supabase";
 import { layananServer } from "./data/layananServer";
 import type { Dompet, Layanan, LayananDemo } from "./data/layanan";
 import type { Data, Kelas, Pengguna } from "./data/tipe";
-import { layananBersinyal } from "./sinyal";
+import { buatKendali, layananBersinyal } from "./sinyal";
 
 export const DEMO_KODE = "KAWUNG7";
 
@@ -48,9 +48,16 @@ type Konteks = {
 const K = createContext<Konteks | null>(null);
 export const useApp = () => { const k = useContext(K); if (!k) throw new Error("di luar penyedia"); return k; };
 
-const PutusK = createContext(false);
-/** true selama ada panggilan server yang menunggu sinyal. */
-export const usePutus = () => useContext(PutusK);
+type Sinyal = {
+  /** true selama ada panggilan server yang menunggu sinyal. */
+  putus: boolean;
+  /** true bila sudah terlalu lama putus: tawarkan jalan keluar. */
+  menyerah: boolean;
+  cobaLagi(): void;
+  tinggalkan(): void;
+};
+const SinyalK = createContext<Sinyal>({ putus: false, menyerah: false, cobaLagi: () => {}, tinggalkan: () => {} });
+export const useSinyal = () => useContext(SinyalK);
 
 export function PenyediaApp({ children }: { children: ReactNode }) {
   const [pilihan] = useState(pilihData);
@@ -60,6 +67,8 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
   const [siap, setSiap] = useState(false);
   const [mentah, setMentah] = useState<Layanan | LayananDemo | null>(pilihan.layanan ?? null);
   const [nPutus, setNPutus] = useState(0);
+  const [nMenyerah, setNMenyerah] = useState(0);
+  const [kendali] = useState(buatKendali);
   const [dompet, setDompet] = useState<Dompet | null>(null);
 
   // Demo: server palsu (templat + kunci) dimuat terpisah supaya tidak masuk chunk utama produksi.
@@ -80,7 +89,11 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
   }, [pilihan, data]);
 
   const saatPutus = useCallback((b: boolean) => setNPutus((n) => Math.max(0, n + (b ? 1 : -1))), []);
-  const layanan = useMemo(() => (mentah ? layananBersinyal(mentah, saatPutus) : null), [mentah, saatPutus]);
+  const saatMenyerah = useCallback((b: boolean) => setNMenyerah((n) => Math.max(0, n + (b ? 1 : -1))), []);
+  const layanan = useMemo(
+    () => (mentah ? layananBersinyal(mentah, saatPutus, { saatMenyerah, kendali }) : null),
+    [mentah, saatPutus, saatMenyerah, kendali],
+  );
   const contohPola = useMemo(() => (mentah && "contohPola" in mentah ? (id: string) => mentah.contohPola(id) : undefined), [mentah]);
 
   const muatUlang = useCallback(async () => {
@@ -110,7 +123,9 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
   const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, contohPola, dompet, aturDompet: setDompet };
   return (
     <K.Provider value={nilai}>
-      <PutusK.Provider value={nPutus > 0}>{children}</PutusK.Provider>
+      <SinyalK.Provider value={{ putus: nPutus > 0, menyerah: nMenyerah > 0, cobaLagi: kendali.cobaLagi, tinggalkan: kendali.tinggalkan }}>
+        {children}
+      </SinyalK.Provider>
     </K.Provider>
   );
 }

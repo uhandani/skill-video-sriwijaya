@@ -3,7 +3,7 @@ import { buatUrutan } from "../urutan";
 import { useNavigate, useParams } from "react-router-dom";
 import { useApp } from "../konteks";
 import { JALUR_UJI } from "../konten";
-import { GalatLayanan, jawabSabar } from "../sinyal";
+import { GalatDitinggalkan, GalatLayanan, jawabSabar } from "../sinyal";
 import type { SoalTampil } from "../data/layanan";
 import IsianJawaban from "./IsianJawaban";
 import { NAMA_JALUR } from "./Beranda";
@@ -31,7 +31,7 @@ export default function Diagnostik() {
       const s = await layanan.diagnostikMulai(jalur);
       if (!tetap()) return;
       setSoal(s); setMulai(Date.now()); setJawab("");
-    } catch (e) { if (tetap()) setGalat(pesanGalat(e)); }
+    } catch (e) { if (tetap() && !(e instanceof GalatDitinggalkan)) setGalat(pesanGalat(e)); }
   }, [layanan, jalur, urutan]);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export default function Diagnostik() {
       if (e instanceof GalatLayanan && (e.galat === "kedaluwarsa" || e.galat === "tidak-ada")) {
         setPesan("Soal tadi sudah kedaluwarsa — ini soal berikutnya.");
         await muatSoal();
-      } else setGalat(pesanGalat(e));
+      } else if (!(e instanceof GalatDitinggalkan)) setGalat(pesanGalat(e));
     }
     setSibuk(false);
   }
