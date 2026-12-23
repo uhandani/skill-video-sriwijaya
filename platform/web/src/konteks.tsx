@@ -13,13 +13,15 @@ type Pilihan = { data: Data | null; demo: boolean; gudang?: GudangMemori; layana
 
 function pilihData(): Pilihan {
   const q = new URLSearchParams(location.search);
-  let demo = false;
-  try {
+  // Build pratinjau (npm run build:pratinjau): selalu demo siswa, tanpa query/sessionStorage.
+  const paksa = import.meta.env.VITE_DEMO_PAKSA === "1";
+  let demo = paksa;
+  if (!paksa) try {
     if (q.get("demo") === "1") sessionStorage.setItem("udcation-demo", q.get("peran") === "guru" ? "guru" : "siswa");
     demo = !!sessionStorage.getItem("udcation-demo");
   } catch { demo = q.get("demo") === "1"; }
   if (demo) {
-    const sebagaiGuru = q.get("peran") === "guru" || (() => { try { return sessionStorage.getItem("udcation-demo") === "guru"; } catch { return false; } })();
+    const sebagaiGuru = !paksa && (q.get("peran") === "guru" || (() => { try { return sessionStorage.getItem("udcation-demo") === "guru"; } catch { return false; } })());
     const gudang = gudangMemori();
     const d = dataMemori({
       guruDiizinkan: ["guru-demo@udcation.id"],

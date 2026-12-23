@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, MemoryRouter, Navigate, Route, Routes } from "react-router-dom";
 import { PenyediaApp, useApp } from "./konteks";
 import Masuk from "./siswa/Masuk";
 import GabungKelas from "./siswa/GabungKelas";
@@ -60,14 +60,17 @@ function Rute() {
   );
 }
 
+// Build pratinjau berjalan di dalam bingkai (artefak): rute disimpan di memori, bukan di alamat.
+const Router = import.meta.env.VITE_DEMO_PAKSA === "1" ? MemoryRouter : BrowserRouter;
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <PenyediaApp>
         <Kepala />
         <Rute />
         <PenjagaSinyal />
       </PenyediaApp>
-    </BrowserRouter>
+    </Router>
   );
 }

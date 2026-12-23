@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useApp } from "../konteks";
+import { DEMO_KODE, useApp } from "../konteks";
 
 const PESAN = {
   "tidak-ada": "Kode itu tidak ditemukan. Cek lagi huruf dan angkanya, ya.",
@@ -8,7 +8,7 @@ const PESAN = {
 } as const;
 
 export default function GabungKelas() {
-  const { data, muatUlang, pengguna } = useApp();
+  const { data, demo, muatUlang, pengguna } = useApp();
   const [kode, setKode] = useState("");
   const [galat, setGalat] = useState("");
   const [sibuk, setSibuk] = useState(false);
@@ -16,6 +16,7 @@ export default function GabungKelas() {
     <main>
       <h2>Halo, {pengguna?.nama.split(" ")[0]}!</h2>
       <p>Ketik kode kelas dari gurumu.</p>
+      {demo && <p>Mode demo: pakai kode kelas <b>{DEMO_KODE}</b>.</p>}
       <form className="kartu" onSubmit={async (e) => {
         e.preventDefault();
         setSibuk(true); setGalat("");
