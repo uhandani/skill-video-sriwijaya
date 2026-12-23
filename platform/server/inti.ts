@@ -14,6 +14,7 @@ import type { Dompet, Gudang, ModeSoal, SoalAktif, SumberStatus } from "./gudang
 import { apiObor, hitungHadiah, type Hadiah, type Material } from "./hadiah";
 import { persamaanSoal, sudahLancar, type CatatanLatihan } from "./latihan";
 import { tanggalWIB } from "./tanggal";
+import { templatTingkat } from "./templatTingkat";
 
 export type HasilJawab = {
   status: HasilCek["status"]; polaId: string | null; umpan: { sebut: string; tunjukkan: string } | null;
@@ -231,10 +232,4 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
   }
 
   return { soalBaru, jawab, diagnostikMulai };
-}
-
-function templatTingkat(templatId: string): number {
-  const t = SEMUA_TEMPLAT.find((x) => x.id === templatId);
-  if (!t) throw new Error(`templat tak dikenal: ${templatId}`);
-  return t.tingkat;
 }
