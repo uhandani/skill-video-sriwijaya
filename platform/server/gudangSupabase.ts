@@ -1,7 +1,7 @@
 // Gudang di Supabase (Postgres): dipakai Edge Function dengan klien service_role.
 // Murni: tidak mengimpor supabase-js dan tidak menyentuh Deno. Klien disuntikkan (lihat entriFungsi.ts).
 import type { Status } from "../src/peta";
-import { dompetKosong, type Dompet, type Gudang, type SoalAktif } from "./gudang";
+import { dompetKosong, type Dompet, type Gudang, type ModeSoal, type SoalAktif } from "./gudang";
 
 export type GalatDb = { message: string };
 /** Bentuk minimal kueri Supabase yang dipakai di sini (SupabaseClient memenuhinya secara struktural). */
@@ -26,6 +26,7 @@ export type GudangSupabase = Gudang & {
 };
 
 type Baris = Record<string, unknown>;
+const MAKS_JAWABAN = 5000;
 
 // Kolom uuid: nilai non-UUID dari klien ditolak PostgREST (jadi 500). Anggap "tidak ada" tanpa menyentuh DB.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -38,6 +39,8 @@ export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
     return data;
   }
   const satu = async (konteks: string, k: Kueri): Promise<Baris | null> => ((await jalankan(konteks, k.maybeSingle())) as Baris | null) ?? null;
+
+  const banyak = async (konteks: string, k: Kueri): Promise<Baris[]> => ((await jalankan(konteks, k)) as Baris[] | null) ?? [];
 
   return {
     async simpanSoal(s) {
@@ -95,11 +98,39 @@ export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
       if (data !== "ok" && data !== "sudah-dijawab") throw new Error(`rekam: hasil rpc tak dikenal (${JSON.stringify(data)})`);
       return data;
     },
-    // Aksi game: diimplementasikan di Task 5 (tabel milik game + RPC terapkan_aksi).
-    async statusSemua() { throw new Error("belum diimplementasikan"); },
-    async jawabanBenar() { throw new Error("belum diimplementasikan"); },
-    async milikGame() { throw new Error("belum diimplementasikan"); },
-    async terapkanAksi() { throw new Error("belum diimplementasikan"); },
+    async statusSemua(siswaId) {
+      const d = await banyak("statusSemua", klien.from("status_simpul").select("simpul, status").eq("siswa_id", siswaId));
+      return Object.fromEntries(d.map((r) => [r.simpul as string, r.status as Status]));
+    },
+    async jawabanBenar(siswaId) {
+      // Diambil dari yang terbaru supaya batas tidak membuang jawaban hari ini (Titah), lalu dibalik: lama → baru.
+      const d = await banyak("jawabanBenar", klien.from("jawaban").select("simpul, templat_id, mode, dibuat")
+        .eq("siswa_id", siswaId).eq("status", "benar").order("dibuat", { ascending: false }).limit(MAKS_JAWABAN));
+      return d.reverse().map((r) => ({
+        simpul: r.simpul as string, templatId: r.templat_id as string, mode: r.mode as ModeSoal,
+        dibuat: new Date(r.dibuat as string).toISOString(),
+      }));
+    },
+    async milikGame(siswaId, tanggal) {
+      const [bangunan, avatar, titah, event] = await Promise.all([
+        banyak("milikGame.bangunan", klien.from("bangunan_milik").select("bangunan, level, petak").eq("siswa_id", siswaId)),
+        satu("milikGame.avatar", klien.from("avatar").select("pakaian, bingkai").eq("siswa_id", siswaId)),
+        banyak("milikGame.titah", klien.from("titah_klaim").select("titah").eq("siswa_id", siswaId).eq("tanggal", tanggal)),
+        banyak("milikGame.event", klien.from("event_klaim").select("event, tingkat").eq("siswa_id", siswaId)),
+      ]);
+      return {
+        bangunan: bangunan.map((r) => ({ id: r.bangunan as string, level: Number(r.level), petak: Number(r.petak) })),
+        avatar: { pakaian: (avatar?.pakaian as string | null) ?? null, bingkai: (avatar?.bingkai as string | null) ?? null },
+        titahDiklaim: titah.map((r) => r.titah as string),
+        eventDiklaim: event.map((r) => ({ event: r.event as string, tingkat: Number(r.tingkat) })),
+      };
+    },
+    async terapkanAksi(siswaId, perubahan) {
+      const data = await jalankan("terapkanAksi", klien.rpc("terapkan_aksi", { p: { siswaId, perubahan } }));
+      if (data !== "ok" && data !== "kurang" && data !== "sudah" && data !== "petak-terisi")
+        throw new Error(`terapkanAksi: hasil rpc tak dikenal (${JSON.stringify(data)})`);
+      return data;
+    },
     async kelasId(siswaId) {
       const b = await satu("kelasId", klien.from("anggota").select("kelas_id").eq("siswa_id", siswaId));
       return b ? (b.kelas_id as string) : null;

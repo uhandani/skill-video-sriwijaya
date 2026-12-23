@@ -245,3 +245,143 @@ describe("gudangSupabase", () => {
     expect(d).toEqual({ xp: 5, bintang: 1, bata: 2, kayu: 3, emas: 4, rempah: 5, songket: 6, apiObor: 7, terakhirBelajar: "2026-11-29" });
   });
 });
+
+describe("tangani: profil & aksi", () => {
+  const bangun = { jenis: "bangun", bangunan: "lumbung", petak: 0 };
+
+  it("GET /profil dan POST /aksi tanpa token → 401", async () => {
+    const { panggil } = siapkan();
+    expect((await panggil("GET", "/profil")).status).toBe(401);
+    expect((await panggil("POST", "/aksi", { body: bangun })).status).toBe(401);
+  });
+  it("metode salah → 404", async () => {
+    const { panggil } = siapkan();
+    expect((await panggil("POST", "/profil", { token: "token-1", body: {} })).status).toBe(404);
+    expect((await panggil("GET", "/aksi", { token: "token-1" })).status).toBe(404);
+  });
+  it("GET /profil → 200 ProfilGame", async () => {
+    const { panggil } = siapkan();
+    const r = await panggil("GET", "/profil", { token: "token-1" });
+    expect(r.status).toBe(200);
+    expect((await r.json()).gelar.id).toBe("cantrik");
+  });
+  it("GET /profil: tanggal dari klien diabaikan, server pakai jamnya sendiri", async () => {
+    const { g, panggil } = siapkan();
+    const tanggal: string[] = [];
+    const asli = g.milikGame;
+    g.milikGame = (s, t) => { tanggal.push(t); return asli(s, t); };
+    expect((await panggil("GET", "/profil?tanggal=2000-01-01", { token: "token-1" })).status).toBe(200);
+    expect(tanggal).toEqual(["2026-11-29"]);
+  });
+  it("aksi dengan dompet kosong → 400 material-kurang", async () => {
+    const { panggil } = siapkan();
+    const r = await panggil("POST", "/aksi", { token: "token-1", body: bangun });
+    expect(r.status).toBe(400);
+    expect(await r.json()).toEqual({ galat: "material-kurang" });
+  });
+  it("aksi berhasil → 200 {profil}; diulang → sudah-dibangun", async () => {
+    const { g, panggil } = siapkan();
+    g.isiDompet("siswa-1", { xp: 100, bintang: 100, bata: 100, kayu: 100, emas: 100, rempah: 100, songket: 100 });
+    const r = await panggil("POST", "/aksi", { token: "token-1", body: bangun });
+    expect(r.status).toBe(200);
+    const j = await r.json();
+    expect(Object.keys(j)).toEqual(["profil"]);
+    expect(j.profil.bangunan).toEqual([{ id: "lumbung", level: 1, petak: 0 }]);
+    const lagi = await panggil("POST", "/aksi", { token: "token-1", body: bangun });
+    expect(await lagi.json()).toEqual({ galat: "sudah-dibangun" });
+  });
+  it("body bukan aksi → 400 aksi-tidak-sah; JSON rusak → 400 json-rusak", async () => {
+    const { panggil } = siapkan();
+    const a = await panggil("POST", "/aksi", { token: "token-1", body: { apa: 1 } });
+    expect(a.status).toBe(400);
+    expect(await a.json()).toEqual({ galat: "aksi-tidak-sah" });
+    const b = await panggil("POST", "/aksi", { token: "token-1", mentah: "{rusak" });
+    expect(await b.json()).toEqual({ galat: "json-rusak" });
+  });
+  it("aksi oleh non-siswa → 400 bukan-siswa", async () => {
+    const { panggil } = siapkan(null);
+    const r = await panggil("POST", "/aksi", { token: "token-1", body: bangun });
+    expect(r.status).toBe(400);
+    expect(await r.json()).toEqual({ galat: "bukan-siswa" });
+  });
+});
+
+describe("gudangSupabase: game", () => {
+  type Balas = { data: unknown; error: { message: string } | null };
+  function klienTabel(tabel: Record<string, unknown>, rpcBalas: Balas = { data: "ok", error: null }, galatDb: string | null = null) {
+    const log: { tabel: string; rantai: [string, unknown[]][] }[] = [];
+    const rpcLog: [string, unknown][] = [];
+    const klien = {
+      from(nama: string) {
+        const p = { tabel: nama, rantai: [] as [string, unknown[]][] };
+        log.push(p);
+        const balas: Balas = galatDb ? { data: null, error: { message: galatDb } } : { data: tabel[nama] ?? null, error: null };
+        const q: unknown = new Proxy({}, {
+          get(_t, m: string) {
+            if (m === "then") return (res: (v: unknown) => unknown) => Promise.resolve(balas).then(res);
+            return (...a: unknown[]) => { p.rantai.push([m, a]); return q; };
+          },
+        });
+        return q;
+      },
+      rpc(nama: string, args: unknown) { rpcLog.push([nama, args]); return Promise.resolve(rpcBalas); },
+    } as unknown as KlienDb;
+    return { g: buatGudangSupabase(klien), log, rpcLog };
+  }
+  const perubahan = { biaya: { bata: 2 }, tambah: {}, bangunan: { id: "lumbung", level: 1, petak: 0 } };
+
+  it("terapkanAksi memanggil rpc terapkan_aksi dengan {p: {siswaId, perubahan}}", async () => {
+    const { g, rpcLog } = klienTabel({});
+    expect(await g.terapkanAksi("u1", perubahan)).toBe("ok");
+    expect(rpcLog).toEqual([["terapkan_aksi", { p: { siswaId: "u1", perubahan } }]]);
+  });
+  it("terapkanAksi meneruskan 4 hasil sah; lainnya & galat DB dilempar", async () => {
+    for (const h of ["ok", "kurang", "sudah", "petak-terisi"])
+      expect(await klienTabel({}, { data: h, error: null }).g.terapkanAksi("u1", perubahan)).toBe(h);
+    for (const h of ["aneh", "sudah-dijawab", null])
+      await expect(klienTabel({}, { data: h, error: null }).g.terapkanAksi("u1", perubahan)).rejects.toThrow(/terapkanAksi/);
+    await expect(klienTabel({}, { data: null, error: { message: "boom" } }).g.terapkanAksi("u1", perubahan)).rejects.toThrow(/boom/);
+  });
+  it("statusSemua: baris status_simpul → peta simpul → status, milik siswa itu", async () => {
+    const { g, log } = klienTabel({ status_simpul: [{ simpul: "J07-01", status: "kuasai" }, { simpul: "J07-02", status: "rapuh" }] });
+    expect(await g.statusSemua("u1")).toEqual({ "J07-01": "kuasai", "J07-02": "rapuh" });
+    expect(log[0].rantai).toEqual([["select", ["simpul, status"]], ["eq", ["siswa_id", "u1"]]]);
+  });
+  it("jawabanBenar: hanya status benar, 5000 terbaru, dikembalikan urut lama → baru", async () => {
+    const { g, log } = klienTabel({ jawaban: [
+      { simpul: "J07-02", templat_id: "b", mode: "langkah", dibuat: "2026-11-29T04:00:00+00:00" },
+      { simpul: "J07-01", templat_id: "a", mode: "latihan", dibuat: "2026-11-29T03:00:00+00:00" },
+    ] });
+    expect(await g.jawabanBenar("u1")).toEqual([
+      { simpul: "J07-01", templatId: "a", mode: "latihan", dibuat: "2026-11-29T03:00:00.000Z" },
+      { simpul: "J07-02", templatId: "b", mode: "langkah", dibuat: "2026-11-29T04:00:00.000Z" },
+    ]);
+    expect(log[0].rantai).toEqual([
+      ["select", ["simpul, templat_id, mode, dibuat"]], ["eq", ["siswa_id", "u1"]], ["eq", ["status", "benar"]],
+      ["order", ["dibuat", { ascending: false }]], ["limit", [5000]],
+    ]);
+  });
+  it("milikGame: 4 tabel, titah disaring tanggal", async () => {
+    const { g, log } = klienTabel({
+      bangunan_milik: [{ bangunan: "lumbung", level: 2, petak: 4 }],
+      avatar: { pakaian: "p1", bingkai: null },
+      titah_klaim: [{ titah: "t1" }],
+      event_klaim: [{ event: "kartini", tingkat: 0 }],
+    });
+    expect(await g.milikGame("u1", "2026-11-29")).toEqual({
+      bangunan: [{ id: "lumbung", level: 2, petak: 4 }], avatar: { pakaian: "p1", bingkai: null },
+      titahDiklaim: ["t1"], eventDiklaim: [{ event: "kartini", tingkat: 0 }],
+    });
+    for (const q of log) expect(q.rantai).toContainEqual(["eq", ["siswa_id", "u1"]]);
+    expect(log.find((q) => q.tabel === "titah_klaim")!.rantai).toContainEqual(["eq", ["tanggal", "2026-11-29"]]);
+  });
+  it("milikGame siswa baru → kosong; galat DB dilempar", async () => {
+    expect(await klienTabel({}).g.milikGame("u1", "2026-11-29")).toEqual({
+      bangunan: [], avatar: { pakaian: null, bingkai: null }, titahDiklaim: [], eventDiklaim: [],
+    });
+    const rusak = klienTabel({}, undefined, "boom").g;
+    await expect(rusak.milikGame("u1", "2026-11-29")).rejects.toThrow(/boom/);
+    await expect(rusak.statusSemua("u1")).rejects.toThrow(/boom/);
+    await expect(rusak.jawabanBenar("u1")).rejects.toThrow(/boom/);
+  });
+});

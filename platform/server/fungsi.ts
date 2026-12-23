@@ -50,7 +50,8 @@ export async function tangani(req: Request, deps: DepsFungsi): Promise<Response>
   // Dipanggil sebagai /udcation/<rute> (atau /functions/v1/udcation/<rute> di belakang gerbang).
   const rute = url.pathname.replace(/^.*?\/udcation(?=\/|$)/, "").replace(/\/+$/, "");
   const ada = (m: string, r: string) => req.method === m && rute === r;
-  if (!ada("GET", "/dompet") && !ada("POST", "/soal") && !ada("POST", "/jawab") && !ada("POST", "/diagnostik"))
+  if (!ada("GET", "/dompet") && !ada("GET", "/profil") && !ada("POST", "/soal") && !ada("POST", "/jawab")
+    && !ada("POST", "/diagnostik") && !ada("POST", "/aksi"))
     return galat(req, 404, "rute-tak-dikenal");
 
   const auth = req.headers.get("authorization") ?? "";
@@ -65,8 +66,11 @@ export async function tangani(req: Request, deps: DepsFungsi): Promise<Response>
     const hasil = (x: unknown) => (x && typeof x === "object" && "galat" in x ? galat(req, 400, String((x as { galat: unknown }).galat)) : json(req, 200, x));
 
     if (ada("GET", "/dompet")) return json(req, 200, await deps.gudang.dompet(pengguna.id));
+    // Tanggal selalu dari jam server; tidak ada masukan klien yang diteruskan.
+    if (ada("GET", "/profil")) return json(req, 200, await inti.profil(siswa));
 
     const b = await bacaBody(req);
+    if (rute === "/aksi") return hasil(await inti.aksi(siswa, b));
     if (rute === "/soal") {
       const mode = b.mode === "latihan" || b.mode === "langkah" ? b.mode : tolak("mode-tidak-valid");
       return hasil(await inti.soalBaru(siswa, teksWajib(b.simpul, "simpul"), mode));
