@@ -48,6 +48,8 @@ type Konteks = {
   profilLatar: (() => Promise<ProfilGame>) | null;
   dompet: Dompet | null;
   aturDompet(d: Dompet): void;
+  /** Khusus build pratinjau: masuk sebagai guru demo (pengganti `?peran=guru`). */
+  masukGuruDemo?: () => void;
 };
 const K = createContext<Konteks | null>(null);
 export const useApp = () => { const k = useContext(K); if (!k) throw new Error("di luar penyedia"); return k; };
@@ -125,7 +127,10 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
     </div>
   );
 
-  const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, profilLatar, contohPola, dompet, aturDompet: setDompet };
+  const masukGuruDemo = import.meta.env.VITE_DEMO_PAKSA === "1" && "_masukSebagai" in data
+    ? () => (data as Data & { _masukSebagai(p: Omit<Pengguna, "peran">): void })._masukSebagai({ id: "demo-guru", nama: "Guru Demo", email: "guru-demo@udcation.id" })
+    : undefined;
+  const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, profilLatar, contohPola, dompet, aturDompet: setDompet, masukGuruDemo };
   return (
     <K.Provider value={nilai}>
       <SinyalK.Provider value={{ putus: nPutus > 0, menyerah: nMenyerah > 0, cobaLagi: kendali.cobaLagi, tinggalkan: kendali.tinggalkan }}>
