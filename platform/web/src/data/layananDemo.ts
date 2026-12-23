@@ -1,6 +1,7 @@
 // Layanan mode demo (/?demo=1): logika server yang sama (buatInti) berjalan di browser atas gudangMemori.
 // Dimuat hanya lewat import() dinamis supaya templat & kunci tidak masuk chunk utama produksi.
 import { buatInti, type Galat } from "../../../server/inti";
+import type { GalatAksi } from "../../../server/aksi";
 import type { GudangMemori } from "../../../server/gudangMemori";
 import { contohPolaSoal, kunciSoal } from "../penilai";
 import { GalatLayanan } from "../sinyal";
@@ -17,9 +18,10 @@ export function layananDemo(gudang: GudangMemori, siapa: () => Promise<{ id: str
     terakhir = s.id;
     return s;
   }
-  function hasil<T extends object>(x: T): Exclude<T, Galat> {
-    if ("galat" in x) throw new GalatLayanan(400, (x as Galat).galat);
-    return x as Exclude<T, Galat>;
+  // Galat inti / aksi → 400 {galat} seperti server.
+  function hasil<T extends object>(x: T): Exclude<T, { galat: string }> {
+    if ("galat" in x) throw new GalatLayanan(400, (x as Galat | { galat: GalatAksi }).galat);
+    return x as Exclude<T, { galat: string }>;
   }
 
   const l: LayananDemo = {
@@ -27,6 +29,8 @@ export function layananDemo(gudang: GudangMemori, siapa: () => Promise<{ id: str
     async jawab(soalId, isi, detik) { return hasil(await inti.jawab(await siswa(), soalId, isi, detik)); },
     async diagnostikMulai(jalur) { return hasil(await inti.diagnostikMulai(await siswa(), jalur)); },
     async dompet() { return gudang.dompet((await siswa()).id); },
+    async profil() { return inti.profil(await siswa()); },
+    async aksi(a) { return hasil(await inti.aksi(await siswa(), a)).profil; },
     async contohPola(soalId) {
       const s = await gudang.ambilSoal(soalId);
       return s ? contohPolaSoal(s.templatId, s.seed) : null;

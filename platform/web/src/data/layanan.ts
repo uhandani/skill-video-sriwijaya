@@ -1,14 +1,20 @@
 // Pintu ke server game: soal, penilaian, hadiah. Kunci jawaban tidak pernah sampai ke HP.
 import type { HasilJawab, SoalTampil } from "../../../server/inti";
 import type { Dompet } from "../../../server/gudang";
+import type { Aksi, GalatAksi } from "../../../server/aksi";
+import type { ProfilGame } from "../../../server/profilGame";
 
-export type { Dompet, HasilJawab, SoalTampil };
+export type { Aksi, Dompet, GalatAksi, HasilJawab, ProfilGame, SoalTampil };
 
 export interface Layanan {
   soalBaru(simpul: string, mode: "latihan" | "langkah"): Promise<SoalTampil>;
   jawab(soalId: string, isi: { teks?: string; langkah?: string[] }, detik: number): Promise<HasilJawab>;
   diagnostikMulai(jalur: string): Promise<SoalTampil & { nomor: number }>;
   dompet(): Promise<Dompet>;
+  /** Keadaan game siswa (gelar, kerajaan, Titah, …), diturunkan server. */
+  profil(): Promise<ProfilGame>;
+  /** Aksi game (bangun, pakai, klaim, …); galat 400 dilempar sebagai GalatLayanan berkode `galat`. Hasil: profil baru. */
+  aksi(a: Aksi): Promise<ProfilGame>;
 }
 
 /** Tambahan khusus mode demo (server palsu di browser). */

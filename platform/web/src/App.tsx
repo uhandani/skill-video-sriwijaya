@@ -6,6 +6,7 @@ import Beranda from "./siswa/Beranda";
 import Diagnostik from "./siswa/Diagnostik";
 import Hasil from "./siswa/Hasil";
 import Latihan from "./siswa/Latihan";
+import Peta from "./siswa/Peta";
 import KelasSaya from "./guru/KelasSaya";
 import Dasbor from "./guru/Dasbor";
 import PenjagaSinyal from "./PenjagaSinyal";
@@ -43,6 +44,7 @@ function Rute() {
       <Route path="/tes/:jalur" element={<Diagnostik />} />
       <Route path="/hasil/:jalur" element={<Hasil />} />
       <Route path="/latihan/:simpul" element={<Latihan />} />
+      <Route path="/peta" element={<Peta />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

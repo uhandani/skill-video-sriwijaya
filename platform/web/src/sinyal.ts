@@ -103,7 +103,20 @@ export function layananBersinyal(l: Layanan, saatPutus: (putus: boolean) => void
     jawab: (soalId, isi, detik) => jaga(() => l.jawab(soalId, isi, detik)),
     diagnostikMulai: (jalur) => jaga(() => l.diagnostikMulai(jalur)),
     dompet: () => jaga(() => l.dompet()),
+    profil: () => jaga(() => l.profil()),
+    aksi: (a) => jaga(() => l.aksi(a)),
   };
+}
+
+/**
+ * Satu percobaan tanpa lapisan "Menunggu sinyal" dan tanpa ulang (untuk data latar, mis. profil game di lobby):
+ * gagal jaringan / > batasMs / kait uji putus → ditolak; layar menampilkan tombol "Coba lagi" sendiri.
+ */
+export function sekaliCoba<T>(f: () => Promise<T>, batasMs = BATAS_MS): Promise<T> {
+  if (putusUji()) return Promise.reject(new Error("putus (uji)"));
+  let t: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([f(), new Promise<never>((_, tolak) => { t = setTimeout(() => tolak(new Error("batas waktu")), batasMs); })])
+    .finally(() => clearTimeout(t));
 }
 
 /** Kirim jawaban; bila server bilang "terlalu-cepat" (jeda < 2 dtk), tunggu sebentar lalu kirim ulang soalId yang sama. */

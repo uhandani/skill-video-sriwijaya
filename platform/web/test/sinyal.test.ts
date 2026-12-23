@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BATAS_KELUAR_MS, GalatDitinggalkan, GalatLayanan, buatKendali, denganSinyal, layananBersinyal } from "../src/sinyal";
+import { BATAS_KELUAR_MS, GalatDitinggalkan, GalatLayanan, buatKendali, denganSinyal, layananBersinyal, sekaliCoba } from "../src/sinyal";
 import { layananServer } from "../src/data/layananServer";
-import type { Layanan } from "../src/data/layanan";
+import type { Layanan, ProfilGame } from "../src/data/layanan";
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => { vi.useRealTimers(); delete (globalThis as { __udcationPutus?: boolean }).__udcationPutus; });
@@ -81,6 +81,8 @@ describe("layananBersinyal", () => {
     jawab: vi.fn(async () => { throw new Error("tak dipakai"); }),
     diagnostikMulai: vi.fn(async () => ({ soalId: "d1", teks: "?", simpul: "J07-01", nomor: 1 })),
     dompet: vi.fn(async () => ({ xp: 5, bintang: 1, bata: 3, kayu: 0, emas: 0, rempah: 0, songket: 0, apiObor: 1, terakhirBelajar: null })),
+    profil: vi.fn(async () => ({ kemakmuran: 7 }) as unknown as ProfilGame),
+    aksi: vi.fn(async () => ({ kemakmuran: 8 }) as unknown as ProfilGame),
   });
 
   it("window.__udcationPutus = true → perilaku putus sampai dimatikan", async () => {
@@ -101,6 +103,14 @@ describe("layananBersinyal", () => {
     const l = dasar();
     await expect(layananBersinyal(l, () => {}).soalBaru("J07-02", "latihan")).resolves.toMatchObject({ simpul: "J07-02" });
     expect(l.soalBaru).toHaveBeenCalledWith("J07-02", "latihan");
+  });
+
+  it("profil & aksi lewat penjaga, argumen aksi diteruskan", async () => {
+    const l = dasar();
+    const j = layananBersinyal(l, () => {});
+    await expect(j.profil()).resolves.toMatchObject({ kemakmuran: 7 });
+    await expect(j.aksi({ jenis: "klaim-titah", titah: "benar-5" })).resolves.toMatchObject({ kemakmuran: 8 });
+    expect(l.aksi).toHaveBeenCalledWith({ jenis: "klaim-titah", titah: "benar-5" });
   });
 });
 
@@ -182,5 +192,54 @@ describe("layananServer di balik penjaga sinyal", () => {
     await expect(p).resolves.toEqual({ xp: 1 });
     expect(ambil).toHaveBeenCalledTimes(2);
     expect(putus).toEqual([true, false]);
+  });
+
+  it("profil: GET /profil", async () => {
+    const { ambil, l } = server(Response.json({ kemakmuran: 3 }));
+    await expect(l.profil()).resolves.toEqual({ kemakmuran: 3 });
+    expect(ambil).toHaveBeenCalledWith("https://x.test/functions/v1/udcation/profil", expect.objectContaining({ method: "GET" }));
+  });
+
+  it("aksi: POST /aksi dengan body aksi, hasil = profil baru", async () => {
+    const { ambil, l } = server(Response.json({ profil: { kemakmuran: 9 } }));
+    await expect(l.aksi({ jenis: "klaim-titah", titah: "benar-5" })).resolves.toEqual({ kemakmuran: 9 });
+    const [u, init] = (ambil.mock.calls[0] as unknown as [string, RequestInit]);
+    expect(u).toBe("https://x.test/functions/v1/udcation/aksi");
+    expect(init.method).toBe("POST");
+    expect(JSON.parse(init.body as string)).toEqual({ jenis: "klaim-titah", titah: "benar-5" });
+  });
+
+  it("aksi: 400 {galat} → GalatLayanan berkode galat, tidak diulang", async () => {
+    const { ambil, l } = server(Response.json({ galat: "sudah" }, { status: 400 }));
+    const saat = vi.fn();
+    await expect(denganSinyal(() => l.aksi({ jenis: "klaim-titah", titah: "benar-5" }), saat))
+      .rejects.toMatchObject({ name: "GalatLayanan", status: 400, galat: "sudah" });
+    expect(ambil).toHaveBeenCalledTimes(1);
+    expect(saat).not.toHaveBeenCalled();
+  });
+});
+
+describe("sekaliCoba (data latar tanpa lapisan sinyal)", () => {
+  it("berhasil → hasil; satu panggilan", async () => {
+    const f = vi.fn(async () => 7);
+    await expect(sekaliCoba(f)).resolves.toBe(7);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  it("gagal → ditolak tanpa diulang", async () => {
+    const f = vi.fn(async () => { throw new Error("jaringan"); });
+    await expect(sekaliCoba(f)).rejects.toThrow("jaringan");
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  it("lewat batas waktu → ditolak", async () => {
+    const p = sekaliCoba(() => new Promise<number>(() => {}), 1000);
+    const cek = expect(p).rejects.toThrow("batas waktu");
+    await vi.advanceTimersByTimeAsync(1000);
+    await cek;
+  });
+  it("kait uji putus → ditolak tanpa memanggil", async () => {
+    const f = vi.fn(async () => 1);
+    (globalThis as { __udcationPutus?: boolean }).__udcationPutus = true;
+    try { await expect(sekaliCoba(f)).rejects.toThrow(); } finally { (globalThis as { __udcationPutus?: boolean }).__udcationPutus = false; }
+    expect(f).not.toHaveBeenCalled();
   });
 });

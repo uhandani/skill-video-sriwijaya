@@ -9,6 +9,7 @@ import { GalatDitinggalkan, GalatLayanan, jawabSabar } from "../sinyal";
 import type { HasilJawab, SoalTampil } from "../data/layanan";
 import IsianJawaban from "./IsianJawaban";
 import KartuModul from "./KartuModul";
+import HadiahChip from "./HadiahChip";
 
 type Catatan = { benar: boolean };
 
@@ -95,7 +96,7 @@ function Latihan() {
         <section className="kartu umpan baik">
           <h2>Lancar!</h2>
           <p>Kamu sudah menguasai <b>{info.nama}</b>. Satu anak tangga terisi.</p>
-          {hasil && hasil.hadiah.xp > 0 && <p>+{hasil.hadiah.xp} XP</p>}
+          {hasil && <HadiahChip hadiah={hasil.hadiah} kepingKerajaan={hasil.kepingKerajaan} />}
         </section>
         <LanjutSimpul jalur={info.jalur} statusTambahan={status} />
       </main>
@@ -147,7 +148,8 @@ function Umpan({ hasil, tunjuk, setTunjuk, soalBaru, ulangi }: {
 }) {
   if (hasil.status === "benar") return (
     <div className="umpan baik">
-      <p><b>Benar!</b>{hasil.hadiah.xp > 0 && <span data-testid="hadiah"> +{hasil.hadiah.xp} XP</span>}</p>
+      <p><b>Benar!</b></p>
+      <HadiahChip hadiah={hasil.hadiah} kepingKerajaan={hasil.kepingKerajaan} />
       <button className="tombol penuh" onClick={soalBaru}>Soal berikutnya</button>
     </div>
   );

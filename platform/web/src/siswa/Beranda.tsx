@@ -5,9 +5,11 @@ import { JALUR_UJI, PETA, simpulJalur } from "../konten";
 import { simpulLatihanBerikut } from "../latihan";
 import type { Status } from "../data/tipe";
 import Titik from "./Titik";
+import LobbyGame from "./LobbyGame";
 
 export const NAMA_JALUR: Record<string, string> = { J07: "Pecahan", J12: "Persamaan linear", J13: "Ubah rumus fisika" };
 
+/** Lobby: avatar, gelar, sumber daya, Titah Raja, menu game, lalu daftar jalur & Tes Pondasi. */
 export default function Beranda() {
   const { data, pengguna, kelas } = useApp();
   const [status, setStatus] = useState<Record<string, Status> | null>(null);
@@ -17,6 +19,8 @@ export default function Beranda() {
     <main>
       <h2>Hai, {pengguna?.nama.split(" ")[0]}</h2>
       <p className="redup">{kelas?.nama} · Isi ulang pondasimu, satu anak tangga demi satu.</p>
+      <LobbyGame />
+      <h3>Jalur belajar</h3>
       {JALUR_UJI.map((j) => {
         const ss = simpulJalur(j);
         const sudahTes = ss.some((s) => status[s.id]);

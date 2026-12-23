@@ -1,6 +1,6 @@
 // Layanan produksi: memanggil Edge Function `udcation` di Supabase.
 import { GalatLayanan } from "../sinyal";
-import type { Layanan } from "./layanan";
+import type { Layanan, ProfilGame } from "./layanan";
 
 /**
  * `url` = VITE_SUPABASE_URL, `kunci` = kunci anon/publishable (header `apikey`), `token` = access token sesi pengguna.
@@ -32,5 +32,7 @@ export function layananServer(url: string, kunci: string, token: () => Promise<s
     jawab: (soalId, isi, detik) => panggil("POST", "/jawab", { soalId, ...isi, detik }),
     diagnostikMulai: (jalur) => panggil("POST", "/diagnostik", { jalur }),
     dompet: () => panggil("GET", "/dompet"),
+    profil: () => panggil("GET", "/profil"),
+    aksi: async (a) => (await panggil<{ profil: ProfilGame }>("POST", "/aksi", a)).profil,
   };
 }

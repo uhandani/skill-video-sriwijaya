@@ -3,9 +3,9 @@ import { gudangMemori, type GudangMemori } from "../../server/gudangMemori";
 import { dataMemori } from "./data/memori";
 import { dataSupabase } from "./data/supabase";
 import { layananServer } from "./data/layananServer";
-import type { Dompet, Layanan, LayananDemo } from "./data/layanan";
+import type { Dompet, Layanan, LayananDemo, ProfilGame } from "./data/layanan";
 import type { Data, Kelas, Pengguna } from "./data/tipe";
-import { buatKendali, layananBersinyal } from "./sinyal";
+import { buatKendali, layananBersinyal, sekaliCoba } from "./sinyal";
 
 export const DEMO_KODE = "KAWUNG7";
 
@@ -42,6 +42,8 @@ type Konteks = {
   layanan: Layanan | null;
   /** Khusus demo: contoh jawaban pola salah untuk soal ini. */
   contohPola?: (soalId: string) => Promise<string | null>;
+  /** Profil game, satu percobaan tanpa lapisan sinyal (data latar lobby/peta); null selama layanan dimuat. */
+  profilLatar: (() => Promise<ProfilGame>) | null;
   dompet: Dompet | null;
   aturDompet(d: Dompet): void;
 };
@@ -94,6 +96,7 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
     () => (mentah ? layananBersinyal(mentah, saatPutus, { saatMenyerah, kendali }) : null),
     [mentah, saatPutus, saatMenyerah, kendali],
   );
+  const profilLatar = useMemo(() => (mentah ? () => sekaliCoba(() => mentah.profil()) : null), [mentah]);
   const contohPola = useMemo(() => (mentah && "contohPola" in mentah ? (id: string) => mentah.contohPola(id) : undefined), [mentah]);
 
   const muatUlang = useCallback(async () => {
@@ -120,7 +123,7 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
     </div>
   );
 
-  const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, contohPola, dompet, aturDompet: setDompet };
+  const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, profilLatar, contohPola, dompet, aturDompet: setDompet };
   return (
     <K.Provider value={nilai}>
       <SinyalK.Provider value={{ putus: nPutus > 0, menyerah: nMenyerah > 0, cobaLagi: kendali.cobaLagi, tinggalkan: kendali.tinggalkan }}>
