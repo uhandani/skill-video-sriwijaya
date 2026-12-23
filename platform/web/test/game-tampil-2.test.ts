@@ -45,6 +45,10 @@ describe("tampilan game — layar Task 7", () => {
     expect(statusEvent({ ...e, aktif: true }, "2027-04-20")).toBe("aktif");
     expect(statusEvent({ ...e, aktif: false }, "2026-12-23")).toBe("belum");
     expect(statusEvent({ ...e, aktif: false }, "2027-05-01")).toBe("selesai");
+    // Tanggal ponsel di dalam rentang/hari terakhir tapi server bilang tidak aktif → netral, bukan "selesai".
+    expect(statusEvent({ ...e, aktif: false }, "2027-04-20")).toBe("belum");
+    expect(statusEvent({ ...e, aktif: false }, "2027-04-28")).toBe("belum");
+    expect(statusEvent({ ...e, aktif: false }, "2027-04-29")).toBe("selesai");
   });
 
   it("teks hadiah", () => {

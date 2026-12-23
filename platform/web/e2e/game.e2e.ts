@@ -184,6 +184,10 @@ it("avatar, tokoh, museum, event kartini", async () => {
   await keLayar(p, /Museum/, /Museum/);
   await expect(p.getByTestId("peninggalan").count()).resolves.toBe(12);
   await expect(p.getByTestId("ensiklopedia").innerText()).resolves.toContain("0/12");
+  const yupa = p.locator('[data-testid="peninggalan"][data-id="prasasti-yupa"]');
+  await expect(yupa.innerText()).resolves.toContain("Peninggalan misteri"); // nama asli disembunyikan sampai utuh
+  await expect(yupa.innerText()).resolves.not.toMatch(/Yupa/);
+  await expect(yupa.getByRole("progressbar").getAttribute("aria-label")).resolves.not.toMatch(/Yupa/);
   await keBeranda(p);
 
   // Event: Hari Kartini, jadwal 14–28 April, di luar tanggal → klaim nonaktif

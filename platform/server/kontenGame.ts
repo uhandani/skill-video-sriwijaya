@@ -167,6 +167,7 @@ export function validasiKonten(k: Konten): string[] {
 
   for (const b of k.bangunan) {
     if (b.level.length === 0) galat.push(`Bangunan ${b.id}: tanpa level`);
+    if (b.level.length > 3) galat.push(`Bangunan ${b.id}: level maksimal 3 (batas database)`);
     b.level.forEach((l, i) => {
       const asal = `Bangunan ${b.id} level ${i + 1}`;
       if (Object.keys(l.biaya).length === 0) galat.push(`${asal}: biaya kosong`);

@@ -98,5 +98,6 @@ export function teksJadwal(mulai: string, selesai: string): string {
 /** Status event untuk layar; `hariIni` = tanggal WIB "YYYY-MM-DD". */
 export function statusEvent(e: { mulai: string; selesai: string; aktif: boolean }, hariIni: string): "aktif" | "belum" | "selesai" {
   if (e.aktif) return "aktif";
-  return hariIni < e.mulai ? "belum" : "selesai";
+  // Hanya "selesai" bila jelas lewat; tanggal ponsel di dalam rentang tapi server bilang tidak aktif → netral "belum".
+  return hariIni > e.selesai ? "selesai" : "belum";
 }

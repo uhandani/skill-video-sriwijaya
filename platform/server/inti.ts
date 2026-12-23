@@ -14,7 +14,7 @@ import { bacaAksi, rencanaAksi, type GalatAksi } from "./aksi";
 import type { Dompet, Gudang, ModeSoal, SoalAktif, SumberStatus } from "./gudang";
 import { apiObor, hitungHadiah, type Hadiah, type Material } from "./hadiah";
 import { kerajaanJalur } from "./kontenGame";
-import { susunProfil, TINGKAT_KEPING, type ProfilGame } from "./profilGame";
+import { kepingDari, susunProfil, TINGKAT_KEPING, type ProfilGame } from "./profilGame";
 import { persamaanSoal, sudahLancar, type CatatanLatihan } from "./latihan";
 import { tanggalWIB } from "./tanggal";
 import { templatTingkat } from "./templatTingkat";
@@ -194,7 +194,14 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
 
     const tingkat = templatTingkat(s.templatId);
     const hadiah = hitungHadiah({ status: n.cek.status, tingkat, jalur: info.jalur, belajarDariSalah, lancarBaru });
-    const kepingKerajaan = benar && tingkat >= TINGKAT_KEPING ? kerajaanJalur(info.jalur)?.id ?? null : null;
+    // Keping hanya bila peninggalan kerajaan itu belum penuh (kelebihan dibuang profilGame, jadi jangan dijanjikan).
+    const kerajaanKeping = benar && tingkat >= TINGKAT_KEPING ? kerajaanJalur(info.jalur) : null;
+    let kepingKerajaan: string | null = null;
+    if (kerajaanKeping) {
+      const perlu = kerajaanKeping.peninggalan.reduce((n, p) => n + p.keping, 0);
+      const sudah = kepingDari(await g.jawabanBenar(siswa.id))[kerajaanKeping.id] ?? 0;
+      if (sudah < perlu) kepingKerajaan = kerajaanKeping.id;
+    }
     const hasil: HasilJawab = {
       ...dasar, hadiah, dompet: tambahDompet(dompetLama, hadiah, tanggalWIB(kini)), lancar, remedi, berikut, ringkasan: ringkas, kepingKerajaan,
     };

@@ -17,10 +17,10 @@ export default function Museum() {
               {profil.peninggalan.filter((p) => p.kerajaan === k.id).map((p) => (
                 <div key={p.id} className={`peninggalan${p.utuh ? " utuh" : ""}`} data-testid="peninggalan" data-id={p.id}>
                   <div className="pilihan-baris">
-                    <span><b aria-hidden="true">{p.utuh ? "🏺" : "🧩"}</b> {p.utuh ? p.nama : `${p.nama} (misteri)`}</span>
+                    <span><b aria-hidden="true">{p.utuh ? "🏺" : "🧩"}</b> {p.utuh ? p.nama : "Peninggalan misteri"}</span>
                     <span className="redup" data-testid="keping">{p.keping}/{p.perlu}</span>
                   </div>
-                  <div className="bilah" role="progressbar" aria-valuenow={p.keping} aria-valuemax={p.perlu} aria-label={`Kepingan ${p.nama}`}>
+                  <div className="bilah" role="progressbar" aria-valuenow={p.keping} aria-valuemax={p.perlu} aria-label={`Kepingan ${p.utuh ? p.nama : "peninggalan misteri"}`}>
                     <span style={{ width: `${Math.round((p.keping / p.perlu) * 100)}%` }} />
                   </div>
                   {p.utuh && (

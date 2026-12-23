@@ -109,6 +109,7 @@ describe("validator menolak isi rusak", () => {
     ["nama kosong", (s) => { s.gelar[1].nama = " "; }, "gelar jajar: nama"],
     ["teks hilang", (s) => { delete (s.titah[0] as Partial<{ teks: string }>).teks; }, "titah benar-5: teks"],
     ["ikon kosong", (s) => { s.bingkai[0].ikon = ""; }, "bingkai bingkai-kayu: ikon"],
+    ["level lebih dari 3", (s) => { s.bangunan[0].level.push(s.bangunan[0].level[0]); }, "Bangunan lumbung: level maksimal 3"],
   ];
   it.each(kasus)("%s", (_nama, rusak, disebut) => {
     const s = salinan();

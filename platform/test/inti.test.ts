@@ -4,6 +4,7 @@ import { keTeks } from "../src/pecahan";
 import { buatSoal, type Jawaban, type Soal } from "../src/templat";
 import { buatInti, type Galat, type HasilJawab } from "../server/inti";
 import { gudangMemori } from "../server/gudangMemori";
+import { kerajaanJalur } from "../server/kontenGame";
 import { persamaanSoal } from "../server/latihan";
 import { titahHari, type ProfilGame } from "../server/profilGame";
 
@@ -368,6 +369,24 @@ describe("keping & aksi game", () => {
     const salah = soalOk(await t.inti.soalBaru(SISWA, "J07-07", "latihan"));
     t.maju(3000);
     expect(hasil(await t.inti.jawab(SISWA, salah.soalId, { teks: "999999" }, 3)).kepingKerajaan).toBeNull();
+  });
+
+  it("keping kerajaan sudah penuh → jawaban benar berikutnya kepingKerajaan null", async () => {
+    const t = siapkan();
+    const perlu = kerajaanJalur("J07")!.peninggalan.reduce((n, p) => n + p.keping, 0);
+    const jawabA = async (i: number) => {
+      const id = `soal-penuh-${i}`;
+      await t.g.simpanSoal({ id, siswaId: SISWA.id, templatId: "T-J07-07-A", seed: i + 1, simpul: "J07-07", mode: "latihan", sesiId: null, dibuat: AWAL, hasil: null });
+      t.maju(3000);
+      return hasil(await t.inti.jawab(SISWA, id, { teks: await t.kunci(id) }, 3));
+    };
+    for (let i = 0; i < perlu - 1; i++) expect((await jawabA(i)).kepingKerajaan).toBe("sriwijaya");
+    expect((await jawabA(perlu - 1)).kepingKerajaan).toBe("sriwijaya"); // keping terakhir yang dibutuhkan
+    const lebih = await jawabA(perlu);
+    expect(lebih.status).toBe("benar");
+    expect(lebih.kepingKerajaan).toBeNull();
+    const p = await t.inti.profil(SISWA);
+    expect(p.peninggalan.filter((x) => x.kerajaan === "sriwijaya").every((x) => x.utuh)).toBe(true);
   });
 
   it("profil memuat keping dari jawaban benar", async () => {
