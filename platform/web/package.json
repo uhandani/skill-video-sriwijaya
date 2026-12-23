@@ -21,6 +21,8 @@
     "react-router-dom": "^7.6.0"
   },
   "devDependencies": {
+    "@fontsource/jersey-20": "^5.3.1",
+    "@fontsource/silkscreen": "^5.3.1",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",

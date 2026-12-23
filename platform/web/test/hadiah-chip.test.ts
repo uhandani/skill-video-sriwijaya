@@ -10,7 +10,7 @@ describe("HadiahChip", () => {
     const t = teks(renderToStaticMarkup(h(HadiahChip, { hadiah: { xp: 40, bintang: 1, material: { bata: 6 } }, kepingKerajaan: "sriwijaya" })));
     expect(t).toContain("+40 XP");
     expect(t).toContain("+6 bata");
-    expect(t).toContain("🧩 +1 kepingan misteri Sriwijaya");
+    expect(t).toContain("+1 kepingan misteri Sriwijaya");
   });
   it("hasil lama tanpa kepingKerajaan → tanpa chip kepingan", () => {
     const t = teks(renderToStaticMarkup(h(HadiahChip, { hadiah: { xp: 10, bintang: 1, material: { kayu: 3 } } })));

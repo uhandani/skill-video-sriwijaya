@@ -1,4 +1,5 @@
-import { BrowserRouter, Link, MemoryRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Link, MemoryRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { PenyediaApp, useApp } from "./konteks";
 import Masuk from "./siswa/Masuk";
 import GabungKelas from "./siswa/GabungKelas";
@@ -15,16 +16,27 @@ import Event from "./siswa/Event";
 import KelasSaya from "./guru/KelasSaya";
 import Dasbor from "./guru/Dasbor";
 import PenjagaSinyal from "./PenjagaSinyal";
+import LanjutMain from "./siswa/LanjutMain";
+import NavBawah from "./game/NavBawah";
+import { Px } from "./game/Piksel";
+
+/** Pindah layar = mulai dari atas. */
+function KeAtas() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+}
 
 function Kepala() {
   const { pengguna, data, muatUlang, demo, dompet } = useApp();
+  if (!pengguna) return null; // layar masuk punya logo sendiri
   return (
     <header className="kepala">
-      <Link to="/" className="logo">Δ <b>UD</b>cation</Link>
-      <span className="redup">
-        {demo && "Demo · "}
-        {dompet && <span className="dompet" data-testid="dompet">⭐ {dompet.xp} XP · 🧱 {dompet.bata} bata · </span>}
-        {pengguna && <button className="tombol garis" style={{ padding: "4px 12px", fontSize: ".85rem" }} onClick={async () => { await data.keluar(); await muatUlang(); }}>Keluar</button>}
+      <Link to="/" className="logo" aria-label="UDcation"><Px nama="logo" tinggi={26} /><span><b>UD</b>CATION</span></Link>
+      {dompet && <span className="dompet" data-testid="dompet"><b>{dompet.xp} XP</b> · {dompet.bata} bata</span>}
+      <span className="kepala-kanan">
+        {demo && <span className="sk emas">Demo</span>}
+        <button className="tombol garis kecil" onClick={async () => { await data.keluar(); await muatUlang(); }}>Keluar</button>
       </span>
     </header>
   );
@@ -44,10 +56,12 @@ function Rute() {
     );
   if (!kelas) return <GabungKelas />;
   return (
+    <>
     <Routes>
       <Route path="/" element={<Beranda />} />
       <Route path="/tes/:jalur" element={<Diagnostik />} />
       <Route path="/hasil/:jalur" element={<Hasil />} />
+      <Route path="/latihan" element={<LanjutMain />} />
       <Route path="/latihan/:simpul" element={<Latihan />} />
       <Route path="/peta" element={<Peta />} />
       <Route path="/kerajaan" element={<Kerajaanku />} />
@@ -57,6 +71,8 @@ function Rute() {
       <Route path="/event" element={<Event />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    <NavBawah />
+    </>
   );
 }
 
@@ -67,6 +83,7 @@ export default function App() {
   return (
     <Router>
       <PenyediaApp>
+        <KeAtas />
         <Kepala />
         <Rute />
         <PenjagaSinyal />

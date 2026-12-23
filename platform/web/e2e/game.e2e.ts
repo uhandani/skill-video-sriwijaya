@@ -147,10 +147,10 @@ it("kerajaanku: material kurang → material cukup → bangun Lumbung (ketuk gan
 
   const petak = p.locator('[data-testid="petak"][data-petak="0"]');
   await petak.getByText("Lumbung").waitFor();
-  await expect(petak.innerText()).resolves.toContain("🌾");
+  await expect(petak.locator("img").count()).resolves.toBe(1); // gambar bangunan
   expect(await p.getByTestId("kemakmuran").innerText()).toMatch(/\b10\b/);
   await expect(p.getByRole("alert").count()).resolves.toBe(0);
-  await expect(p.getByTestId("dompet").innerText()).resolves.toMatch(/🧱 0 bata/); // terpotong sekali, tidak minus
+  await expect(p.getByTestId("dompet").innerText()).resolves.toMatch(/\b0 bata/); // terpotong sekali, tidak minus
 
   // Bangunan milik → Naikkan (biaya level 2)
   await petak.click();
@@ -167,12 +167,12 @@ it("avatar, tokoh, museum, event kartini", async () => {
   const beskap = p.locator('[data-testid="pakaian"][data-id="beskap"]');
   await beskap.getByRole("button", { name: "Pakai" }).click();
   await beskap.getByText("Dipakai").waitFor();
-  await expect(p.getByTestId("avatar-besar").innerText()).resolves.toContain("🤵");
+  await expect(p.getByTestId("avatar-besar").getAttribute("data-pakaian")).resolves.toBe("beskap");
   const kebaya = p.locator('[data-testid="pakaian"][data-id="kebaya-kartini"]');
   await expect(kebaya.getByRole("button", { name: "Pakai" }).count()).resolves.toBe(0);
-  await expect(kebaya.innerText()).resolves.toMatch(/🔒[\s\S]*Hari Kartini/);
+  await expect(kebaya.innerText()).resolves.toMatch(/Terkunci.*Hari Kartini/);
   await keBeranda(p);
-  await expect(p.getByLabel("Avatar").innerText()).resolves.toContain("🤵");
+  await expect(p.getByLabel("Avatar").getAttribute("data-pakaian")).resolves.toBe("beskap");
 
   // Tokoh: 11 kartu, terkunci dengan syarat
   await keLayar(p, /Tokoh/, /Tokoh/);

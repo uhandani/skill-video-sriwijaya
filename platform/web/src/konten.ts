@@ -4,6 +4,7 @@ import polaJson from "../../konten/pola-salah.json";
 import type { Peta, Simpul } from "../../src/peta";
 
 export const JALUR_UJI = ["J07", "J12", "J13"] as const;
+export const NAMA_JALUR: Record<string, string> = { J07: "Pecahan", J12: "Persamaan linear", J13: "Ubah rumus fisika" };
 export const PETA = petaJson as Peta;
 const POLA = new Map((polaJson as { id: string; nama: string; sebut: string; tunjukkan: string }[]).map((p) => [p.id, p]));
 

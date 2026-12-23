@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useApp } from "../konteks";
-import { JALUR_UJI, infoSimpul, simpulJalur, umpanPola } from "../konten";
+import { JALUR_UJI, NAMA_JALUR, infoSimpul, simpulJalur, umpanPola } from "../konten";
 import { keCsv, polaTerbanyak, takDikenal, waktuPerSimpul } from "../ringkasKelas";
 import type { BarisJawaban, Pengguna, Status } from "../data/tipe";
+import { Judul } from "../game/Piksel";
 import Titik from "../siswa/Titik";
 
 type Isi = { siswa: Pengguna[]; jawaban: BarisJawaban[]; status: { siswaId: string; simpul: string; status: Status }[] };
@@ -29,9 +30,7 @@ export default function Dasbor() {
 
   return (
     <main>
-      <p><Link to="/" className="redup">← Kelas saya</Link></p>
-      <h2>Dasbor kelas</h2>
-      <p className="redup">{isi.siswa.length} siswa · {isi.jawaban.length} jawaban</p>
+      <Judul kecil={`${isi.siswa.length} siswa · ${isi.jawaban.length} jawaban`} label="Kembali ke Kelas saya">Dasbor kelas</Judul>
       <div className="tab" role="tablist">
         {TAB.map((t) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>{t}</button>)}
       </div>
@@ -41,12 +40,12 @@ export default function Dasbor() {
           {!isi.siswa.length && <p>Belum ada siswa. Bagikan kode kelas.</p>}
           {JALUR_UJI.map((j) => (
             <div key={j}>
-              <h3>{j}</h3>
+              <h3>{NAMA_JALUR[j]} <span className="sk">{j}</span></h3>
               <table>
                 <tbody>
                   {isi.siswa.map((s) => (
                     <tr key={s.id}>
-                      <td><button className="tombol garis" style={{ padding: "2px 10px", fontSize: ".85rem" }} onClick={() => setPilih(pilih === s.id ? null : s.id)}>{s.nama}</button></td>
+                      <td><button className="tombol garis kecil" onClick={() => setPilih(pilih === s.id ? null : s.id)}>{s.nama}</button></td>
                       <td>{simpulJalur(j).map((x) => <Titik key={x.id} status={st.get(`${s.id}|${x.id}`)} />)}</td>
                     </tr>
                   ))}
@@ -113,7 +112,7 @@ export default function Dasbor() {
         const url = URL.createObjectURL(new Blob([keCsv(isi.jawaban, isi.siswa)], { type: "text/csv;charset=utf-8" }));
         const a = Object.assign(document.createElement("a"), { href: url, download: `udcation-kelas-${id}.csv` });
         a.click(); URL.revokeObjectURL(url);
-      }}>Unduh CSV</button></p>
+      }}>↓ Unduh CSV</button></p>
     </main>
   );
 }

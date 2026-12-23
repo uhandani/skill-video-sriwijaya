@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import { buatUrutan } from "../urutan";
 import { useNavigate, useParams } from "react-router-dom";
 import { useApp } from "../konteks";
-import { JALUR_UJI } from "../konten";
+import { JALUR_UJI, NAMA_JALUR } from "../konten";
 import { GalatDitinggalkan, GalatLayanan, jawabSabar } from "../sinyal";
 import type { SoalTampil } from "../data/layanan";
+import { Judul, Px } from "../game/Piksel";
 import IsianJawaban from "./IsianJawaban";
-import { NAMA_JALUR } from "./Beranda";
 
 const pesanGalat = (e: unknown) =>
   e instanceof GalatLayanan && e.status === 401 ? "Sesi masuk berakhir. Silakan keluar lalu masuk lagi." : "Maaf, ada gangguan. Coba lagi sebentar lagi.";
@@ -67,11 +67,18 @@ export default function Diagnostik() {
 
   return (
     <main>
-      <h2>Tes {NAMA_JALUR[jalur]}</h2>
-      <p className="redup">Soal {soal.nomor} · Kerjakan sebisamu. Tidak apa-apa salah — tes ini untuk menemukan anak tangga yang perlu diisi ulang.</p>
+      <Judul kecil="Tes Pondasi">Tes {NAMA_JALUR[jalur]}</Judul>
+      <div className="tangga">
+        <i /><i /><i /><i className="bolong" />
+        <Px nama="ki-hajar" className="lompat" />
+        <p className="balon">Kerjakan sebisamu. Tidak apa-apa salah — kita cari anak tangga yang perlu diisi ulang.</p>
+      </div>
       {pesan && <p className="redup" role="status">{pesan}</p>}
-      <section className="kartu">
-        <p className="soal" data-testid="soal">{soal.teks}</p>
+      <section className="papan-soal">
+        <div className="kertas">
+          <p className="sk">Soal {soal.nomor}</p>
+          <p className="soal" data-testid="soal">{soal.teks}</p>
+        </div>
         <IsianJawaban nilai={jawab} ubah={setJawab} kirim={() => void periksa()} nonaktif={sibuk} />
       </section>
     </main>

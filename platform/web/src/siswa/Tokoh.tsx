@@ -1,38 +1,37 @@
 import { konten, type Tokoh as T } from "../../../server/kontenGame";
+import { adaGambar, gambarTokoh } from "../game/gambar";
+import { Judul, Px } from "../game/Piksel";
 import { syaratTokoh, teksSyarat } from "../game/tampil";
 import LayarGame from "./LayarGame";
 
-const IKON: Record<string, string> = { raja: "👑", ratu: "👸", patih: "⚔️", pendidikan: "📚", ilmuwan: "🔭", pahlawan: "🎖️" };
 const NAMA_TINGKAT: Record<T["tingkat"], string> = { perunggu: "Perunggu", perak: "Perak", emas: "Emas", legenda: "Legenda" };
 
 /** Koleksi tokoh: kartu per tokoh, warna bingkai menurut tingkat; terbuka menampilkan fakta & sumber. */
 export default function Tokoh() {
   return (
-    <LayarGame nama="Tokoh" isi={(profil) => {
-      const n = profil.tokoh.filter((t) => t.terbuka).length;
+    <LayarGame nama="Kartu Tokoh" isi={(profil) => {
+      const terbuka = (id: string) => !!profil.tokoh.find((x) => x.id === id)?.terbuka;
+      const daftar = [...konten().tokoh].sort((a, b) => Number(terbuka(b.id)) - Number(terbuka(a.id)));
       return (
         <>
-          <h2>🎴 Koleksi Tokoh</h2>
-          <p className="redup">{n}/{konten().tokoh.length} kartu terbuka. Kuasai kerajaan untuk membuka tokoh penjaganya.</p>
+          <Judul kanan={<span className="sk">{daftar.filter((t) => terbuka(t.id)).length} / {daftar.length}</span>}>Kartu Tokoh</Judul>
+          <p className="redup">Kuasai kerajaan untuk membuka tokoh penjaganya.</p>
           <div className="kartu-tokoh-daftar">
-            {konten().tokoh.map((t) => {
-              const terbuka = !!profil.tokoh.find((x) => x.id === t.id)?.terbuka;
-              const syarat = teksSyarat(syaratTokoh(t));
+            {daftar.map((t) => {
+              const buka = terbuka(t.id);
               return (
-                <article key={t.id} className={`kartu kartu-tokoh tingkat-${t.tingkat}${terbuka ? "" : " terkunci"}`} data-testid="tokoh" data-id={t.id}>
-                  <div className="tokoh-kepala">
-                    <b className="tokoh-ikon" aria-hidden="true">{terbuka ? IKON[t.kategori] ?? "🧑" : "❔"}</b>
-                    <div>
-                      <h3>{t.nama}</h3>
-                      <span className="cap-tingkat">{NAMA_TINGKAT[t.tingkat]}</span>
-                    </div>
+                <article key={t.id} className={`kartu-tokoh tingkat-${t.tingkat}${buka ? " terbuka" : " terkunci"}`} data-testid="tokoh" data-id={t.id}>
+                  <div className="tokoh-potret">
+                    <Px nama={gambarTokoh(t.id)} className={adaGambar(t.id) ? "" : "mahkota"} />
+                    <span className="cap-tingkat">{NAMA_TINGKAT[t.tingkat]}</span>
                   </div>
-                  {terbuka ? (
+                  <h3>{t.nama}</h3>
+                  {buka ? (
                     <>
-                      <p>{t.konon && <span className="cap-konon">konon</span>} {t.fakta}</p>
+                      <p className="tokoh-fakta">{t.konon && <span className="cap-konon">konon</span>} {t.fakta}</p>
                       <p className="sumber">Sumber: {t.sumber}</p>
                     </>
-                  ) : <p className="syarat">🔒 {syarat ?? "Terkunci"}</p>}
+                  ) : <p className="syarat">{teksSyarat(syaratTokoh(t)) ?? "Terkunci"}</p>}
                 </article>
               );
             })}

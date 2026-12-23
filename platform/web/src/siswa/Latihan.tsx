@@ -7,6 +7,8 @@ import { infoSimpul } from "../konten";
 import { simpulLatihanBerikut } from "../latihan";
 import { GalatDitinggalkan, GalatLayanan, jawabSabar } from "../sinyal";
 import type { HasilJawab, SoalTampil } from "../data/layanan";
+import { Judul, Px } from "../game/Piksel";
+import Arena from "../game/Arena";
 import IsianJawaban from "./IsianJawaban";
 import KartuModul from "./KartuModul";
 import HadiahChip from "./HadiahChip";
@@ -66,7 +68,7 @@ function Latihan() {
   useEffect(() => { void soalBaru(); return () => urutan.batal(); }, [soalBaru, urutan]);
 
   if (!info) return <p>Simpul tidak dikenal. <Link to="/">Kembali</Link></p>;
-  if (galat) return <main><p className="galat" role="alert">{galat}</p><p><Link to="/">← Beranda</Link></p></main>;
+  if (galat) return <main><Judul>{info.nama}</Judul><p className="galat" role="alert">{galat}</p></main>;
   if (!riwayat) return <p className="redup">Memuat…</p>;
   const awalPersamaan = soal && simpul.startsWith("J12") ? persamaanSoal(soal.teks) : null;
 
@@ -93,8 +95,10 @@ function Latihan() {
     const status = { [simpul]: "kuasai" as const };
     return (
       <main>
-        <section className="kartu umpan baik">
+        <section className="menang">
+          <div className="sinar" aria-hidden="true" />
           <h2>Lancar!</h2>
+          <Px nama="baju-udeng" className="lompat" tinggi={180} />
           <p>Kamu sudah menguasai <b>{info.nama}</b>. Satu anak tangga terisi.</p>
           {hasil && <HadiahChip hadiah={hasil.hadiah} kepingKerajaan={hasil.kepingKerajaan} />}
         </section>
@@ -106,8 +110,9 @@ function Latihan() {
   const benarSimpul = riwayat.slice(-10).filter((r) => r.benar).length;
   return (
     <main>
-      <h2>{info.nama}</h2>
-      <p className="redup">Benar {benarSimpul}/10 terakhir · target &lt; {info.targetDetik} detik per soal</p>
+      <Judul kecil={`Simpul ${simpul}`}>{info.nama}</Judul>
+      <Arena jalur={info.jalur} benar={benarSimpul} target={10} />
+      <p className="redup tengah">Benar {benarSimpul}/10 terakhir · target &lt; {info.targetDetik} detik per soal</p>
       {pesan && <p className="redup" role="status">{pesan}</p>}
       {lihatModul ? (
         <KartuModul simpul={simpul}>
@@ -116,8 +121,11 @@ function Latihan() {
       ) : !soal ? (
         <section className="kartu"><p className="redup" data-testid="memuat-soal">Memuat soal…</p></section>
       ) : (
-        <section className="kartu">
-          <p className="soal" data-testid="soal" data-soal-id={soal.soalId} data-pola-contoh={contoh ?? undefined}>{soal.teks}</p>
+        <section className="papan-soal">
+          <div className="kertas">
+            <p className="sk">Soal</p>
+            <p className="soal" data-testid="soal" data-soal-id={soal.soalId} data-pola-contoh={contoh ?? undefined}>{soal.teks}</p>
+          </div>
           {!hasil && !langkahMode && (
             <IsianJawaban nilai={jawab} ubah={setJawab} kirim={() => void periksa({ teks: jawab })} nonaktif={sibuk} />
           )}
@@ -138,7 +146,6 @@ function Latihan() {
           <p><button className="tombol garis" type="button" onClick={() => setLihatModul(true)}>Lihat modul</button></p>
         </section>
       )}
-      <p><Link to="/" className="redup">← Beranda</Link></p>
     </main>
   );
 }
@@ -148,9 +155,9 @@ function Umpan({ hasil, tunjuk, setTunjuk, soalBaru, ulangi }: {
 }) {
   if (hasil.status === "benar") return (
     <div className="umpan baik">
-      <p><b>Benar!</b></p>
+      <p className="besar"><b>✔ Benar!</b></p>
       <HadiahChip hadiah={hasil.hadiah} kepingKerajaan={hasil.kepingKerajaan} />
-      <button className="tombol penuh" onClick={soalBaru}>Soal berikutnya</button>
+      <button className="tombol hijau penuh" onClick={soalBaru}>Soal berikutnya</button>
     </div>
   );
   if (hasil.status === "tak-terbaca") return (
@@ -161,18 +168,19 @@ function Umpan({ hasil, tunjuk, setTunjuk, soalBaru, ulangi }: {
   );
   if (hasil.status === "pola" && hasil.umpan) return (
     <div className="umpan">
+      <div className="umpan-kepala"><Px nama="kartini" tinggi={64} /><b>Kenapa salah?</b></div>
       {hasil.jatuhDi !== null && <p className="redup">Langkah ke-{hasil.jatuhDi + 1} meleset.</p>}
       <p data-testid="umpan-sebut">{hasil.umpan.sebut}</p>
       {!tunjuk && <button className="tombol garis" onClick={() => setTunjuk(true)}>Tunjukkan</button>}
       {tunjuk && <p data-testid="umpan-tunjukkan">{hasil.umpan.tunjukkan}</p>}
-      <p><button className="tombol penuh" onClick={soalBaru}>Coba soal kembar</button></p>
+      <p><button className="tombol emas penuh" onClick={soalBaru}>Coba soal kembar</button></p>
     </div>
   );
   return (
     <div className="umpan">
       {hasil.jatuhDi !== null && <p className="redup">Langkah ke-{hasil.jatuhDi + 1} meleset.</p>}
       <p>Hmm, jawabanmu belum tepat dan belum kami kenali polanya. Gurumu akan melihatnya untuk membantu. Coba cek lagi langkahmu.</p>
-      <button className="tombol penuh" onClick={soalBaru}>Coba soal lain</button>
+      <button className="tombol emas penuh" onClick={soalBaru}>Coba soal lain</button>
     </div>
   );
 }

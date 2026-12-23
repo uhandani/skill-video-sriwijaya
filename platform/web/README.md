@@ -43,6 +43,7 @@ Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/ske
 | `src/latihan.ts`, `src/ringkasKelas.ts` | logika murni (dites) |
 | `src/siswa/`, `src/guru/` | layar; game: `/peta`, `/kerajaan`, `/avatar`, `/tokoh`, `/museum`, `/event` (lobby & Titah di `/`) |
 | `src/game/` | pembantu tampilan game dan aksi |
+| `src/aset/piksel/` | ilustrasi pixel (tokoh, bangunan, material, peta); dipetakan ke id konten di `src/game/gambar.ts` |
 | `supabase/skema.sql`, `migrasi-02-server.sql`, `migrasi-03-game.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; tabel game & `terapkan_aksi`; uji keamanan |
 | `supabase/functions/udcation/index.ts` | hasil bundel Edge Function (di-commit, jangan diedit) |
 | `scripts/bundel-fungsi.mjs`, `cek-bundel.mjs` | pembuat bundel itu; pemeriksa bundel usang (bagian dari `npm run cek`) |

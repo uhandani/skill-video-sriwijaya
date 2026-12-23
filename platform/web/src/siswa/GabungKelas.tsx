@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Px } from "../game/Piksel";
 import { DEMO_KODE, useApp } from "../konteks";
 
 const PESAN = {
@@ -14,9 +15,14 @@ export default function GabungKelas() {
   const [sibuk, setSibuk] = useState(false);
   return (
     <main>
-      <h2>Halo, {pengguna?.nama.split(" ")[0]}!</h2>
-      <p>Ketik kode kelas dari gurumu.</p>
-      {demo && <p>Mode demo: pakai kode kelas <b>{DEMO_KODE}</b>.</p>}
+      <div className="sapa">
+        <Px nama="ki-hajar" tinggi={150} className="lompat" />
+        <div className="balon">
+          <h2>Halo, {pengguna?.nama.split(" ")[0]}!</h2>
+          <p>Ketik kode kelas dari gurumu, lalu kita mulai petualangannya.</p>
+          {demo && <p>Mode demo: pakai kode kelas <b>{DEMO_KODE}</b>.</p>}
+        </div>
+      </div>
       <form className="kartu" onSubmit={async (e) => {
         e.preventDefault();
         setSibuk(true); setGalat("");
@@ -30,7 +36,7 @@ export default function GabungKelas() {
         <label htmlFor="kode">Kode kelas</label>
         <input id="kode" className="isian" value={kode} onChange={(e) => setKode(e.target.value.toUpperCase())}
           autoCapitalize="characters" autoComplete="off" maxLength={7} placeholder="mis. KAWUNG7" />
-        <p><button className="tombol penuh" disabled={sibuk || kode.trim().length < 7}>Gabung</button></p>
+        <p><button className="tombol emas penuh" disabled={sibuk || kode.trim().length < 7}>Gabung</button></p>
         {galat && <p className="galat" role="alert">{galat}</p>}
       </form>
     </main>

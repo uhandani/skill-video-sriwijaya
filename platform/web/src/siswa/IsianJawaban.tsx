@@ -9,7 +9,7 @@ export default function IsianJawaban({ nilai, ubah, kirim, nonaktif }: { nilai: 
       <input id="jawaban" ref={ref} className="isian" value={nilai} onChange={(e) => ubah(e.target.value)}
         autoComplete="off" autoCorrect="off" spellCheck={false} inputMode="text" maxLength={500} disabled={nonaktif} />
       <PapanBantu isian={ref} nilai={nilai} ubah={ubah} />
-      <button className="tombol penuh" disabled={nonaktif || !nilai.trim()}>Periksa</button>
+      <button className="tombol hijau penuh besar" disabled={nonaktif || !nilai.trim()}>⚔ Periksa</button>
     </form>
   );
 }
