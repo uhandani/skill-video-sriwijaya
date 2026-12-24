@@ -1,7 +1,7 @@
 // Gudang di memori: untuk tes & mode demo di browser. Salinan dalam (structuredClone) meniru basis data.
 import type { Status } from "../src/peta";
 import {
-  dompetKosong, type BarisJawabanServer, type Dompet, type Gudang, type Penghitung, type SoalAktif, type SumberStatus,
+  dompetKosong, type BarisJawabanServer, type Dompet, type Gudang, type NilaiKelas, type Penghitung, type SoalAktif, type SumberStatus,
 } from "./gudang";
 import type { MilikGame } from "./profilGame";
 
@@ -14,6 +14,10 @@ export type GudangMemori = Gudang & {
   jawabanSiswa(siswaId: string): (BarisJawabanServer & { id: string })[];
   /** Untuk tes/demo: timpa sebagian isi dompet siswa. */
   isiDompet(siswaId: string, d: Partial<Dompet>): void;
+  /** Daftarkan siswa sebagai anggota kelas (nama untuk klasemen). */
+  catatSiswa(s: { siswaId: string; nama: string; kelasId: string }): void;
+  /** Khusus demo/tes: teman sekelas contoh dengan nilai tetap. */
+  tambahTeman(kelasId: string, t: NilaiKelas): void;
 };
 
 type MilikTersimpan = {
@@ -29,6 +33,8 @@ export function gudangMemori(): GudangMemori {
   const status = new Map<string, Record<string, { status: Status; sumber: SumberStatus }>>();
   const sesi = new Map<string, { id: string; siswaId: string; jalur: string; state: unknown; selesai: boolean }>();
   const milik = new Map<string, MilikTersimpan>();
+  const anggota = new Map<string, { nama: string; kelasId: string }>();
+  const teman: (NilaiKelas & { kelasId: string })[] = [];
 
   return {
     async simpanSoal(s) { soal.set(s.id, salin(s)); },
@@ -41,7 +47,7 @@ export function gudangMemori(): GudangMemori {
       return jawaban
         .filter((j) => j.siswaId === siswaId && j.simpul === simpul && j.mode !== "diagnostik" && j.status !== "tak-terbaca")
         .slice(-n)
-        .map((j) => ({ benar: j.status === "benar", detik: j.detik, polaId: j.polaId }));
+        .map((j) => ({ benar: j.status === "benar", detik: j.detik, polaId: j.polaId, dibuat: j.dibuat }));
     },
     async statusSimpul(siswaId, simpul) { return status.get(siswaId)?.[simpul]?.status ?? null; },
     async dompet(siswaId) { return salin(dompet.get(siswaId) ?? dompetKosong()); },
@@ -77,6 +83,18 @@ export function gudangMemori(): GudangMemori {
         titahDiklaim: m.titah.filter((t) => t.tanggal === tanggal).map((t) => t.id), eventDiklaim: m.event,
       });
     },
+    async klasemenKelas(kelasId, sejak, kunciDuel) {
+      const awal = Date.parse(sejak);
+      const saya = [...anggota].filter(([, a]) => a.kelasId === kelasId).map(([siswaId, a]) => ({
+        siswaId, nama: a.nama,
+        xp: [...soal.values()].filter((s) => s.siswaId === siswaId && s.dibuat >= awal).reduce((n, s) => n + (s.hasil?.hadiah.xp ?? 0), 0),
+        duel: [...sesi.values()].filter((s) => s.siswaId === siswaId && s.jalur === kunciDuel)
+          .reduce((n, s) => Math.max(n, Number((s.state as { skor?: number }).skor ?? 0)), 0),
+      }));
+      return salin([...saya, ...teman.filter((t) => t.kelasId === kelasId).map(({ kelasId: _, ...t }) => t)]);
+    },
+    catatSiswa(s) { anggota.set(s.siswaId, { nama: s.nama, kelasId: s.kelasId }); },
+    tambahTeman(kelasId, t) { teman.push({ ...t, kelasId }); },
     async terapkanAksi(siswaId, p) {
       // Satu utas JS: tidak ada await di antara cek & tulis → atomik. Semua cek dulu, baru ubah.
       const m = milik.get(siswaId) ?? milikKosong();

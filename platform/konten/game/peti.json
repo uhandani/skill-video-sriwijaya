@@ -1,0 +1,8 @@
+{
+  "titahPerlu": 2,
+  "isi": [
+    { "id": "kayu", "nama": "Peti Kayu", "bobot": 70, "material": { "bata": 12, "kayu": 10 } },
+    { "id": "perunggu", "nama": "Peti Perunggu", "bobot": 25, "material": { "bata": 12, "emas": 8, "rempah": 10 } },
+    { "id": "emas", "nama": "Peti Emas", "bobot": 5, "material": { "emas": 15, "rempah": 15, "songket": 8 } }
+  ]
+}

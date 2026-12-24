@@ -4,5 +4,6 @@
   "materialDasar": 2,
   "bonusBelajarDariSalahXp": 5,
   "lancar": { "xp": 50, "material": 20 },
+  "sakti": { "combo": 3, "kaliXp": 2, "jedaMenit": 10 },
   "apiObor": { "maksJedaHariKosong": 2 }
 }

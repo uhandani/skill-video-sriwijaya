@@ -2,7 +2,8 @@
 // Murni (tanpa Node built-in): aman untuk browser & Deno. Penulisan atomik ada di Gudang.terapkanAksi.
 import type { Penghitung, PerubahanAksi } from "./gudang";
 import type { Material } from "./hadiah";
-import { konten, PETAK } from "./kontenGame";
+import { ID_PETI, konten, PETAK } from "./kontenGame";
+import { isiPeti } from "./peti";
 import { syaratTerpenuhi, type ProfilGame } from "./profilGame";
 
 export type Aksi =
@@ -10,6 +11,7 @@ export type Aksi =
   | { jenis: "naikkan"; bangunan: string }
   | { jenis: "pakai"; pakaian?: string; bingkai?: string }
   | { jenis: "klaim-titah"; titah: string }
+  | { jenis: "buka-peti" }
   | { jenis: "klaim-event"; event: string; tingkat: number }; // tingkat = indeks 0-based
 export type GalatAksi = "bangunan-tak-dikenal" | "sudah-dibangun" | "belum-dibangun" | "level-maks" | "petak-tidak-sah" | "petak-terisi"
   | "syarat-belum" | "material-kurang" | "terkunci" | "titah-tak-dikenal" | "belum-selesai" | "sudah" | "event-tak-dikenal" | "event-tidak-aktif" | "aksi-tidak-sah";
@@ -40,6 +42,8 @@ export function bacaAksi(x: unknown): Aksi | { galat: "aksi-tidak-sah" } {
     }
     case "klaim-titah":
       return id(b.titah) ? { jenis: "klaim-titah", titah: b.titah } : TIDAK_SAH;
+    case "buka-peti":
+      return { jenis: "buka-peti" };
     case "klaim-event":
       return id(b.event) && bulat(b.tingkat) && b.tingkat >= 0 ? { jenis: "klaim-event", event: b.event, tingkat: b.tingkat } : TIDAK_SAH;
     default:
@@ -57,7 +61,7 @@ function hadiahKe(h: { xp?: number; material?: Partial<Record<Material, number>>
 }
 
 /** Rencana perubahan untuk aksi terhadap profil saat ini; galat bila tidak boleh. Tidak menulis apa pun. */
-export function rencanaAksi(a: Aksi, p: ProfilGame, tanggal: string): PerubahanAksi | { galat: GalatAksi } {
+export function rencanaAksi(a: Aksi, p: ProfilGame, tanggal: string, siswaId = ""): PerubahanAksi | { galat: GalatAksi } {
   const k = konten();
   switch (a.jenis) {
     case "bangun": {
@@ -97,6 +101,11 @@ export function rencanaAksi(a: Aksi, p: ProfilGame, tanggal: string): PerubahanA
       if (!t.selesai) return { galat: "belum-selesai" };
       if (t.diklaim) return { galat: "sudah" };
       return { biaya: {}, tambah: hadiahKe(t.hadiah), titah: { tanggal, id: t.id } };
+    }
+    case "buka-peti": {
+      if (p.peti.dibuka) return { galat: "sudah" };
+      if (!p.peti.siap) return { galat: "belum-selesai" };
+      return { biaya: {}, tambah: { ...isiPeti(siswaId, tanggal).material }, titah: { tanggal, id: ID_PETI } };
     }
     case "klaim-event": {
       const e = p.event.find((x) => x.id === a.event);

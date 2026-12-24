@@ -37,7 +37,10 @@ export type PerubahanAksi = {
   titah?: { tanggal: string; id: string }; event?: { id: string; tingkat: number };
 };
 
-export type CatatanRiwayat = { benar: boolean; detik: number; polaId: string | null };
+export type CatatanRiwayat = { benar: boolean; detik: number; polaId: string | null; dibuat: string }; // dibuat ISO
+
+/** Satu siswa di klasemen kelas: XP dari menjawab soal sejak awal minggu & skor Duel terbaik hari itu. */
+export type NilaiKelas = { siswaId: string; nama: string; xp: number; duel: number };
 
 export interface Gudang {
   simpanSoal(s: SoalAktif): Promise<void>;
@@ -67,6 +70,8 @@ export interface Gudang {
   jawabanBenar(siswaId: string): Promise<JawabanBenar[]>;
   /** Pilihan game siswa; `titahDiklaim` hanya untuk `tanggal` (WIB). */
   milikGame(siswaId: string, tanggal: string): Promise<MilikGame>;
+  /** Nilai semua anggota kelas: XP soal yang terbit sejak `sejak` (ISO), skor tertinggi sesi berjalur `kunciDuel`. */
+  klasemenKelas(kelasId: string, sejak: string, kunciDuel: string): Promise<NilaiKelas[]>;
   /**
    * Atomik: cek ulang lalu tulis satu aksi game. Tidak mengubah apa pun bila hasilnya bukan "ok".
    * - "sudah": klaim titah/event yang sama sudah ada, bangunan sudah dibangun (level 1), atau sudah dinaikkan ke level itu.

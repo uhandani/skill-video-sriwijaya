@@ -22,10 +22,12 @@ export function hitungHadiah(i: {
   jalur: string;
   belajarDariSalah: boolean;
   lancarBaru: boolean;
+  /** Mode Sakti (combo cukup): XP dasar soal dikali; bonus lain tidak ikut. */
+  sakti?: boolean;
 }): Hadiah {
   if (i.status !== "benar") return { xp: 0, bintang: 0, material: {} };
   const h = hadiahJson;
-  let xp = h.xpPerTingkat * i.tingkat;
+  let xp = h.xpPerTingkat * i.tingkat * (i.sakti ? h.sakti.kaliXp : 1);
   let jumlah = h.materialDasar + i.tingkat;
   if (i.belajarDariSalah) xp += h.bonusBelajarDariSalahXp;
   if (i.lancarBaru) {
@@ -33,6 +35,26 @@ export function hitungHadiah(i: {
     jumlah += h.lancar.material;
   }
   return { xp, bintang: h.bintangBenar, material: { [materialJalur(i.jalur)]: jumlah } };
+}
+
+/** Combo setelah jawaban benar sekarang: jawaban benar beruntun di riwayat (lama → baru) yang jedanya rapat, ditambah 1. */
+export function comboBenar(riwayat: { benar: boolean; dibuat: string }[], kini: number): number {
+  const jeda = hadiahJson.sakti.jedaMenit * 60_000;
+  let n = 1, sebelum = kini;
+  for (let i = riwayat.length - 1; i >= 0; i--) {
+    const t = Date.parse(riwayat[i].dibuat);
+    if (!riwayat[i].benar || !(sebelum - t <= jeda)) break;
+    n++; sebelum = t;
+  }
+  return n;
+}
+export const apakahSakti = (combo: number): boolean => combo >= hadiahJson.sakti.combo;
+
+/** Jumlahkan dua hadiah. */
+export function tambahHadiah(a: Hadiah, b: Hadiah): Hadiah {
+  const material = { ...a.material };
+  for (const [m, n] of Object.entries(b.material) as [Material, number][]) material[m] = (material[m] ?? 0) + n;
+  return { xp: a.xp + b.xp, bintang: a.bintang + b.bintang, material };
 }
 
 /** Api Obor: +1 per hari belajar; padam bila jeda > maksJedaHariKosong hari kosong. */

@@ -3,9 +3,11 @@
 import petaJson from "../konten/peta.json";
 import avatarJson from "../konten/game/avatar.json";
 import bangunanJson from "../konten/game/bangunan.json";
+import duelJson from "../konten/game/duel.json";
 import eventJson from "../konten/game/event.json";
 import gelarJson from "../konten/game/gelar.json";
 import kerajaanJson from "../konten/game/kerajaan.json";
+import petiJson from "../konten/game/peti.json";
 import titahJson from "../konten/game/titah.json";
 import tokohJson from "../konten/game/tokoh.json";
 import type { Material } from "./hadiah";
@@ -15,7 +17,11 @@ export type Peninggalan = { id: string; nama: string; keping: number; fakta: str
 export type Kerajaan = { id: string; nama: string; babak: string; jalur: string[]; tokoh: string; peninggalan: Peninggalan[] };
 export type Tokoh = { id: string; nama: string; kategori: string; tingkat: "perunggu" | "perak" | "emas" | "legenda"; syarat: Syarat; fakta: string; sumber: string; konon: boolean };
 export type LevelBangunan = { biaya: Partial<Record<Material, number>>; syarat: Syarat };
-export type Bangunan = { id: string; nama: string; ikon: string; level: LevelBangunan[] }; // level[0] = level 1
+/** Manfaat bangunan untuk tiap jawaban benar, PER LEVEL (level 2 = dua kali lipat). */
+export type Manfaat = { xp?: number; materialJalur?: number; material?: Partial<Record<Material, number>>; xpBelajarDariSalah?: number };
+export type Bangunan = { id: string; nama: string; ikon: string; manfaat: Manfaat; level: LevelBangunan[] }; // level[0] = level 1
+export type IsiPeti = { id: string; nama: string; bobot: number; material: Partial<Record<Material, number>> };
+export type Peti = { titahPerlu: number; isi: IsiPeti[] };
 export type Pakaian = { id: string; nama: string; daerah: string; ikon: string; syarat: Syarat };
 export type Gelar = { id: string; nama: string; xpMin: number };
 export type JenisTitah = "benar" | "simpul" | "langkah";
@@ -23,6 +29,10 @@ export type Titah = { id: string; jenis: JenisTitah; target: number; teks: strin
 export type TingkatEvent = { poin: number; hadiah: { xp?: number; material?: Partial<Record<Material, number>> }; pakaian?: string; tokoh?: string };
 export type EventGame = { id: string; nama: string; mulai: string; selesai: string; jalur: string[]; tingkat: TingkatEvent[] }; // tanggal WIB "YYYY-MM-DD", inklusif
 
+/** Aturan Duel Cepat 60 Detik. */
+export const DUEL = duelJson as { detik: number; toleransiMs: number; poinBenar: number; poinCombo: number; comboMaks: number; simpul: string[] };
+/** Id klaim peti harian di tabel klaim Titah (bukan id Titah). */
+export const ID_PETI = "peti-harian";
 export const PETAK = 9; // pulau 3×3, petak 0..8
 
 type Konten = {
@@ -34,6 +44,7 @@ type Konten = {
   gelar: Gelar[];
   titah: Titah[];
   event: EventGame[];
+  peti: Peti;
 };
 
 const KONTEN: Konten = {
@@ -45,6 +56,7 @@ const KONTEN: Konten = {
   gelar: gelarJson as Gelar[],
   titah: titahJson as Titah[],
   event: eventJson as EventGame[],
+  peti: petiJson as Peti,
 };
 
 export function konten(): Konten {
@@ -62,6 +74,7 @@ const JENIS_TITAH: readonly string[] = ["benar", "simpul", "langkah"];
 
 const KUNCI_SYARAT: readonly string[] = ["kerajaan", "dikuasai", "gelar", "event"];
 const KUNCI_HADIAH: readonly string[] = ["xp", "material"];
+const KUNCI_MANFAAT: readonly string[] = ["xp", "materialJalur", "material", "xpBelajarDariSalah"];
 
 const objek = (x: unknown): x is object => typeof x === "object" && x !== null && !Array.isArray(x);
 const terisi = (x: unknown) => typeof x === "string" && x.trim() !== "";
@@ -166,6 +179,13 @@ export function validasiKonten(k: Konten): string[] {
   }
 
   for (const b of k.bangunan) {
+    if (!objek(b.manfaat) || Object.keys(b.manfaat).length === 0) galat.push(`Bangunan ${b.id}: manfaat kosong`);
+    else {
+      for (const kunci of Object.keys(b.manfaat)) if (!KUNCI_MANFAAT.includes(kunci)) galat.push(`Bangunan ${b.id}: kunci manfaat tak dikenal "${kunci}"`);
+      for (const n of [b.manfaat.xp, b.manfaat.materialJalur, b.manfaat.xpBelajarDariSalah])
+        if (n !== undefined && !bulatPositif(n)) galat.push(`Bangunan ${b.id}: manfaat harus bilangan bulat > 0`);
+      cekMaterial(b.manfaat.material ?? {}, `Bangunan ${b.id} manfaat`);
+    }
     if (b.level.length === 0) galat.push(`Bangunan ${b.id}: tanpa level`);
     if (b.level.length > 3) galat.push(`Bangunan ${b.id}: level maksimal 3 (batas database)`);
     b.level.forEach((l, i) => {
@@ -188,8 +208,18 @@ export function validasiKonten(k: Konten): string[] {
   for (const j of JENIS_TITAH) if (!k.titah.some((t) => t.jenis === j)) galat.push(`Titah jenis "${j}" kosong`);
   for (const t of k.titah) {
     if (!JENIS_TITAH.includes(t.jenis)) galat.push(`Titah ${t.id}: jenis tak dikenal "${t.jenis}"`);
+    if (t.id === ID_PETI) galat.push(`Titah ${t.id}: id dipakai peti harian`);
     if (!bulatPositif(t.target)) galat.push(`Titah ${t.id}: target harus bilangan bulat > 0`);
     cekHadiah(t.hadiah, `Titah ${t.id}`);
+  }
+
+  if (!Number.isInteger(k.peti.titahPerlu) || k.peti.titahPerlu < 1 || k.peti.titahPerlu > JENIS_TITAH.length)
+    galat.push(`Peti: titahPerlu harus 1–${JENIS_TITAH.length}`);
+  if (k.peti.isi.length === 0) galat.push("Peti: isi kosong");
+  for (const p of k.peti.isi) {
+    if (!bulatPositif(p.bobot)) galat.push(`Peti ${p.id}: bobot harus bilangan bulat > 0`);
+    if (Object.keys(p.material).length === 0) galat.push(`Peti ${p.id}: tanpa isi`);
+    cekMaterial(p.material, `Peti ${p.id}`);
   }
 
   for (const e of k.event) {

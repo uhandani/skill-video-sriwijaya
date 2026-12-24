@@ -3,7 +3,8 @@
 import petaJson from "../konten/peta.json";
 import { simpulJalur, type Peta, type Status } from "../src/peta";
 import type { Dompet, ModeSoal } from "./gudang";
-import { kerajaanJalur, konten, type Gelar, type JenisTitah, type Syarat, type TingkatEvent, type Titah } from "./kontenGame";
+import { ID_PETI, kerajaanJalur, konten, type Gelar, type IsiPeti, type JenisTitah, type Syarat, type TingkatEvent, type Titah } from "./kontenGame";
+import { hash, isiPeti } from "./peti";
 import { tanggalWIB } from "./tanggal";
 import { tingkatTemplat } from "./templatTingkat";
 
@@ -18,10 +19,12 @@ export type KerajaanSaya = { id: string; nama: string; jalur: string[]; simpulKu
 export type PeninggalanSaya = { id: string; nama: string; kerajaan: string; keping: number; perlu: number; utuh: boolean; fakta: string; sumber: string; konon: boolean };
 export type TitahSaya = { id: string; teks: string; jenis: JenisTitah; kemajuan: number; target: number; selesai: boolean; diklaim: boolean; hadiah: Titah["hadiah"] };
 export type EventSaya = { id: string; nama: string; mulai: string; selesai: string; aktif: boolean; poin: number; tingkat: (TingkatEvent & { tercapai: boolean; diklaim: boolean })[] };
+/** Peti harian: siap bila cukup Titah selesai hari itu; `isi` baru diisi setelah dibuka. */
+export type PetiSaya = { selesai: number; perlu: number; siap: boolean; dibuka: boolean; isi: IsiPeti | null };
 export type ProfilGame = {
   dompet: Dompet; gelar: Gelar; gelarBerikut: Gelar | null; kerajaan: KerajaanSaya[]; peninggalan: PeninggalanSaya[];
   tokoh: { id: string; terbuka: boolean }[]; pakaian: { id: string; terbuka: boolean }[]; bingkai: { id: string; terbuka: boolean }[];
-  bangunan: MilikGame["bangunan"]; avatar: MilikGame["avatar"]; titah: TitahSaya[]; event: EventSaya[]; kemakmuran: number;
+  bangunan: MilikGame["bangunan"]; avatar: MilikGame["avatar"]; titah: TitahSaya[]; peti: PetiSaya; event: EventSaya[]; kemakmuran: number;
 };
 
 export const TINGKAT_KEPING = 4; // jawaban benar pada templat setingkat ini ke atas memberi 1 keping
@@ -34,13 +37,6 @@ export function gelarDari(xp: number): { gelar: Gelar; berikut: Gelar | null } {
   let i = 0;
   while (i + 1 < daftar.length && xp >= daftar[i + 1].xpMin) i++;
   return { gelar: daftar[i], berikut: daftar[i + 1] ?? null };
-}
-
-/** FNV-1a 32-bit. */
-function hash(teks: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < teks.length; i++) h = Math.imul(h ^ teks.charCodeAt(i), 0x01000193);
-  return h >>> 0;
 }
 
 /** Titah hari itu: tepat 1 per jenis, urut benar, simpul, langkah. Deterministik. */
@@ -119,6 +115,13 @@ export function susunProfil(i: {
     kemajuan: kemajuan[t.jenis], selesai: kemajuan[t.jenis] >= t.target, diklaim: i.milik.titahDiklaim.includes(t.id),
   }));
 
+  const titahSelesai = titah.filter((t) => t.selesai).length;
+  const dibuka = i.milik.titahDiklaim.includes(ID_PETI);
+  const peti: PetiSaya = {
+    selesai: Math.min(titahSelesai, k.peti.titahPerlu), perlu: k.peti.titahPerlu, siap: titahSelesai >= k.peti.titahPerlu,
+    dibuka, isi: dibuka ? isiPeti(i.siswaId, i.tanggal) : null,
+  };
+
   const event: EventSaya[] = k.event.map((e) => {
     const poin = bertanggal.filter((j) =>
       j.tanggal >= e.mulai && j.tanggal <= e.selesai && e.jalur.includes(JALUR_SIMPUL.get(j.simpul) ?? "")).length;
@@ -146,6 +149,6 @@ export function susunProfil(i: {
   return {
     dompet: i.dompet, gelar, gelarBerikut: berikut, kerajaan, peninggalan, tokoh,
     pakaian: buka(k.pakaian), bingkai: buka(k.bingkai),
-    bangunan: i.milik.bangunan, avatar: i.milik.avatar, titah, event, kemakmuran,
+    bangunan: i.milik.bangunan, avatar: i.milik.avatar, titah, peti, event, kemakmuran,
   };
 }

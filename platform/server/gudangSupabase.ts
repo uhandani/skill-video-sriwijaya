@@ -10,6 +10,8 @@ export interface Kueri extends PromiseLike<{ data: unknown; error: GalatDb | nul
   insert(nilai: unknown): Kueri;
   upsert(nilai: unknown, opsi?: { onConflict?: string }): Kueri;
   eq(kolom: string, nilai: unknown): Kueri;
+  gte(kolom: string, nilai: unknown): Kueri;
+  in(kolom: string, nilai: unknown[]): Kueri;
   neq(kolom: string, nilai: unknown): Kueri;
   order(kolom: string, opsi?: { ascending?: boolean }): Kueri;
   limit(n: number): Kueri;
@@ -28,6 +30,7 @@ export type GudangSupabase = Gudang & {
 
 type Baris = Record<string, unknown>;
 const MAKS_JAWABAN = 5000;
+const MAKS_KLASEMEN = 10_000; // soal sekelas per minggu; lebih dari ini yang terlama tidak dihitung
 const HALAMAN = 1000; // "Max rows" bawaan Supabase: kueri lebih besar dipotong diam-diam.
 
 // Kolom uuid: nilai non-UUID dari klien ditolak PostgREST (jadi 500). Anggap "tidak ada" tanpa menyentuh DB.
@@ -69,7 +72,7 @@ export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
       const d = ((await jalankan("riwayatSimpul",
         klien.from("jawaban").select("status, pola_id, detik, dibuat").eq("siswa_id", siswaId).eq("simpul", simpul)
           .neq("mode", "diagnostik").neq("status", "tak-terbaca").order("dibuat", { ascending: false }).limit(n))) as Baris[] | null) ?? [];
-      return d.reverse().map((r) => ({ benar: r.status === "benar", detik: Number(r.detik), polaId: (r.pola_id as string | null) ?? null }));
+      return d.reverse().map((r) => ({ benar: r.status === "benar", detik: Number(r.detik), polaId: (r.pola_id as string | null) ?? null, dibuat: r.dibuat as string }));
     },
     async statusSimpul(siswaId, simpul) {
       const b = await satu("statusSimpul", klien.from("status_simpul").select("status").eq("siswa_id", siswaId).eq("simpul", simpul));
@@ -133,6 +136,28 @@ export function buatGudangSupabase(klien: KlienDb): GudangSupabase {
         titahDiklaim: titah.map((r) => r.titah as string),
         eventDiklaim: event.map((r) => ({ event: r.event as string, tingkat: Number(r.tingkat) })),
       };
+    },
+    async klasemenKelas(kelasId, sejak, kunciDuel) {
+      const a = await banyak("klasemen.anggota", klien.from("anggota").select("siswa_id, profil(nama)").eq("kelas_id", kelasId));
+      const nilai = new Map(a.map((r) => [r.siswa_id as string, {
+        siswaId: r.siswa_id as string, nama: ((r.profil as { nama?: string } | null)?.nama) ?? "", xp: 0, duel: 0,
+      }]));
+      const id = [...nilai.keys()];
+      if (!id.length) return [];
+      const duel = await banyak("klasemen.duel",
+        klien.from("sesi_diagnostik").select("siswa_id, skor:state->skor").in("siswa_id", id).eq("jalur", kunciDuel));
+      for (const r of duel) {
+        const n = nilai.get(r.siswa_id as string);
+        if (n) n.duel = Math.max(n.duel, Number(r.skor ?? 0));
+      }
+      for (let dari = 0; dari < MAKS_KLASEMEN; dari += HALAMAN) {
+        const h = await banyak("klasemen.xp", klien.from("soal_aktif").select("siswa_id, xp:hasil->hadiah->xp")
+          .in("siswa_id", id).gte("dibuat", sejak).order("dibuat", { ascending: false }).order("id", { ascending: false })
+          .range(dari, dari + HALAMAN - 1));
+        for (const r of h) { const n = nilai.get(r.siswa_id as string); if (n) n.xp += Number(r.xp ?? 0); }
+        if (h.length < HALAMAN) break;
+      }
+      return [...nilai.values()];
     },
     async terapkanAksi(siswaId, perubahan) {
       const data = await jalankan("terapkanAksi", klien.rpc("terapkan_aksi", { p: { siswaId, perubahan } }));

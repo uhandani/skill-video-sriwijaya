@@ -174,7 +174,8 @@ describe("jawab", () => {
       if (i < 9) expect(terakhir.lancar).toBe(false);
     }
     expect(terakhir!.lancar).toBe(true);
-    expect(terakhir!.hadiah.xp).toBe(10 * tingkat + 50);
+    expect(terakhir!).toMatchObject({ combo: 10, sakti: true });
+    expect(terakhir!.hadiah.xp).toBe(10 * tingkat * 2 + 50); // Mode Sakti hanya menggandakan XP dasar soal
     expect(terakhir!.hadiah.material.bata).toBe(2 + tingkat + 20);
     expect(g.statusSiswa(SISWA.id)).toEqual({ "J07-01": { status: "kuasai", sumber: "latihan" } });
 
@@ -182,7 +183,7 @@ describe("jawab", () => {
     maju(3000);
     const h11 = hasil(await inti.jawab(SISWA, s.soalId, { teks: await kunci(s.soalId) }, 5));
     expect(h11.lancar).toBe(true);
-    expect(h11.hadiah.xp).toBe(10 * tingkat); // tanpa +50 lagi
+    expect(h11.hadiah.xp).toBe(10 * tingkat * 2); // tanpa +50 lagi
   });
 
   it("2 pola sama dalam 5 jawaban → remedi", async () => {

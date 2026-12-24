@@ -3,6 +3,9 @@
     "id": "lumbung",
     "nama": "Lumbung",
     "ikon": "🌾",
+    "manfaat": {
+      "materialJalur": 1
+    },
     "level": [
       {
         "biaya": {
@@ -32,6 +35,9 @@
     "id": "pendopo",
     "nama": "Pendopo",
     "ikon": "🛖",
+    "manfaat": {
+      "xp": 2
+    },
     "level": [
       {
         "biaya": {
@@ -64,6 +70,11 @@
     "id": "pasar",
     "nama": "Pasar",
     "ikon": "🏪",
+    "manfaat": {
+      "material": {
+        "rempah": 1
+      }
+    },
     "level": [
       {
         "biaya": {
@@ -95,6 +106,11 @@
     "id": "pelabuhan",
     "nama": "Pelabuhan",
     "ikon": "⚓",
+    "manfaat": {
+      "material": {
+        "kayu": 1
+      }
+    },
     "level": [
       {
         "biaya": {
@@ -128,6 +144,9 @@
     "id": "candi",
     "nama": "Candi",
     "ikon": "🛕",
+    "manfaat": {
+      "xpBelajarDariSalah": 5
+    },
     "level": [
       {
         "biaya": {
@@ -161,6 +180,12 @@
     "id": "keraton",
     "nama": "Keraton",
     "ikon": "🏯",
+    "manfaat": {
+      "xp": 5,
+      "material": {
+        "emas": 1
+      }
+    },
     "level": [
       {
         "biaya": {

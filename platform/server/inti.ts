@@ -12,11 +12,14 @@ import { catatHasil, perluRemedi, profilBaru } from "../src/profil";
 import { buatSoal, type Soal, type Templat } from "../src/templat";
 import { bacaAksi, rencanaAksi, type GalatAksi } from "./aksi";
 import type { Dompet, Gudang, ModeSoal, SoalAktif, SumberStatus } from "./gudang";
-import { apiObor, hitungHadiah, type Hadiah, type Material } from "./hadiah";
-import { kerajaanJalur } from "./kontenGame";
+import { bacaDuel, catatDuel, duelBaru, duelHabis, kunciDuel, simpulDuel, type HasilDuel, type StateDuel } from "./duel";
+import { apakahSakti, apiObor, comboBenar, hitungHadiah, tambahHadiah, type Hadiah, type Material } from "./hadiah";
+import { susunKlasemen, type Klasemen } from "./klasemen";
+import { DUEL, kerajaanJalur } from "./kontenGame";
+import { bonusBangunan, hadiahKosong } from "./manfaat";
 import { kepingDari, susunProfil, TINGKAT_KEPING, type ProfilGame } from "./profilGame";
 import { persamaanSoal, sudahLancar, type CatatanLatihan } from "./latihan";
-import { tanggalWIB } from "./tanggal";
+import { awalHariWIB, seninMinggu, tanggalWIB } from "./tanggal";
 import { templatTingkat } from "./templatTingkat";
 
 export type HasilJawab = {
@@ -25,13 +28,23 @@ export type HasilJawab = {
   berikut: { soalId: string; teks: string; simpul: string } | null; ringkasan: Record<string, Status> | null;
   /** id kerajaan bila jawaban ini memberi 1 kepingan peninggalan; null bila tidak. */
   kepingKerajaan: string | null;
+  /** Jawaban benar beruntun termasuk yang ini (0 bila salah). */
+  combo: number;
+  /** Mode Sakti berlaku pada jawaban ini: XP dasar dikali. */
+  sakti: boolean;
+  /** Bagian `hadiah` yang berasal dari bangunan Kerajaanku; null bila tidak ada. */
+  bonusKerajaan: Hadiah | null;
+  /** Keadaan duel setelah jawaban ini; null di luar duel. Soal berikutnya ada di `berikut`. */
+  duel: HasilDuel | null;
 };
-export type Galat = { galat: "tidak-ada" | "bukan-milikmu" | "kedaluwarsa" | "terlalu-cepat" | "bukan-siswa" | "simpul-tak-dikenal" };
+export type DuelMulai = SoalTampil & { detik: number };
+export type Galat = { galat: "tidak-ada" | "bukan-milikmu" | "kedaluwarsa" | "terlalu-cepat" | "bukan-siswa" | "simpul-tak-dikenal" | "waktu-habis" };
 type Siswa = { id: string; kelasId: string };
 export type SoalTampil = { soalId: string; teks: string; simpul: string };
 
 const KEDALUWARSA_MS = 30 * 60_000;
 const JEDA_MS = 2_000;
+const JEDA_DUEL_MS = 800; // duel memang adu cepat; tetap menahan bot
 const SEED_MAKS = 2_000_000_000;
 const JENJANG_DIAGNOSTIK = "SMA"; // sama dengan web saat ini
 const MAKS_TEKS = 500, MAKS_LANGKAH = 20;
@@ -136,18 +149,26 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     const kini = sekarang();
     if (kini - s.dibuat > KEDALUWARSA_MS) return { galat: "kedaluwarsa" };
     const akhir = await g.jawabanTerakhir(siswa.id);
-    if (akhir !== null && kini - akhir < JEDA_MS) return { galat: "terlalu-cepat" };
+    if (akhir !== null && kini - akhir < (s.mode === "latihan" && s.sesiId ? JEDA_DUEL_MS : JEDA_MS)) return { galat: "terlalu-cepat" };
 
     const info = infoSimpul(s.simpul);
     if (!info) return { galat: "simpul-tak-dikenal" };
     const soal = soalDari(s);
     const diagnostik = s.mode === "diagnostik";
+    const tanggal = tanggalWIB(kini);
+    // Duel: soal latihan yang terikat sesi duel. Lewat waktu → tidak dinilai sama sekali.
+    let duel: { id: string; kunci: string; st: StateDuel } | null = null;
+    if (!diagnostik && s.sesiId) {
+      duel = await muatDuel(siswa.id, s);
+      if (!duel || duelHabis(duel.st, kini)) return { galat: "waktu-habis" };
+    }
     const n = nilai(soal, isi, !diagnostik);
     const benar = n.cek.status === "benar";
     const polaId = n.cek.polaId ?? null;
     const dompetLama = await g.dompet(siswa.id);
     const dasar = {
       status: n.cek.status, polaId, umpan: umpanPola(polaId), jatuhDi: n.jatuhDi, berikut: null, ringkasan: null, kepingKerajaan: null,
+      combo: 0, sakti: false, bonusKerajaan: null, duel: null,
     };
 
     // Latihan: tak terbaca tidak disimpan; soal tetap terbuka supaya penulisan bisa diperbaiki (seperti web).
@@ -156,7 +177,7 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
 
     const lama = Math.round((kini - s.dibuat) / 100) / 10;
     const dtk = Number.isFinite(detik) ? Math.min(Math.max(0, Math.round(detik * 10) / 10), lama) : lama;
-    let belajarDariSalah = false, lancar = false, lancarBaru = false, remedi = false;
+    let combo = 0, belajarDariSalah = false, lancar = false, lancarBaru = false, remedi = false;
     let berikut: SoalTampil | null = null, ringkas: Record<string, Status> | null = null;
     const status: { simpul: string; status: Status; sumber: SumberStatus }[] = [];
     let sesiDiag: { id: string; st: StateDiag } | null = null;
@@ -165,6 +186,7 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
       const riwayat = await g.riwayatSimpul(siswa.id, s.simpul, 9);
       const semua: CatatanLatihan[] = [...riwayat, { benar, detik: dtk, polaId }]
         .map((r) => ({ simpul: s.simpul, benar: r.benar, detik: r.detik, polaId: r.polaId ?? undefined }));
+      combo = !benar ? 0 : duel ? duel.st.combo + 1 : comboBenar(riwayat, kini);
       belajarDariSalah = benar && riwayat.length > 0 && riwayat[riwayat.length - 1].polaId !== null;
       lancar = benar && sudahLancar(semua, s.simpul, info.targetDetik);
       if (lancar) {
@@ -193,7 +215,10 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     }
 
     const tingkat = templatTingkat(s.templatId);
-    const hadiah = hitungHadiah({ status: n.cek.status, tingkat, jalur: info.jalur, belajarDariSalah, lancarBaru });
+    const sakti = apakahSakti(combo);
+    const dasarHadiah = hitungHadiah({ status: n.cek.status, tingkat, jalur: info.jalur, belajarDariSalah, lancarBaru, sakti });
+    const bonus = benar ? bonusBangunan((await g.milikGame(siswa.id, tanggal)).bangunan, { jalur: info.jalur, belajarDariSalah }) : hadiahNol();
+    const hadiah = tambahHadiah(dasarHadiah, bonus);
     // Keping hanya bila peninggalan kerajaan itu belum penuh (kelebihan dibuang profilGame, jadi jangan dijanjikan).
     const kerajaanKeping = benar && tingkat >= TINGKAT_KEPING ? kerajaanJalur(info.jalur) : null;
     let kepingKerajaan: string | null = null;
@@ -202,8 +227,16 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
       const sudah = kepingDari(await g.jawabanBenar(siswa.id))[kerajaanKeping.id] ?? 0;
       if (sudah < perlu) kepingKerajaan = kerajaanKeping.id;
     }
+    let hasilDuel: HasilDuel | null = null;
+    if (duel) {
+      const { state, tambah } = catatDuel(duel.st, benar);
+      berikut = await terbitkan(siswa.id, simpulDuel(state.benar + state.salah), "latihan", duel.id);
+      duel.st = { ...state, soalId: berikut.soalId };
+      hasilDuel = { skor: state.skor, benar: state.benar, salah: state.salah, combo: state.combo, comboMaks: state.comboMaks, tambah };
+    }
     const hasil: HasilJawab = {
-      ...dasar, hadiah, dompet: tambahDompet(dompetLama, hadiah, tanggalWIB(kini)), lancar, remedi, berikut, ringkasan: ringkas, kepingKerajaan,
+      ...dasar, hadiah, dompet: tambahDompet(dompetLama, hadiah, tanggal), lancar, remedi, berikut, ringkasan: ringkas, kepingKerajaan,
+      combo, sakti, bonusKerajaan: hadiahKosong(bonus) ? null : bonus, duel: hasilDuel,
     };
     const mode: ModeSoal = diagnostik ? "diagnostik" : n.langkah ? "langkah" : "latihan";
     const r = await g.rekam({
@@ -215,7 +248,47 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     });
     if (r === "sudah-dijawab") return (await g.ambilSoal(s.id))?.hasil ?? { galat: "tidak-ada" }; // kalah balapan
     if (sesiDiag) await g.simpanSesi(sesiDiag.id, siswa.id, info.jalur, tulisState(sesiDiag.st), !berikut);
+    if (duel) await g.simpanSesi(duel.id, siswa.id, duel.kunci, duel.st, false);
     return hasil;
+  }
+
+  /** Sesi duel milik soal ini. Bila state tertinggal satu jawaban (putus sebelum simpanSesi), dipulihkan dari hasil tersimpan. */
+  async function muatDuel(siswaId: string, s: SoalAktif): Promise<{ id: string; kunci: string; st: StateDuel } | null> {
+    const kunci = kunciDuel(tanggalWIB(s.dibuat));
+    // Duel yang melewati tengah malam tetap memakai kunci hari ia dimulai.
+    for (const k of new Set([kunci, kunciDuel(tanggalWIB(s.dibuat - (DUEL.detik * 1000 + DUEL.toleransiMs)))])) {
+      const muat = await g.sesi(siswaId, k);
+      const st = muat && muat.id === s.sesiId ? bacaDuel(muat.state) : null;
+      if (!muat || !st) continue;
+      if (st.soalId === s.id) return { id: muat.id, kunci: k, st };
+      const lalu = (await g.ambilSoal(st.soalId))?.hasil;
+      if (!lalu?.duel || lalu.berikut?.soalId !== s.id) return null;
+      const { skor, benar, salah, combo, comboMaks } = lalu.duel;
+      return { id: muat.id, kunci: k, st: { ...st, skor, benar, salah, combo, comboMaks, soalId: s.id } };
+    }
+    return null;
+  }
+
+  /** Mulai Duel Cepat: sesi baru + soal pertama. Duel sebelumnya yang belum ditutup diakhiri (skornya tetap dihitung). */
+  async function duelMulai(siswa: Siswa): Promise<DuelMulai | Galat> {
+    if (!siswaSah(siswa)) return { galat: "bukan-siswa" };
+    const kini = sekarang();
+    const kunci = kunciDuel(tanggalWIB(kini));
+    const lama = await g.sesi(siswa.id, kunci);
+    if (lama) await g.simpanSesi(lama.id, siswa.id, kunci, lama.state, true);
+    const id = idBaru();
+    const soal = await terbitkan(siswa.id, simpulDuel(0), "latihan", id);
+    await g.simpanSesi(id, siswa.id, kunci, duelBaru(kini, soal.soalId), false);
+    return { ...soal, detik: DUEL.detik };
+  }
+
+  /** Klasemen mini sekelas: XP soal minggu ini (Senin 00.00 WIB) & skor duel terbaik hari ini. */
+  async function klasemen(siswa: Siswa): Promise<Klasemen | Galat> {
+    if (!siswaSah(siswa)) return { galat: "bukan-siswa" };
+    const hariIni = tanggalWIB(sekarang());
+    const mulaiMinggu = seninMinggu(hariIni);
+    const nilai = await g.klasemenKelas(siswa.kelasId, awalHariWIB(mulaiMinggu), kunciDuel(hariIni));
+    return { minggu: susunKlasemen(nilai, siswa.id, "xp"), duel: susunKlasemen(nilai, siswa.id, "duel"), mulaiMinggu };
   }
 
   /** Mulai Tes Pondasi satu jalur; bila ada sesi terbuka, lanjutkan sesi itu. */
@@ -261,7 +334,7 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     const a = bacaAksi(body);
     if ("galat" in a) return a;
     const tanggal = tanggalWIB(sekarang());
-    const rencana = rencanaAksi(a, await profil(siswa, tanggal), tanggal);
+    const rencana = rencanaAksi(a, await profil(siswa, tanggal), tanggal, siswa.id);
     if ("galat" in rencana) return rencana;
     const r = await g.terapkanAksi(siswa.id, rencana);
     if (r === "kurang") return { galat: "material-kurang" };
@@ -270,5 +343,5 @@ export function buatInti(g: Gudang, opsi: { sekarang?: () => number; acak?: () =
     return { profil: await profil(siswa, tanggal) };
   }
 
-  return { soalBaru, jawab, diagnostikMulai, profil, aksi };
+  return { soalBaru, jawab, diagnostikMulai, duelMulai, klasemen, profil, aksi };
 }

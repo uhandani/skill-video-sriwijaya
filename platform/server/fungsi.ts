@@ -50,7 +50,7 @@ export async function tangani(req: Request, deps: DepsFungsi): Promise<Response>
   // Dipanggil sebagai /udcation/<rute> (atau /functions/v1/udcation/<rute> di belakang gerbang).
   const rute = url.pathname.replace(/^.*?\/udcation(?=\/|$)/, "").replace(/\/+$/, "");
   const ada = (m: string, r: string) => req.method === m && rute === r;
-  if (!ada("GET", "/dompet") && !ada("GET", "/profil") && !ada("POST", "/soal") && !ada("POST", "/jawab")
+  if (!ada("GET", "/dompet") && !ada("GET", "/profil") && !ada("GET", "/klasemen") && !ada("POST", "/duel") && !ada("POST", "/soal") && !ada("POST", "/jawab")
     && !ada("POST", "/diagnostik") && !ada("POST", "/aksi"))
     return galat(req, 404, "rute-tak-dikenal");
 
@@ -68,6 +68,9 @@ export async function tangani(req: Request, deps: DepsFungsi): Promise<Response>
     if (ada("GET", "/dompet")) return json(req, 200, await deps.gudang.dompet(pengguna.id));
     // Tanggal selalu dari jam server; tidak ada masukan klien yang diteruskan.
     if (ada("GET", "/profil")) return json(req, 200, await inti.profil(siswa));
+
+    if (ada("GET", "/klasemen")) return hasil(await inti.klasemen(siswa));
+    if (rute === "/duel") return hasil(await inti.duelMulai(siswa));
 
     const b = await bacaBody(req);
     if (rute === "/aksi") return hasil(await inti.aksi(siswa, b));
