@@ -6,15 +6,18 @@ export const gambar = (nama: string): string => url[nama] ?? "";
 export const adaGambar = (nama: string): boolean => nama in url;
 
 const PAKAIAN: Record<string, string> = {
-  beskap: "baju-blangkon", "baju-kurung": "baju-hijab", "payas-agung": "baju-udeng", "kebaya-kartini": "baju-kebaya",
+  beskap: "baju-blangkon", "baju-kurung": "baju-kurung", ulos: "baju-ulos", "baju-bodo": "baju-bodo",
+  "payas-agung": "baju-udeng", "kebaya-kartini": "baju-kebaya",
 };
-/** Pakaian yang belum digambar (ulos, baju bodo) memakai sosok netral; layar menambahkan ikonnya. */
+/** Pakaian baru yang belum digambar memakai sosok netral; layar menambahkan ikonnya. */
 export const gambarPakaian = (id: string | null): string => (id && PAKAIAN[id]) || "baju-songkok";
 export const pakaianDigambar = (id: string): boolean => id in PAKAIAN;
 
-/** Raja yang belum punya gambar tokoh tampil sebagai mahkota. */
+/** Tokoh baru yang belum digambar tampil sebagai mahkota. */
 export const gambarTokoh = (id: string): string => (adaGambar(id) ? id : "mahkota");
-export const gambarPeninggalan = (id: string): string => (id.startsWith("candi") ? "candi" : id.startsWith("kitab") ? "lontar" : id.startsWith("arca") ? "gapura" : "yupa");
+/** Peninggalan memakai gambar bernama sama dengan id-nya; dua yang lama punya nama berkas sendiri. */
+const PENINGGALAN: Record<string, string> = { "prasasti-yupa": "yupa", "kitab-negarakertagama": "lontar" };
+export const gambarPeninggalan = (id: string): string => PENINGGALAN[id] ?? (adaGambar(id) ? id : "yupa");
 
 const PENANTANG: Record<string, { gambar: string; nama: string }> = {
   J07: { gambar: "malahayati", nama: "Malahayati" },

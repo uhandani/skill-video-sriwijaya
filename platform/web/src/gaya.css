@@ -123,7 +123,7 @@ th, td { padding: 6px 8px; border-bottom: 2px dashed var(--ungu); text-align: le
 .akar { display: inline-block; position: relative; padding-left: .56em; margin: 0 .08em; white-space: nowrap; }
 .akar > svg { position: absolute; left: 0; top: 0; width: .58em; height: 100%; overflow: visible; } .akar > svg path { fill: none; stroke: currentColor; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
 .akar-isi { display: inline-block; border-top: max(2px, .09em) solid currentColor; padding: .1em .14em 0 .06em; line-height: 1.1; }
-sup, sub { font-size: .64em; line-height: 0; } sup { vertical-align: .62em; } sub { vertical-align: -.28em; } .utuh { white-space: nowrap; } .op { margin: 0 .2em; }
+sup, sub { font-size: .64em; line-height: 0; } sup { vertical-align: .62em; } sub { vertical-align: -.28em; } .tak-putus { white-space: nowrap; } .op { margin: 0 .2em; }
 .soal-kecil { display: block; font-size: 1.05rem; font-weight: 400; line-height: 1.25; margin: 2px 0; } .soal-rumus { display: block; font-size: 1.34em; line-height: 1.12; margin: 0 0 2px; }
 .kotak-isi { display: inline-block; min-width: .72em; height: .92em; border: 2px dashed currentColor; opacity: .85; vertical-align: -.12em; line-height: .8; }
 .kursor { display: inline-block; width: 0; height: 1em; vertical-align: -.14em; outline: 1px solid var(--emas); animation: kedip-kursor 1.1s steps(1) infinite; } @keyframes kedip-kursor { 55% { opacity: 0; } }

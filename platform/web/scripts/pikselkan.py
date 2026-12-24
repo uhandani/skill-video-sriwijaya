@@ -1,8 +1,11 @@
-"""Ubah gambar 3D berlatar transparan menjadi sprite pixel asli (satu ukuran piksel, palet terbatas, garis luar 1 piksel).
+"""Ubah gambar 3D berlatar transparan di aset-sumber/ menjadi sprite pixel asli di src/aset/piksel/
+(satu ukuran piksel, palet terbatas, garis luar 1 piksel).
 
-Pakai: python3 scripts/pikselkan.py sumber.png src/aset/piksel/gajah-mada.png --tinggi 176 [--warna 56] [--rim 0.55]
+Pakai (dari platform/web, butuh Pillow): python3 scripts/pikselkan.py [nama …]
 """
-import argparse
+import sys
+from pathlib import Path
+
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter
 
 GARIS, EMAS = (0x12, 0x0C, 0x20), (0xF2, 0xB9, 0x3B)
@@ -18,7 +21,7 @@ def geser(a: Image.Image, dx: int, dy: int) -> Image.Image:
     return h
 
 
-def pikselkan(img: Image.Image, tinggi: int, warna: int = 56, rim: float = 0.55) -> Image.Image:
+def pikselkan(img: Image.Image, tinggi: int, warna: int = 40, rim: float = 0.2) -> Image.Image:
     img = img.convert("RGBA")
     alfa = img.getchannel("A").point(lambda v: 255 if v > 40 else 0)
     img = img.crop(alfa.getbbox())
@@ -30,8 +33,8 @@ def pikselkan(img: Image.Image, tinggi: int, warna: int = 56, rim: float = 0.55)
     r, g, b, a = (c.resize(ukuran, Image.Resampling.BOX) for c in (r, g, b, a))
     rgb = Image.new("RGB", ukuran)
     rgb.putdata([tuple(min(255, round(v * 255 / p[3])) if p[3] else 0 for v in p[:3]) for p in zip(titik(r), titik(g), titik(b), titik(a))])
-    rgb = ImageEnhance.Color(ImageEnhance.Contrast(rgb).enhance(1.08)).enhance(1.12).filter(ImageFilter.UnsharpMask(radius=1, percent=70, threshold=2))
-    isi = a.point(lambda v: 255 if v >= 118 else 0)
+    rgb = ImageEnhance.Contrast(rgb).enhance(1.06).filter(ImageFilter.UnsharpMask(radius=1, percent=70, threshold=2))
+    isi = a.point(lambda v: 255 if v >= 92 else 0)
 
     besar = (ukuran[0] + 2, tinggi)
     kanvas, topeng = Image.new("RGB", besar), Image.new("L", besar, 0)
@@ -56,11 +59,56 @@ def pikselkan(img: Image.Image, tinggi: int, warna: int = 56, rim: float = 0.55)
     return hasil
 
 
+def potong(lembar: Image.Image) -> list[Image.Image]:
+    """Pisahkan benda di satu lembar menurut baris & kolom kosong di antaranya (kiri→kanan, atas→bawah)."""
+    alfa = lembar.convert("RGBA").getchannel("A").point(lambda v: 255 if v > 40 else 0)
+
+    def ruas(a: Image.Image, tegak: bool) -> list[tuple[int, int]]:
+        garis = titik(a.resize((1, a.height) if tegak else (a.width, 1), Image.Resampling.BOX))
+        hasil, mulai = [], None
+        for i, v in enumerate([*garis, 0]):
+            if v and mulai is None:
+                mulai = i
+            elif not v and mulai is not None:
+                if i - mulai > 20:  # lewati bintik
+                    hasil.append((mulai, i))
+                mulai = None
+        return hasil
+
+    return [lembar.crop((x0, y0, x1, y1)) for y0, y1 in ruas(alfa, True) for x0, x1 in ruas(alfa.crop((0, y0, alfa.width, y1)), False)]
+
+
+def ikon(img: Image.Image, lebar: int = 96, tinggi: int = 66) -> Image.Image:
+    """Ikon museum: kanvas sama besar, benda berdiri di garis bawah."""
+    k = img.convert("RGBA").getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
+    t = min(tinggi, int((lebar - 2) * (k[3] - k[1]) / (k[2] - k[0])))
+    s = pikselkan(img, t, 32, 0.15)
+    kanvas = Image.new("RGBA", (lebar, tinggi), (0, 0, 0, 0))
+    kanvas.paste(s, ((lebar - s.width) // 2, tinggi - s.height))
+    return kanvas
+
+
+TOKOH = ["mulawarman", "purnawarman", "balaputradewa", "samaratungga", "kertanagara"]
+PAKAIAN = ["baju-ulos", "baju-bodo", "baju-kurung"]
+LEMBAR = {
+    "museum-prasasti": ["lesong-batu", "prasasti-ciaruteun", "prasasti-tugu", "prasasti-kedukan-bukit", "prasasti-talang-tuo", "arca-prajnaparamita"],
+    "museum-candi": ["candi-borobudur", "candi-prambanan", "candi-singasari", "candi-bajang-ratu"],
+}
+
 if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("sumber"); p.add_argument("hasil")
-    p.add_argument("--tinggi", type=int, default=176); p.add_argument("--warna", type=int, default=56); p.add_argument("--rim", type=float, default=0.55)
-    a = p.parse_args()
-    h = pikselkan(Image.open(a.sumber), a.tinggi, a.warna, a.rim)
-    h.save(a.hasil, optimize=True)
-    print(a.hasil, h.size, len(h.getcolors(1 << 20)), "warna")
+    akar = Path(__file__).resolve().parent.parent
+    pilih = sys.argv[1:]
+
+    def simpan(nama: str, s: Image.Image) -> None:
+        s.save(akar / "src/aset/piksel" / f"{nama}.png", optimize=True)
+        print(nama, s.size, len(s.getcolors(1 << 20)), "warna")
+
+    for nama, tinggi in [*((n, 114) for n in TOKOH), *((n, 98) for n in PAKAIAN)]:
+        if not pilih or nama in pilih:
+            simpan(nama, pikselkan(Image.open(akar / f"aset-sumber/{nama}.webp"), tinggi))
+    for lembar, isi in LEMBAR.items():
+        if not pilih or lembar in pilih:
+            benda = potong(Image.open(akar / f"aset-sumber/{lembar}.webp"))
+            assert len(benda) == len(isi), f"{lembar}: {len(benda)} benda, harusnya {len(isi)}"
+            for nama, b in zip(isi, benda):
+                simpan(nama, ikon(b))

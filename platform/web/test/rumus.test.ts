@@ -110,19 +110,20 @@ describe("kotak jawaban ala Equation", () => {
     }
   });
   it("tombol acak tidak pernah merusak pasangan kotak", () => {
+    const rusak: string[] = [];
     let x = 7; const acak = (n: number) => (x = (x * 48271) % 2147483647) % n;
     const kunci: Kunci[] = ["pecahan", "campuran", "akar", "hapus", "hapus", "hapusDepan", "kiri", "kanan", { ketik: "3" }, { ketik: "x" }, { ketik: "+" }, { ketik: "²" }, { ketik: "(" }, { ketik: ")" }];
     for (let n = 0; n < 400; n++) {
       let i: Isi = { s: "", k: 0 };
       for (let m = 0; m < 30; m++) {
         i = sunting(i, kunci[acak(kunci.length)]);
-        expect(rapikan(i.s), i.s).toBe(i.s);
-        expect(i.k).toBeGreaterThanOrEqual(0); expect(i.k).toBeLessThanOrEqual(i.s.length);
-        html(i.s, true); expect(keLinear(i.s)).not.toMatch(/[[\]]/);
+        html(i.s, true);
+        if (rapikan(i.s) !== i.s || !(i.k >= 0 && i.k <= i.s.length) || /[[\]]/.test(keLinear(i.s))) rusak.push(`${i.s} @${i.k}`);
       }
     }
+    expect(rusak).toEqual([]);
     expect(rapikan("[3]/[7")).toBe("3/7");
-  });
+  }, 20_000);
   it("yang terlihat = yang dinilai server (300 rumus acak)", () => {
     let x = 11; const acak = (n: number) => (x = (x * 48271) % 2147483647) % n;
     type R = { s: string; n(v: Record<string, number>): number };

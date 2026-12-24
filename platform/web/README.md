@@ -49,6 +49,7 @@ Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/ske
 | `src/game/sprit.tsx` | sprit kecil yang digambar lewat kode: api, peti, kapal, awan, pengeras suara |
 | `src/game/julukan.ts`, `kartuRapor.ts` | julukan dari gaya main; kartu "Rapor Pendekar" 1080×1920 di Canvas |
 | `src/aset/piksel/` | ilustrasi pixel (tokoh, bangunan, material, peta); dipetakan ke id konten di `src/game/gambar.ts` |
+| `aset-sumber/` + `scripts/pikselkan.py` | gambar 3D asli (raja, pakaian adat, lembar museum) dan skrip yang mengubahnya menjadi sprite; tidak ikut ke aplikasi. `gajah-mada.webp` adalah contoh gaya dewasa yang tidak dipakai (pemilik memilih gaya chibi) |
 | `supabase/skema.sql`, `migrasi-02-server.sql`, `migrasi-03-game.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; tabel game & `terapkan_aksi`; uji keamanan |
 | `supabase/functions/udcation/index.ts` | hasil bundel Edge Function (di-commit, jangan diedit) |
 | `scripts/bundel-fungsi.mjs`, `cek-bundel.mjs` | pembuat bundel itu; pemeriksa bundel usang (bagian dari `npm run cek`) |
@@ -86,6 +87,7 @@ Server tetap mengirim teks biasa (`1/2 + 3/4`, `√(2s/a)`, `v²`); tampilannya 
 - HP, perisai, dan angka serangan **hanya tampilan** (dihitung `tarung.ts` di HP). XP, combo, Mode Sakti, bonus bangunan,
   isi peti, skor duel, dan klasemen dihitung server.
 - "Tangkis Balik" memberi soal kembar (soal yang sudah dijawab tidak bisa dijawab ulang); benar = setengah serangan.
+- Gambar tokoh adalah kartun chibi rekaan, bukan potret asli (tertulis di layar Kartu Tokoh). Menambah tokoh, pakaian, atau peninggalan berarti menambah gambarnya juga: `test/gambar.test.ts` gagal kalau ada yang memakai gambar cadangan atau gambar yang sama.
 - Dialog bos di `../konten/game/jurus.json` adalah rekaan game (diberi label di layar), bukan kutipan sejarah.
 - Klasemen hanya sekelas, nama dipendekkan (`Ayu C.`), 5 teratas + posisi sendiri. Di demo, teman sekelas adalah contoh berlabel.
 - Kartu rapor hanya memuat nama depan, dibuat di HP, tidak diunggah.

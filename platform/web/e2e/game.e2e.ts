@@ -184,6 +184,17 @@ it("avatar, tokoh, museum, event kartini", async () => {
   await keLayar(p, /Museum/, /Museum/);
   await expect(p.getByTestId("peninggalan").count()).resolves.toBe(12);
   await expect(p.getByTestId("ensiklopedia").innerText()).resolves.toContain("0/12");
+  // Kartu yang sudah utuh: fakta panjang harus turun baris, tidak terpotong di tepi.
+  expect(await p.getByTestId("peninggalan").first().evaluate((el) => {
+    const uji = el.cloneNode(true) as HTMLElement;
+    uji.classList.add("utuh");
+    const kotak = Object.assign(document.createElement("div"), { className: "tahukah", innerHTML: `<p>${"fakta panjang ".repeat(20)}</p>` });
+    uji.append(kotak);
+    el.parentElement!.append(uji);
+    const meluap = kotak.scrollWidth - kotak.clientWidth;
+    uji.remove();
+    return meluap;
+  })).toBe(0);
   const yupa = p.locator('[data-testid="peninggalan"][data-id="prasasti-yupa"]');
   await expect(yupa.innerText()).resolves.toContain("Peninggalan misteri"); // nama asli disembunyikan sampai utuh
   await expect(yupa.innerText()).resolves.not.toMatch(/Yupa/);

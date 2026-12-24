@@ -15,7 +15,7 @@ export default function Tokoh() {
       return (
         <>
           <Judul kanan={<span className="sk">{daftar.filter((t) => terbuka(t.id)).length} / {daftar.length}</span>}>Kartu Tokoh</Judul>
-          <p className="redup">Kuasai kerajaan untuk membuka tokoh penjaganya.</p>
+          <p className="redup">Kuasai kerajaan untuk membuka tokoh penjaganya. Gambar tokoh adalah kartun rekaan, bukan potret asli.</p>
           <div className="kartu-tokoh-daftar">
             {daftar.map((t) => {
               const buka = terbuka(t.id);

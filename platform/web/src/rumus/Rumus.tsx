@@ -89,14 +89,14 @@ export default function Rumus({ teks, jawaban = false, kursor }: { teks: string;
   const d = urai(teks, { jawaban });
   if (!jawaban) return <>{gumpal(d).map((g, i) => {
     const isi = <Deret key={i} d={g} jawaban={false} letak={null} />;
-    return g.length > 1 ? <span key={i} className="utuh">{isi}</span> : isi;
+    return g.length > 1 ? <span key={i} className="tak-putus">{isi}</span> : isi;
   })}</>;
   return <Deret d={d} jawaban letak={kursor === undefined ? null : letakKursor(d, kursor)} />;
 }
 
 /** Jawaban siswa yang tersimpan; mode langkah tersimpan satu langkah per baris. */
 export function JawabanTeks({ teks }: { teks: string }) {
-  return <>{teks.split("\n").map((b, i) => <span key={i} className="utuh">{i > 0 && " → "}<Rumus teks={b} jawaban /></span>)}</>;
+  return <>{teks.split("\n").map((b, i) => <span key={i} className="tak-putus">{i > 0 && " → "}<Rumus teks={b} jawaban /></span>)}</>;
 }
 
 /** Isi soal: rumus utama tampil besar di baris sendiri, perintah & catatan lebih kecil. */
