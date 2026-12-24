@@ -7,6 +7,8 @@ import { gambarKartu, type IsiKartu } from "../game/kartuRapor";
 import { bunyi } from "../game/suara";
 
 const BERKAS = "rapor-pendekar-udcation.png";
+/** Build pratinjau berjalan dalam bingkai artefak yang memblokir unduhan & menu berbagi. */
+const PRATINJAU = import.meta.env.VITE_DEMO_PAKSA === "1";
 
 /** Tombol "Bagikan Kartu" + lembar pratinjau: bagikan (menu HP), unduh PNG, atau tekan lama gambarnya. */
 export function BagikanKartu({ teks = "Bagikan Kartu" }: { teks?: string }) {
@@ -58,7 +60,7 @@ function Lembar({ tutup }: { tutup(): void }) {
     return () => { hidup = false; if (url) URL.revokeObjectURL(url); };
   }, [data, layanan, pengguna, demo]);
 
-  const bisaBagi = !!png && typeof navigator.canShare === "function" && navigator.canShare({ files: [png.berkas] });
+  const bisaBagi = !PRATINJAU && !!png && typeof navigator.canShare === "function" && navigator.canShare({ files: [png.berkas] });
   async function bagikan() {
     if (!png || !isi) return;
     try {
@@ -77,8 +79,8 @@ function Lembar({ tutup }: { tutup(): void }) {
             <>
               <img className="kartu-rapor" data-testid="kartu-rapor" src={png.url} alt={`Rapor Pendekar ${isi.nama}: ${isi.gelar}, julukan ${isi.julukan}`} />
               {bisaBagi && <p><button className="tombol emas penuh" onClick={() => void bagikan()}>Bagikan ke Story / WA</button></p>}
-              <p><a className={`tombol penuh${bisaBagi ? "" : " emas"}`} href={png.url} download={BERKAS}>Unduh PNG</a></p>
-              <p className="redup tengah">Atau tekan lama gambarnya, lalu simpan. Kartu hanya memuat nama depanmu.</p>
+              {!PRATINJAU && <p><a className={`tombol penuh${bisaBagi ? "" : " emas"}`} href={png.url} download={BERKAS}>Unduh PNG</a></p>}
+              <p className="redup tengah">{PRATINJAU ? "Tekan lama gambarnya, lalu simpan." : "Atau tekan lama gambarnya, lalu simpan."} Kartu hanya memuat nama depanmu.</p>
               {pesan && <p className="redup" role="status">{pesan}</p>}
             </>
           )}
