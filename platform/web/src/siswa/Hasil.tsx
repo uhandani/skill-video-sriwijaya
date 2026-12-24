@@ -1,3 +1,4 @@
+import Rumus from "../rumus/Rumus";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useApp } from "../konteks";
@@ -30,7 +31,7 @@ export default function Hasil() {
       </div>
       <section className="kartu daftar-simpul">
         {simpulJalur(jalur).map((s) => (
-          <p key={s.id}><Titik status={status[s.id]} /> <span>{s.nama}</span> <b className={`teks-${status[s.id] ?? "belum"}`}>{status[s.id] ?? "belum"}</b></p>
+          <p key={s.id}><Titik status={status[s.id]} /> <span><Rumus teks={s.nama} /></span> <b className={`teks-${status[s.id] ?? "belum"}`}>{status[s.id] ?? "belum"}</b></p>
         ))}
       </section>
       {mulai

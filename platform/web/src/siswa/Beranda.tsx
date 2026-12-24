@@ -1,3 +1,4 @@
+import Rumus from "../rumus/Rumus";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../konteks";
@@ -26,7 +27,7 @@ export default function Beranda() {
             <div className="jalur-kepala"><h3>{NAMA_JALUR[j]}</h3><span className="sk">{j}</span></div>
             <p className="deret-titik">{ss.map((s) => <Titik key={s.id} status={status[s.id]} />)}</p>
             {!sudahTes && <Link className="tombol emas" to={`/tes/${j}`}>Mulai tes (±{Math.round(ss.length * 1.2)} menit)</Link>}
-            {sudahTes && berikut && <Link className="tombol" to={`/latihan/${berikut}`}>Lanjut latihan: {PETA.simpul.find((s) => s.id === berikut)?.nama}</Link>}
+            {sudahTes && berikut && <Link className="tombol" to={`/latihan/${berikut}`}>Lanjut latihan: <Rumus teks={PETA.simpul.find((s) => s.id === berikut)?.nama ?? ""} /></Link>}
             {sudahTes && !berikut && <p><b>Semua simpul kuasai.</b> Mantap!</p>}
             {sudahTes && <p><Link to={`/tes/${j}`}>Ulang tes</Link></p>}
           </section>

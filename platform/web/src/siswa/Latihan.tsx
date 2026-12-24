@@ -14,7 +14,9 @@ import Percikan from "../game/Percikan";
 import { bunyi } from "../game/suara";
 import { batasKritis, serang, tarungBaru, type Tarung } from "../game/tarung";
 import { BagikanKartu } from "./KartuRapor";
-import IsianJawaban from "./IsianJawaban";
+import Rumus, { SoalTeks } from "../rumus/Rumus";
+import { keLinear } from "../rumus/urai";
+import IsianJawaban, { IsianLangkah } from "./IsianJawaban";
 import KartuModul from "./KartuModul";
 import HadiahChip from "./HadiahChip";
 
@@ -77,7 +79,7 @@ function Latihan() {
   useEffect(() => { void soalBaru(); return () => urutan.batal(); }, [soalBaru, urutan]);
 
   if (!info) return <p>Simpul tidak dikenal. <Link to="/">Kembali</Link></p>;
-  if (galat) return <main><Judul>{info.nama}</Judul><p className="galat" role="alert">{galat}</p></main>;
+  if (galat) return <main><Judul><Rumus teks={info.nama} /></Judul><p className="galat" role="alert">{galat}</p></main>;
   if (!riwayat) return <p className="redup">Memuat…</p>;
   const awalPersamaan = soal && simpul.startsWith("J12") ? persamaanSoal(soal.teks) : null;
 
@@ -111,7 +113,7 @@ function Latihan() {
           <Percikan picu={1} y={0.35} jumlah={90} warna={["#f2b93b", "#ffe08a", "#3fbf77", "#e0566a", "#fff3d6"]} />
           <h2>Lancar!</h2>
           <Px nama="baju-udeng" className="lompat" tinggi={180} />
-          <p>Kamu sudah menguasai <b>{info.nama}</b>. Satu anak tangga terisi.</p>
+          <p>Kamu sudah menguasai <b><Rumus teks={info.nama} /></b>. Satu anak tangga terisi.</p>
           {hasil && <HadiahChip hadiah={hasil.hadiah} kepingKerajaan={hasil.kepingKerajaan} />}
         </section>
         <LanjutSimpul jalur={info.jalur} statusTambahan={status} />
@@ -123,7 +125,7 @@ function Latihan() {
   const benarSimpul = riwayat.slice(-10).filter((r) => r.benar).length;
   return (
     <main className="tarung">
-      <Judul kecil={`Simpul ${simpul}`}>{info.nama}</Judul>
+      <Judul kecil={`Simpul ${simpul}`}><Rumus teks={info.nama} /></Judul>
       <Arena jalur={info.jalur} tarung={tarung} musikNyala={!lihatModul} />
       <p className="redup tengah arena-ket">Kuasai: benar <b>{benarSimpul}/10</b> · di bawah {batasKritis(info.targetDetik)} detik = <b>KRITIS</b></p>
       {pesan && <p className="redup" role="status">{pesan}</p>}
@@ -138,21 +140,15 @@ function Latihan() {
           {tarung.tangkis && !hasil && <p className="pita-tangkis sk" role="status">Tangkis balik! Benar = setengah serangan</p>}
           <div className="kertas">
             <p className="sk">Soal</p>
-            <p className="soal" data-testid="soal" data-soal-id={soal.soalId} data-pola-contoh={contoh ?? undefined}>{soal.teks}</p>
+            <p className="soal" data-testid="soal" data-soal-id={soal.soalId} data-pola-contoh={contoh ?? undefined}><SoalTeks teks={soal.teks} /></p>
             {!hasil && <div className="bilah-kritis" key={mulai} aria-hidden="true"><span style={{ animationDuration: `${batasKritis(info.targetDetik)}s` }} /></div>}
           </div>
           {!hasil && !langkahMode && (
-            <IsianJawaban nilai={jawab} ubah={setJawab} kirim={() => void periksa({ teks: jawab })} nonaktif={sibuk} />
+            <IsianJawaban soal={soal.teks} nilai={jawab} ubah={setJawab} kirim={() => void periksa({ teks: keLinear(jawab) })} nonaktif={sibuk} />
           )}
           {!hasil && langkahMode && awalPersamaan && (
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              void periksa({ langkah: langkah.split("\n").map((s) => s.trim().replace(/−/g, "-")).filter(Boolean) });
-            }}>
-              <label htmlFor="langkah" className="redup">Satu langkah per baris, akhiri dengan x = …</label>
-              <textarea id="langkah" className="isian" rows={4} maxLength={500} value={langkah} onChange={(e) => setLangkah(e.target.value)} placeholder={"2x = 8\nx = 4"} disabled={sibuk} />
-              <p><button className="tombol penuh" disabled={sibuk || !langkah.trim()}>Periksa</button></p>
-            </form>
+            <IsianLangkah nilai={langkah} ubah={setLangkah} nonaktif={sibuk}
+              kirim={() => void periksa({ langkah: langkah.split("\n").map((b) => keLinear(b).trim().replace(/−/g, "-")).filter(Boolean) })} />
           )}
           {!hasil && awalPersamaan && (
             <p><button className="tombol garis" type="button" onClick={() => setLangkahMode(!langkahMode)}>{langkahMode ? "Jawab langsung" : "Tulis langkah"}</button></p>
@@ -179,7 +175,7 @@ function Umpan({ hasil, tarung, bos, tunjuk, setTunjuk, soalBaru, ulangi }: {
   );
   if (hasil.status === "tak-terbaca") return (
     <div className="umpan">
-      <p>Jawabanmu belum terbaca. Contoh penulisan: <code>3/4</code>, <code>1 1/2</code>, <code>-2</code>, <code>s/v</code>, <code>√(2E/m)</code>.</p>
+      <p>Jawabanmu belum terbaca. Isi semua kotak yang masih kosong. Contoh: <Rumus teks="3/4" />, <Rumus teks="1 1/2" />, <Rumus teks="−2" />, <Rumus teks="s/v" />, <Rumus teks="√(2E/m)" />.</p>
       <button className="tombol penuh" onClick={ulangi}>Perbaiki jawaban</button>
     </div>
   );
@@ -188,7 +184,7 @@ function Umpan({ hasil, tarung, bos, tunjuk, setTunjuk, soalBaru, ulangi }: {
       <span className="jurus-potret"><Px nama={bos.gambar} /></span>
       <div className="balon">
         <p className="sk">{bos.nama} · Jurus {aksi.jurus.jurus}</p>
-        <p>“{aksi.jurus.dialog}”</p>
+        <p>“<Rumus teks={aksi.jurus.dialog} />”</p>
       </div>
     </div>
   );
@@ -200,9 +196,9 @@ function Umpan({ hasil, tarung, bos, tunjuk, setTunjuk, soalBaru, ulangi }: {
       {balasan}
       {tenaga}
       {hasil.jatuhDi !== null && <p className="redup">Langkah ke-{hasil.jatuhDi + 1} meleset.</p>}
-      <p data-testid="umpan-sebut">{hasil.umpan.sebut}</p>
+      <p data-testid="umpan-sebut"><Rumus teks={hasil.umpan.sebut} /></p>
       {!tunjuk && <button className="tombol garis" onClick={() => setTunjuk(true)}>Tunjukkan caranya</button>}
-      {tunjuk && <p data-testid="umpan-tunjukkan">{hasil.umpan.tunjukkan}</p>}
+      {tunjuk && <p data-testid="umpan-tunjukkan"><Rumus teks={hasil.umpan.tunjukkan} /></p>}
       <p><button className="tombol emas penuh besar" onClick={soalBaru}>⛨ Tangkis Balik (Coba Lagi)</button></p>
     </div>
   );

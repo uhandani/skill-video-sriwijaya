@@ -1,3 +1,4 @@
+import Rumus, { JawabanTeks } from "../rumus/Rumus";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useApp } from "../konteks";
@@ -60,7 +61,7 @@ export default function Dasbor() {
                 <thead><tr><th>Simpul</th><th>Jawaban</th><th>Hasil</th><th>Detik</th></tr></thead>
                 <tbody>
                   {isi.jawaban.filter((x) => x.siswaId === pilih).slice(-50).reverse().map((x) => (
-                    <tr key={x.id}><td>{x.simpul}</td><td>{x.teksJawaban}</td><td>{x.status === "pola" ? x.polaId : x.status}</td><td>{x.detik}</td></tr>
+                    <tr key={x.id}><td>{x.simpul}</td><td><JawabanTeks teks={x.teksJawaban} /></td><td>{x.status === "pola" ? x.polaId : x.status}</td><td>{x.detik}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -75,7 +76,7 @@ export default function Dasbor() {
           {polaTerbanyak(isi.jawaban).map((p) => (
             <details key={p.polaId}>
               <summary><b>{p.jumlah}×</b> {p.nama} <span className="redup">({p.polaId})</span></summary>
-              <p className="redup">{umpanPola(p.polaId)?.sebut}</p>
+              <p className="redup"><Rumus teks={umpanPola(p.polaId)?.sebut ?? ""} /></p>
             </details>
           ))}
         </section>
@@ -88,7 +89,7 @@ export default function Dasbor() {
             <thead><tr><th>Siswa</th><th>Simpul</th><th>Soal (templat · seed)</th><th>Jawaban</th></tr></thead>
             <tbody>
               {takDikenal(isi.jawaban).map((x) => (
-                <tr key={x.id}><td>{nama.get(x.siswaId)}</td><td>{x.simpul}</td><td>{x.templatId} · {x.seed}</td><td><b>{x.teksJawaban}</b></td></tr>
+                <tr key={x.id}><td>{nama.get(x.siswaId)}</td><td>{x.simpul}</td><td>{x.templatId} · {x.seed}</td><td><b><JawabanTeks teks={x.teksJawaban} /></b></td></tr>
               ))}
             </tbody>
           </table>
@@ -101,7 +102,7 @@ export default function Dasbor() {
             <thead><tr><th>Simpul</th><th>Rata-rata</th><th>Target</th><th>n</th></tr></thead>
             <tbody>
               {waktuPerSimpul(isi.jawaban).map((w) => (
-                <tr key={w.simpul}><td>{w.simpul} {infoSimpul(w.simpul)?.nama}</td><td style={{ color: w.rataDetik > w.target ? "var(--bolong)" : undefined }}>{w.rataDetik} dtk</td><td>{w.target} dtk</td><td>{w.n}</td></tr>
+                <tr key={w.simpul}><td>{w.simpul} <Rumus teks={infoSimpul(w.simpul)?.nama ?? ""} /></td><td style={{ color: w.rataDetik > w.target ? "var(--bolong)" : undefined }}>{w.rataDetik} dtk</td><td>{w.target} dtk</td><td>{w.n}</td></tr>
               ))}
             </tbody>
           </table>

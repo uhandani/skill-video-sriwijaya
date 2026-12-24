@@ -6,6 +6,8 @@ import { JALUR_UJI, NAMA_JALUR } from "../konten";
 import { GalatDitinggalkan, GalatLayanan, jawabSabar } from "../sinyal";
 import type { SoalTampil } from "../data/layanan";
 import { Judul, Px } from "../game/Piksel";
+import { SoalTeks } from "../rumus/Rumus";
+import { keLinear } from "../rumus/urai";
 import IsianJawaban from "./IsianJawaban";
 
 const pesanGalat = (e: unknown) =>
@@ -47,7 +49,7 @@ export default function Diagnostik() {
     if (!soal || !layanan) return;
     setSibuk(true); setPesan("");
     try {
-      const h = await jawabSabar(layanan, soal.soalId, { teks: jawab }, Math.round((Date.now() - mulai) / 100) / 10);
+      const h = await jawabSabar(layanan, soal.soalId, { teks: keLinear(jawab) }, Math.round((Date.now() - mulai) / 100) / 10);
       aturDompet(h.dompet);
       if (h.berikut) {
         setSoal({ ...h.berikut, nomor: soal.nomor + 1 });
@@ -77,9 +79,9 @@ export default function Diagnostik() {
       <section className="papan-soal">
         <div className="kertas">
           <p className="sk">Soal {soal.nomor}</p>
-          <p className="soal" data-testid="soal">{soal.teks}</p>
+          <p className="soal" data-testid="soal"><SoalTeks teks={soal.teks} /></p>
         </div>
-        <IsianJawaban nilai={jawab} ubah={setJawab} kirim={() => void periksa()} nonaktif={sibuk} />
+        <IsianJawaban soal={soal.teks} nilai={jawab} ubah={setJawab} kirim={() => void periksa()} nonaktif={sibuk} />
       </section>
     </main>
   );

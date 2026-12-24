@@ -1,27 +1,31 @@
-import type { RefObject } from "react";
+import type { ReactNode } from "react";
+import type { Kunci } from "../rumus/editor";
 
-const TOMBOL = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "/", "−", ",", "(", ")", "²", "√", "x", "="];
+const Kotak = () => <i className="ikon-kotak" />;
+const IkonPecahan = () => <span className="ikon-pecahan"><Kotak /><Kotak /></span>;
+type Tombol = { kunci: Kunci; isi: ReactNode; label?: string; jenis?: string };
+const ketik = (s: string, isi = s): Tombol => ({ kunci: { ketik: s }, isi });
 
-/** Papan tombol: angka & simbol disisipkan di posisi kursor; tanpa fokus di isian, di akhir (papan ketik HP tidak ikut terbuka). */
-export default function PapanBantu({ isian, nilai, ubah }: { isian: RefObject<HTMLInputElement | null>; nilai: string; ubah(v: string): void }) {
-  function sunting(sisip: string | null) {
-    const el = isian.current;
-    if (el?.disabled) return;
-    const fokus = !!el && document.activeElement === el;
-    let a = fokus ? el.selectionStart ?? nilai.length : nilai.length;
-    const b = fokus ? el.selectionEnd ?? nilai.length : nilai.length;
-    if (sisip === null && a === b) a = Math.max(0, a - 1);
-    const kini = nilai.slice(0, a) + (sisip ?? "") + nilai.slice(b);
-    if (kini.length > 500) return;
-    ubah(kini);
-    const k = a + (sisip?.length ?? 0);
-    if (fokus) requestAnimationFrame(() => el.setSelectionRange(k, k));
-  }
+const TOMBOL: Tombol[] = [
+  ..."12345".split("").map((x) => ketik(x)), { kunci: "hapus", isi: "⌫", label: "Hapus", jenis: "hapus" },
+  ..."67890".split("").map((x) => ketik(x)), ketik(","),
+  { kunci: "pecahan", isi: <IkonPecahan />, label: "Pecahan", jenis: "bentuk" },
+  { kunci: "campuran", isi: <><Kotak /><IkonPecahan /></>, label: "Pecahan campuran", jenis: "bentuk" },
+  { kunci: "akar", isi: <span className="ikon-akar"><Kotak /></span>, label: "Akar", jenis: "bentuk" },
+  { kunci: { ketik: "²" }, isi: <><Kotak /><sup>2</sup></>, label: "Pangkat dua", jenis: "bentuk" },
+  { kunci: "kiri", isi: "◀", label: "Kursor ke kiri", jenis: "arah" }, { kunci: "kanan", isi: "▶", label: "Kursor ke kanan", jenis: "arah" },
+  ketik("+"), ketik("-", "−"), ketik("="), ketik("x"), ketik("("), ketik(")"),
+];
+
+/** Papan rumus: angka, bentuk (pecahan, campuran, akar, pangkat), panah kursor, dan huruf rumus bila soalnya tentang rumus. */
+export default function PapanBantu({ tekan, huruf = [] }: { tekan(k: Kunci): void; huruf?: string[] }) {
   return (
     // mousedown dicegah agar isian tidak kehilangan fokus & kursor
     <div className="papan" onMouseDown={(e) => e.preventDefault()}>
-      {TOMBOL.map((t) => <button key={t} type="button" onClick={() => sunting(t === "−" ? "-" : t)}>{t}</button>)}
-      <button type="button" aria-label="Hapus" className="hapus" onClick={() => sunting(null)}>◀</button>
+      {huruf.length > 0 && (
+        <div className="papan-huruf">{huruf.map((h) => <button key={h} type="button" onClick={() => tekan({ ketik: h })}>{h}</button>)}</div>
+      )}
+      {TOMBOL.map((t, i) => <button key={i} type="button" aria-label={t.label} className={t.jenis} onClick={() => tekan(t.kunci)}>{t.isi}</button>)}
     </div>
   );
 }

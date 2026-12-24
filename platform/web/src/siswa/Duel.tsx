@@ -8,6 +8,8 @@ import { Judul, Px } from "../game/Piksel";
 import Percikan, { guncang } from "../game/Percikan";
 import { bunyi, musik } from "../game/suara";
 import { batasKritis } from "../game/tarung";
+import Rumus, { SoalTeks } from "../rumus/Rumus";
+import { keLinear } from "../rumus/urai";
 import IsianJawaban from "./IsianJawaban";
 import { DaftarPeringkat, TantangTeman, kejar } from "./PapanKlasemen";
 
@@ -78,7 +80,7 @@ export default function Duel() {
     setSibuk(true);
     try {
       const detik = Math.round((Date.now() - mulaiSoal.current) / 100) / 10;
-      const h = await jawabSabar(layanan, soal.soalId, { teks: jawab }, detik);
+      const h = await jawabSabar(layanan, soal.soalId, { teks: keLinear(jawab) }, detik);
       aturDompet(h.dompet); // hadiah tetap masuk walau waktu keburu habis
       if (s !== sesi.current) return;
       if (h.status === "tak-terbaca") { setKilas((k) => ({ n: (k?.n ?? 0) + 1, teks: "Belum terbaca. Contoh: 3/4", baik: false })); return; }
@@ -111,13 +113,13 @@ export default function Duel() {
         <div className="duel-skor"><span className="sk redup">Combo</span><b>{skor.combo}×</b></div>
       </div>
       <div className="bilah duel-bilah"><span style={{ width: `${(sisa / DUEL.detik) * 100}%` }} /></div>
-      <p className={`duel-kilas${kilas ? (kilas.baik ? " baik" : " buruk") : ""}`} key={kilas?.n ?? 0} role="status" data-testid="duel-kilas">{kilas?.teks ?? "Gas! Jawab sebanyak-banyaknya."}</p>
+      <p className={`duel-kilas${kilas ? (kilas.baik ? " baik" : " buruk") : ""}`} key={kilas?.n ?? 0} role="status" data-testid="duel-kilas">{kilas ? <Rumus teks={kilas.teks} /> : "Gas! Jawab sebanyak-banyaknya."}</p>
       <section className="papan-soal">
         <div className="kertas">
           <p className="sk">Soal {skor.benar + skor.salah + 1}</p>
-          <p className="soal" data-testid="soal" data-soal-id={soal.soalId} data-pola-contoh={contoh ?? undefined}>{soal.teks}</p>
+          <p className="soal" data-testid="soal" data-soal-id={soal.soalId} data-pola-contoh={contoh ?? undefined}><SoalTeks teks={soal.teks} /></p>
         </div>
-        <IsianJawaban nilai={jawab} ubah={setJawab} kirim={() => void periksa()} nonaktif={sibuk} />
+        <IsianJawaban soal={soal.teks} nilai={jawab} ubah={setJawab} kirim={() => void periksa()} nonaktif={sibuk} />
       </section>
     </main>
   );

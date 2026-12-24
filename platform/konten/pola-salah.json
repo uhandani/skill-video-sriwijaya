@@ -182,7 +182,7 @@
   "id": "PERS-BAGI-BUKAN-KALI",
   "simpul": "J12-07",
   "nama": "Membagi, padahal harus dikali",
-  "sebut": "Sepertinya kamu membagi lagi. Untuk menghilangkan '/a', kebalikannya dikali a.",
+  "sebut": "Sepertinya kamu membagi lagi. Untuk menghilangkan 'dibagi a', kebalikannya dikali a.",
   "tunjukkan": "x/4 = 3 → x = 3 × 4 = 12. Cek: 12/4 = 3 ✓."
  },
  {
@@ -243,7 +243,7 @@
   "simpul": "J13-03",
   "nama": "Membagi hanya satu suku",
   "sebut": "Sepertinya hanya v yang kamu bagi dengan t, sedangkan u tertinggal.",
-  "tunjukkan": "Pindahkan u dulu: v − u = a·t. Lalu seluruh ruas kiri dibagi t: a = (v − u)/t. Tanda kurung itu penting."
+  "tunjukkan": "Pindahkan u dulu: v − u = a·t. Lalu seluruh ruas kiri dibagi t: a = (v − u)/t. Seluruh v − u harus ada di atas garis pecahan."
  },
  {
   "id": "RUMUS-LUPA-KONSTANTA",

@@ -33,7 +33,7 @@ it("alur siswa: masuk → gabung → diagnostik → hasil → latihan dengan fee
   await p.getByRole("button", { name: "Mulai soal" }).click();
 
   // tombol bantu menyisipkan simbol
-  await p.getByRole("button", { name: "²" }).click();
+  await p.getByRole("button", { name: "Pangkat dua" }).click();
   expect(await p.getByLabel("Jawaban").inputValue()).toBe("²");
 
   const soalAwal = await p.getByTestId("soal").innerText();

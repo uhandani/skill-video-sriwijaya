@@ -72,7 +72,16 @@ memakai antarmuka `Layanan`:
   "Kembali ke beranda" (menghentikan pengulangan: panggilan ditolak dengan `GalatDitinggalkan`). Tidak ada latihan offline dan tidak ada antrean jawaban: tanpa sinyal, siswa menunggu.
 - `jawabSabar` mengirim ulang `soalId` yang sama bila server menjawab `terlalu-cepat` (jeda antarjawaban < 2 dtk).
 
-### Tarung, duel, dan berbagi
+### Rumus bertingkat (seperti Equation di Word)
+
+Server tetap mengirim teks biasa (`1/2 + 3/4`, `√(2s/a)`, `v²`); tampilannya disusun di klien, tanpa pustaka rumus.
+
+- `src/rumus/urai.ts`: teks → pecahan bersusun, pecahan campuran, akar, pangkat, indeks. Kata biasa (`kali/bagi`) dibiarkan. `keLinear` mengubah isi kotak jawaban kembali ke teks yang dinilai server.
+- `src/rumus/Rumus.tsx`: `<Rumus teks="…" />` untuk semua teks yang memuat operasi MTK (`jawaban` = tulisan siswa), `<SoalTeks>` untuk soal.
+- `src/rumus/editor.ts` + `KotakRumus.tsx`: kotak jawaban. Kotak isian ditulis `[ ]`: `[3]/[7]`, `1 [3]/[4]`, `√[2s]`. Papan ketik fisik tetap bisa (`3/7` langsung menjadi pecahan).
+- Teks soal, umpan, atau modul baru cukup ditulis biasa. `test/rumus.test.ts` gagal bila masih ada garis miring atau `^` yang tersisa di tampilan.
+
+## Tarung, duel, dan berbagi
 
 - HP, perisai, dan angka serangan **hanya tampilan** (dihitung `tarung.ts` di HP). XP, combo, Mode Sakti, bonus bangunan,
   isi peti, skor duel, dan klasemen dihitung server.

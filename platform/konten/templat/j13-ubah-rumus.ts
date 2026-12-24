@@ -9,7 +9,7 @@ function templat(id: string, simpul: string, tingkat: Templat<Rumus>["tingkat"],
   return {
     id, simpul, tingkat,
     buatParam: (a) => unik(a, (x) => x.pilih(daftar), (r) => [E(r.kunci, r.variabel), ...polaIds.map((p) => E(r.pola[p], r.variabel))]),
-    teks: (r) => `Rumus: ${r.rumus} (${r.arti}). Ubah rumus itu menjadi ${r.target} = … (tulis dengan huruf; pakai / untuk bagi, ^ atau ² untuk pangkat, √ untuk akar).`,
+    teks: (r) => `Rumus: ${r.rumus} (${r.arti}). Ubah rumus itu menjadi ${r.target} = … (tulis dengan huruf).`,
     kunci: (r) => E(r.kunci, r.variabel),
     polaSalah: polaIds.map((p) => ({ id: p, jawaban: (r: Rumus) => E(r.pola[p], r.variabel) })),
   };
