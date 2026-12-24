@@ -1,0 +1,170 @@
+[
+  {
+    "id": "kutai",
+    "nama": "Kutai",
+    "babak": "B1",
+    "jalur": [
+      "J01",
+      "J02",
+      "J03"
+    ],
+    "tokoh": "mulawarman",
+    "peninggalan": [
+      {
+        "id": "prasasti-yupa",
+        "nama": "Prasasti Yupa",
+        "keping": 4,
+        "fakta": "Tujuh tiang batu beraksara Pallawa dan berbahasa Sanskerta dari Muara Kaman, sekitar abad ke-5 M. Yupa termasuk prasasti tertua di Indonesia.",
+        "sumber": "Prasasti Yupa (koleksi Museum Nasional Indonesia); Tirto.id, 'Bukti Sejarah Kerajaan Kutai: Isi 7 Prasasti Yupa'",
+        "konon": false
+      },
+      {
+        "id": "lesong-batu",
+        "nama": "Lesong Batu",
+        "keping": 4,
+        "fakta": "Batu panjang berbentuk balok di Muara Kaman yang oleh warga disebut Lesong Batu. Konon batu ini yupa yang belum selesai dipahat.",
+        "sumber": "Museum Lesong Batu, Muara Kaman; 'Yupa', Cogent Arts & Humanities (Taylor & Francis, 2025)",
+        "konon": true
+      }
+    ]
+  },
+  {
+    "id": "tarumanagara",
+    "nama": "Tarumanagara",
+    "babak": "B1",
+    "jalur": [
+      "J04",
+      "J05"
+    ],
+    "tokoh": "purnawarman",
+    "peninggalan": [
+      {
+        "id": "prasasti-ciaruteun",
+        "nama": "Prasasti Ciaruteun",
+        "keping": 4,
+        "fakta": "Batu di tepi Sungai Ciaruteun, Bogor, berpahat sepasang telapak kaki Raja Purnawarman. Tulisannya beraksara Pallawa dan berbahasa Sanskerta.",
+        "sumber": "Prasasti Ciaruteun (in situ, Ciampea, Bogor); Wikipedia, 'Ciaruteun inscription'",
+        "konon": false
+      },
+      {
+        "id": "prasasti-tugu",
+        "nama": "Prasasti Tugu",
+        "keping": 5,
+        "fakta": "Ditemukan di Tugu, Jakarta Utara. Isinya penggalian saluran Sungai Gomati sepanjang 6.122 busur (sekitar 11–12 km) yang selesai dalam 21 hari.",
+        "sumber": "Prasasti Tugu (koleksi Museum Nasional Indonesia); Wikipedia, 'Tugu inscription'",
+        "konon": false
+      }
+    ]
+  },
+  {
+    "id": "sriwijaya",
+    "nama": "Sriwijaya",
+    "babak": "B1",
+    "jalur": [
+      "J06",
+      "J07"
+    ],
+    "tokoh": "balaputradewa",
+    "peninggalan": [
+      {
+        "id": "prasasti-kedukan-bukit",
+        "nama": "Prasasti Kedukan Bukit",
+        "keping": 5,
+        "fakta": "Bertarikh 682 M dan ditemukan di Palembang. Isinya perjalanan suci Dapunta Hyang dengan perahu, dan memuat nama Sriwijaya.",
+        "sumber": "Prasasti Kedukan Bukit (Museum Nasional Indonesia); Puslit Arkenas, 'Kedatuan Sriwijaya' (Kemdikbud)",
+        "konon": false
+      },
+      {
+        "id": "prasasti-talang-tuo",
+        "nama": "Prasasti Talang Tuo",
+        "keping": 5,
+        "fakta": "Bertarikh 684 M, berbahasa Melayu Kuno. Isinya pembuatan taman Sriksetra oleh Dapunta Hyang Sri Jayanasa agar bermanfaat bagi semua makhluk.",
+        "sumber": "Prasasti Talang Tuo (Museum Nasional Indonesia); Puslit Arkenas, 'Kedatuan Sriwijaya' (Kemdikbud)",
+        "konon": false
+      }
+    ]
+  },
+  {
+    "id": "mataram-kuno",
+    "nama": "Mataram Kuno",
+    "babak": "B1",
+    "jalur": [
+      "J08",
+      "J09"
+    ],
+    "tokoh": "samaratungga",
+    "peninggalan": [
+      {
+        "id": "candi-borobudur",
+        "nama": "Candi Borobudur",
+        "keping": 6,
+        "fakta": "Candi Buddha di Magelang yang dibangun sekitar abad ke-8 sampai ke-9. Candi ini masuk Warisan Dunia UNESCO sejak 1991.",
+        "sumber": "UNESCO World Heritage List no. 592, 'Borobudur Temple Compounds'",
+        "konon": false
+      },
+      {
+        "id": "candi-prambanan",
+        "nama": "Candi Prambanan",
+        "keping": 6,
+        "fakta": "Kompleks candi Siwa terbesar di Indonesia, dengan relief kisah Ramayana. Prambanan masuk Warisan Dunia UNESCO sejak 1991.",
+        "sumber": "UNESCO World Heritage List no. 642, 'Prambanan Temple Compounds'",
+        "konon": false
+      }
+    ]
+  },
+  {
+    "id": "singhasari",
+    "nama": "Singhasari",
+    "babak": "B1",
+    "jalur": [
+      "J10"
+    ],
+    "tokoh": "kertanagara",
+    "peninggalan": [
+      {
+        "id": "candi-singasari",
+        "nama": "Candi Singasari",
+        "keping": 5,
+        "fakta": "Candi di Singosari, Malang, yang dikaitkan dengan pemuliaan Raja Kertanagara setelah wafat pada 1292.",
+        "sumber": "Candi Singasari, Malang; Antara, 'Pulangnya Para Pendamping Prajnaparamita'",
+        "konon": false
+      },
+      {
+        "id": "arca-prajnaparamita",
+        "nama": "Arca Prajnaparamita",
+        "keping": 5,
+        "fakta": "Arca dewi kebijaksanaan sekitar abad ke-13, ditemukan dekat Candi Singasari. Konon arca ini menggambarkan Ken Dedes.",
+        "sumber": "Museum Nasional Indonesia (Google Arts & Culture, 'Prajñāpāramitā Statue')",
+        "konon": true
+      }
+    ]
+  },
+  {
+    "id": "majapahit",
+    "nama": "Majapahit",
+    "babak": "B1",
+    "jalur": [
+      "J11",
+      "J12"
+    ],
+    "tokoh": "gajah-mada",
+    "peninggalan": [
+      {
+        "id": "candi-bajang-ratu",
+        "nama": "Candi Bajang Ratu",
+        "keping": 5,
+        "fakta": "Gapura bata merah bergaya paduraksa di Trowulan, Mojokerto, dari sekitar abad ke-14. Reliefnya memuat kisah Sri Tanjung.",
+        "sumber": "Candi Bajang Ratu, Trowulan; Wikipedia, 'Trowulan'",
+        "konon": false
+      },
+      {
+        "id": "kitab-negarakertagama",
+        "nama": "Kitab Negarakertagama",
+        "keping": 6,
+        "fakta": "Kakawin karya Mpu Prapanca (1365) tentang Majapahit di masa Hayam Wuruk. Naskahnya diakui UNESCO sebagai Memory of the World.",
+        "sumber": "UNESCO Memory of the World, 'Nagarakretagama or Description of the Country (1365 AD)'",
+        "konon": false
+      }
+    ]
+  }
+]

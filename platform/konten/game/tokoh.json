@@ -1,0 +1,134 @@
+[
+  {
+    "id": "mulawarman",
+    "nama": "Mulawarman",
+    "kategori": "raja",
+    "tingkat": "perak",
+    "syarat": {
+      "dikuasai": "kutai"
+    },
+    "fakta": "Raja Kutai yang menurut Prasasti Yupa menghadiahkan 20.000 ekor sapi kepada para brahmana.",
+    "sumber": "Prasasti Yupa (Museum Nasional Indonesia); Wikipedia, 'Mulavarman'",
+    "konon": false
+  },
+  {
+    "id": "purnawarman",
+    "nama": "Purnawarman",
+    "kategori": "raja",
+    "tingkat": "perak",
+    "syarat": {
+      "dikuasai": "tarumanagara"
+    },
+    "fakta": "Raja Tarumanagara yang memerintahkan penggalian Sungai Gomati, seperti tercatat di Prasasti Tugu.",
+    "sumber": "Prasasti Tugu (Museum Nasional Indonesia); Wikipedia, 'Purnawarman'",
+    "konon": false
+  },
+  {
+    "id": "balaputradewa",
+    "nama": "Balaputradewa",
+    "kategori": "raja",
+    "tingkat": "emas",
+    "syarat": {
+      "dikuasai": "sriwijaya"
+    },
+    "fakta": "Menurut Prasasti Nalanda, raja Suwarnadwipa (Sriwijaya) ini meminta izin membangun wihara di Nalanda, India, bagi para pelajar.",
+    "sumber": "Prasasti Nalanda (masa Raja Dewapaladewa); Wikipedia, 'Srivijaya'",
+    "konon": false
+  },
+  {
+    "id": "samaratungga",
+    "nama": "Samaratungga",
+    "kategori": "raja",
+    "tingkat": "emas",
+    "syarat": {
+      "dikuasai": "mataram-kuno"
+    },
+    "fakta": "Raja Wangsa Syailendra yang disebut dalam Prasasti Kayumwungan (824 M). Konon pembangunan Borobudur rampung pada masanya.",
+    "sumber": "Prasasti Kayumwungan/Karangtengah (824 M); Wikipedia, 'Samaratungga'",
+    "konon": true
+  },
+  {
+    "id": "kertanagara",
+    "nama": "Kertanagara",
+    "kategori": "raja",
+    "tingkat": "emas",
+    "syarat": {
+      "dikuasai": "singhasari"
+    },
+    "fakta": "Raja terakhir Singhasari yang menolak tunduk kepada utusan Kubilai Khan pada 1289.",
+    "sumber": "Wikipedia, 'Kertanagara' dan 'Pamalayu'",
+    "konon": false
+  },
+  {
+    "id": "gajah-mada",
+    "nama": "Gajah Mada",
+    "kategori": "patih",
+    "tingkat": "legenda",
+    "syarat": {
+      "dikuasai": "majapahit"
+    },
+    "fakta": "Patih Majapahit yang menurut Pararaton bersumpah Palapa untuk menyatukan Nusantara.",
+    "sumber": "Serat Pararaton; Wikipedia, 'Gajah Mada'",
+    "konon": true
+  },
+  {
+    "id": "kartini",
+    "nama": "R.A. Kartini",
+    "kategori": "pendidikan",
+    "tingkat": "legenda",
+    "syarat": {
+      "event": "kartini"
+    },
+    "fakta": "Pejuang pendidikan perempuan dari Jepara. Surat-suratnya dibukukan pada 1911 sebagai 'Door Duisternis tot Licht' (Habis Gelap Terbitlah Terang).",
+    "sumber": "J.H. Abendanon (ed.), 'Door Duisternis tot Licht' (1911)",
+    "konon": false
+  },
+  {
+    "id": "sultan-agung",
+    "nama": "Sultan Agung",
+    "kategori": "raja",
+    "tingkat": "emas",
+    "syarat": {
+      "gelar": "bekel"
+    },
+    "fakta": "Raja Mataram Islam yang menyerang Batavia pada 1628 dan 1629. Ia juga memadukan kalender Saka dan Hijriah menjadi kalender Jawa (1633).",
+    "sumber": "Fisipol UGM, 'Sultan Agungan Calendar'; Wikipedia, 'Siege of Batavia'",
+    "konon": false
+  },
+  {
+    "id": "malahayati",
+    "nama": "Laksamana Malahayati",
+    "kategori": "pahlawan",
+    "tingkat": "emas",
+    "syarat": {
+      "gelar": "bekel"
+    },
+    "fakta": "Laksamana perempuan yang memimpin armada laut Kesultanan Aceh. Ia diangkat sebagai Pahlawan Nasional pada 2017.",
+    "sumber": "Keppres No. 115/TK/2017 (Sekretariat Kabinet RI, setkab.go.id)",
+    "konon": false
+  },
+  {
+    "id": "habibie",
+    "nama": "B.J. Habibie",
+    "kategori": "ilmuwan",
+    "tingkat": "emas",
+    "syarat": {
+      "gelar": "bekel"
+    },
+    "fakta": "Insinyur pesawat yang dikenal lewat teori perambatan retak, lalu menjadi Presiden ke-3 RI. Pesawat N-250 rancangan timnya terbang perdana pada 1995.",
+    "sumber": "detikInet, 'Julukan Mr. Crack BJ Habibie' dan 'Pesawat N250 Karya Habibie'",
+    "konon": false
+  },
+  {
+    "id": "ki-hajar",
+    "nama": "Ki Hajar Dewantara",
+    "kategori": "pendidikan",
+    "tingkat": "legenda",
+    "syarat": {
+      "gelar": "demang"
+    },
+    "fakta": "Pendiri Taman Siswa di Yogyakarta pada 3 Juli 1922 agar rakyat bisa bersekolah. Hari lahirnya, 2 Mei, diperingati sebagai Hari Pendidikan Nasional.",
+    "sumber": "Google Arts & Culture, 'Taman Siswa'; Keppres No. 316 Tahun 1959",
+    "konon": false
+  }
+]

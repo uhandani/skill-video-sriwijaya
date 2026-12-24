@@ -1,0 +1,8 @@
+{
+  "detik": 60,
+  "toleransiMs": 4000,
+  "poinBenar": 100,
+  "poinCombo": 20,
+  "comboMaks": 5,
+  "simpul": ["J07-01", "J12-02", "J07-04", "J12-03"]
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "benar-5",
+    "jenis": "benar",
+    "target": 5,
+    "teks": "Jawab 5 soal dengan benar hari ini.",
+    "hadiah": {
+      "xp": 20,
+      "material": {
+        "bata": 5
+      }
+    }
+  },
+  {
+    "id": "benar-10",
+    "jenis": "benar",
+    "target": 10,
+    "teks": "Jawab 10 soal dengan benar hari ini.",
+    "hadiah": {
+      "xp": 35,
+      "material": {
+        "kayu": 8
+      }
+    }
+  },
+  {
+    "id": "benar-15",
+    "jenis": "benar",
+    "target": 15,
+    "teks": "Jawab 15 soal dengan benar hari ini.",
+    "hadiah": {
+      "xp": 50,
+      "material": {
+        "emas": 5
+      }
+    }
+  },
+  {
+    "id": "simpul-2",
+    "jenis": "simpul",
+    "target": 2,
+    "teks": "Jawab benar di 2 simpul berbeda hari ini.",
+    "hadiah": {
+      "xp": 25,
+      "material": {
+        "kayu": 6
+      }
+    }
+  },
+  {
+    "id": "simpul-2-rempah",
+    "jenis": "simpul",
+    "target": 2,
+    "teks": "Jelajahi 2 simpul berbeda dengan jawaban benar.",
+    "hadiah": {
+      "xp": 30,
+      "material": {
+        "rempah": 5
+      }
+    }
+  },
+  {
+    "id": "simpul-3",
+    "jenis": "simpul",
+    "target": 3,
+    "teks": "Jawab benar di 3 simpul berbeda hari ini.",
+    "hadiah": {
+      "xp": 45,
+      "material": {
+        "rempah": 8
+      }
+    }
+  },
+  {
+    "id": "langkah-2",
+    "jenis": "langkah",
+    "target": 2,
+    "teks": "Selesaikan 2 soal cara langkah demi langkah.",
+    "hadiah": {
+      "xp": 30,
+      "material": {
+        "bata": 8
+      }
+    }
+  },
+  {
+    "id": "langkah-2-emas",
+    "jenis": "langkah",
+    "target": 2,
+    "teks": "Tunjukkan caramu: 2 jawaban benar di mode langkah.",
+    "hadiah": {
+      "xp": 40,
+      "material": {
+        "emas": 4
+      }
+    }
+  },
+  {
+    "id": "langkah-3",
+    "jenis": "langkah",
+    "target": 3,
+    "teks": "Selesaikan 3 soal cara langkah demi langkah.",
+    "hadiah": {
+      "xp": 60,
+      "material": {
+        "songket": 3
+      }
+    }
+  }
+]

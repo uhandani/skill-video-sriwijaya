@@ -1,0 +1,46 @@
+[
+  {
+    "id": "kartini",
+    "nama": "Event Hari Kartini",
+    "mulai": "2027-04-14",
+    "selesai": "2027-04-28",
+    "jalur": [
+      "J07",
+      "J12",
+      "J13",
+      "J15"
+    ],
+    "tingkat": [
+      {
+        "poin": 5,
+        "hadiah": {
+          "xp": 50,
+          "material": {
+            "bata": 15
+          }
+        }
+      },
+      {
+        "poin": 15,
+        "hadiah": {
+          "xp": 100,
+          "material": {
+            "emas": 15,
+            "rempah": 15
+          }
+        }
+      },
+      {
+        "poin": 30,
+        "hadiah": {
+          "xp": 200,
+          "material": {
+            "songket": 15
+          }
+        },
+        "pakaian": "kebaya-kartini",
+        "tokoh": "kartini"
+      }
+    ]
+  }
+]
