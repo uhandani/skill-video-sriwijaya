@@ -66,7 +66,7 @@ export default function Diagnostik() {
   }
 
   return (
-    <main>
+    <main className="tarung">
       <Judul kecil="Tes Pondasi">Tes {NAMA_JALUR[jalur]}</Judul>
       <div className="tangga">
         <i /><i /><i /><i className="bolong" />

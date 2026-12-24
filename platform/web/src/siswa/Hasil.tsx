@@ -5,6 +5,7 @@ import { NAMA_JALUR, simpulJalur } from "../konten";
 import { simpulLatihanBerikut } from "../latihan";
 import type { Status } from "../data/tipe";
 import { Judul, Px } from "../game/Piksel";
+import { BagikanKartu } from "./KartuRapor";
 import Titik from "./Titik";
 
 export default function Hasil() {
@@ -35,6 +36,7 @@ export default function Hasil() {
       {mulai
         ? <p><Link className="tombol emas penuh besar" to={`/latihan/${mulai}`}>▶ Mulai latihan</Link></p>
         : <p><b>Semua kuasai!</b> <Link to="/">Kembali ke beranda</Link></p>}
+      <BagikanKartu />
     </main>
   );
 }

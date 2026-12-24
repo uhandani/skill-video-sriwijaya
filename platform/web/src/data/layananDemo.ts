@@ -29,6 +29,8 @@ export function layananDemo(gudang: GudangMemori, siapa: () => Promise<{ id: str
     async soalBaru(simpul, mode) { return hasil(await inti.soalBaru(await siswa(), simpul, mode)); },
     async jawab(soalId, isi, detik) { return hasil(await inti.jawab(await siswa(), soalId, isi, detik)); },
     async diagnostikMulai(jalur) { return hasil(await inti.diagnostikMulai(await siswa(), jalur)); },
+    async duelMulai() { return hasil(await inti.duelMulai(await siswa())); },
+    async klasemen() { return hasil(await inti.klasemen(await siswa())); },
     async dompet() { return gudang.dompet((await siswa()).id); },
     async profil() { return inti.profil(await siswa()); },
     async aksi(a) { return hasil(await inti.aksi(await siswa(), a)).profil; },

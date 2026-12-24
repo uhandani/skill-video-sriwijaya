@@ -10,7 +10,7 @@ const PESAN = {
 
 export default function GabungKelas() {
   const { data, demo, muatUlang, pengguna } = useApp();
-  const [kode, setKode] = useState("");
+  const [kode, setKode] = useState(demo ? DEMO_KODE : ""); // demo: kode sudah terisi, tinggal ketuk Gabung
   const [galat, setGalat] = useState("");
   const [sibuk, setSibuk] = useState(false);
   return (
@@ -19,8 +19,7 @@ export default function GabungKelas() {
         <Px nama="ki-hajar" tinggi={150} className="lompat" />
         <div className="balon">
           <h2>Halo, {pengguna?.nama.split(" ")[0]}!</h2>
-          <p>Ketik kode kelas dari gurumu, lalu kita mulai petualangannya.</p>
-          {demo && <p>Mode demo: pakai kode kelas <b>{DEMO_KODE}</b>.</p>}
+          <p>{demo ? <>Kode demo <b>{DEMO_KODE}</b> sudah terisi. Ketuk Gabung!</> : "Ketik kode kelas dari gurumu."}</p>
         </div>
       </div>
       <form className="kartu" onSubmit={async (e) => {

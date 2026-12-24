@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { konten } from "../../../server/kontenGame";
 import { useApp } from "../konteks";
 import { gambar } from "../game/gambar";
 import { Px } from "../game/Piksel";
@@ -20,11 +19,11 @@ export default function Masuk() {
         </div>
       </div>
       <h1>Taklukkan MTK,<br /><b>bangun kerajaanmu!</b></h1>
-      <p className="tengah">Soal yang kamu kuasai jadi bata, emas, dan rempah untuk kerajaanmu.</p>
+      <p className="tengah">Jawab benar, serang bosnya!</p>
       <div className="masuk-fitur">
-        <div className="panel"><Px nama="keraton" tinggi={40} /><p className="sk">Bangun kerajaan</p></div>
-        <div className="panel"><Px nama="ki-hajar" tinggi={40} /><p className="sk">{konten().tokoh.length} tokoh</p></div>
-        <div className="panel"><Px nama="yupa" tinggi={40} /><p className="sk">Pecahkan misteri</p></div>
+        <div className="panel"><Px nama="keris" tinggi={40} /><p className="sk">Tarung MTK</p></div>
+        <div className="panel"><Px nama="keraton" tinggi={40} /><p className="sk">Bangun istana</p></div>
+        <div className="panel"><Px nama="gong" tinggi={40} /><p className="sk">Duel sekelas</p></div>
       </div>
       <button className="tombol emas penuh besar" onClick={async () => {
         try { await data.masukGoogle(); await muatUlang(); } catch (e) { setGalat(`Gagal masuk: ${(e as Error).message}`); }

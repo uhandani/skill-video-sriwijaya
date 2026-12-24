@@ -1,7 +1,9 @@
 // Pembantu tampilan game (murni). Isi game dari JSON (kontenGame) — tanpa templat & kunci, aman di chunk utama.
-import { konten, type Gelar, type Syarat, type Tokoh } from "../../../server/kontenGame";
+import hadiahJson from "../../../konten/game/hadiah.json";
+import { konten, type Gelar, type Manfaat, type Syarat, type Tokoh } from "../../../server/kontenGame";
 import type { GalatAksi } from "../../../server/aksi";
 import type { Material } from "../../../server/hadiah";
+import { selisihHari } from "../../../server/tanggal";
 import { JALUR_UJI } from "../konten";
 
 export const MATERIAL: { id: Material; ikon: string; nama: string }[] = [
@@ -11,6 +13,8 @@ export const MATERIAL: { id: Material; ikon: string; nama: string }[] = [
   { id: "rempah", ikon: "🌶️", nama: "rempah" },
   { id: "songket", ikon: "🧵", nama: "songket" },
 ];
+
+const maksKosong = hadiahJson.apiObor.maksJedaHariKosong;
 
 /** Jalur ini sudah punya soal (templat)? JALUR_UJI dijaga sama dengan daftar templat oleh tes. */
 export const adaSoal = (jalur: string): boolean => (JALUR_UJI as readonly string[]).includes(jalur);
@@ -38,6 +42,21 @@ type Hadiah = { xp?: number; material?: Partial<Record<Material, number>> };
 /** "+50 XP +15 🧱" */
 export const teksHadiah = (h: Hadiah): string =>
   [h.xp ? `+${h.xp} XP` : "", ...MATERIAL.filter((m) => h.material?.[m.id]).map((m) => `+${h.material![m.id]} ${m.ikon}`)].filter(Boolean).join(" ");
+
+/** "+2 XP, +1 rempah" (kata, bukan ikon). */
+export const teksBonus = (h: Hadiah): string =>
+  [h.xp ? `+${h.xp} XP` : "", ...MATERIAL.filter((m) => h.material?.[m.id]).map((m) => `+${h.material![m.id]} ${m.nama}`)].filter(Boolean).join(", ");
+
+/** Manfaat bangunan pada level itu, untuk tiap jawaban benar. `ringkas` = tanpa keterangan. */
+export function teksManfaat(m: Manfaat, level: number, ringkas = false): string {
+  const kali = <T extends number | undefined>(n: T) => (n ?? 0) * level;
+  const material = Object.fromEntries(Object.entries(m.material ?? {}).map(([k, n]) => [k, n * level]));
+  const tetap = [teksBonus({ xp: kali(m.xp), material }), m.materialJalur ? `+${kali(m.materialJalur)} ${ringkas ? "bahan" : "bahan jalur yang dilatih"}` : ""].filter(Boolean).join(", ");
+  return [
+    tetap && (ringkas ? tetap : `${tetap} tiap jawaban benar`),
+    m.xpBelajarDariSalah ? `+${kali(m.xpBelajarDariSalah)} XP ${ringkas ? "bangkit" : "saat benar setelah kena pola salah"}` : "",
+  ].filter(Boolean).join(", ");
+}
 
 /** Biaya per material dengan status cukup/kurang terhadap dompet. */
 export function rincianBiaya(biaya: Partial<Record<Material, number>>, dompet: Record<Material, number>) {
@@ -100,4 +119,29 @@ export function statusEvent(e: { mulai: string; selesai: string; aktif: boolean 
   if (e.aktif) return "aktif";
   // Hanya "selesai" bila jelas lewat; tanggal ponsel di dalam rentang tapi server bilang tidak aktif → netral "belum".
   return hariIni > e.selesai ? "selesai" : "belum";
+}
+
+export const namaKeadaan = (k: { dikuasai: boolean; menyala: boolean }): "dikuasai" | "menyala" | "padam" => (k.dikuasai ? "dikuasai" : k.menyala ? "menyala" : "padam");
+
+const TONGGAK = [3, 7, 14, 30, 60, 100, 365];
+/** Api Nusantara (beruntun belajar) untuk lobby. `hariIni` = tanggal WIB. */
+export function keadaanApi(d: { apiObor: number; terakhirBelajar: string | null }, hariIni: string) {
+  const kosong = d.terakhirBelajar ? selisihHari(d.terakhirBelajar, hariIni) - 1 : Infinity; // hari tanpa belajar di antaranya
+  const nyala: "menyala" | "bara" | "padam" = !d.terakhirBelajar || kosong > maksKosong ? "padam" : kosong < 0 ? "menyala" : "bara";
+  const n = nyala === "padam" ? 0 : d.apiObor;
+  const target = TONGGAK.find((t) => t > n) ?? n + 100;
+  const pesan = nyala === "menyala" ? "Menyala! Kembali besok, ya." : nyala === "bara" ? "Jawab 1 soal supaya apinya tidak padam." : "Jawab 1 soal untuk menyalakan api.";
+  return { n, nyala, target, pesan };
+}
+
+/** Alamat aplikasi untuk teks berbagi; kosong di build pratinjau (berjalan di dalam bingkai artefak). */
+export const alamatMain = (demo: boolean): string =>
+  import.meta.env.VITE_DEMO_PAKSA === "1" || typeof location === "undefined" ? "" : `${location.origin}/${demo ? "?demo=1" : ""}`;
+
+/** Buka menu berbagi HP; bila tidak ada, salin teksnya. Hasil: pesan untuk layar ("" = tidak perlu). */
+export async function bagikanTeks(teks: string): Promise<string> {
+  if (typeof navigator.share === "function") {
+    try { await navigator.share({ text: teks }); return ""; } catch (e) { if ((e as Error).name === "AbortError") return ""; }
+  }
+  try { await navigator.clipboard.writeText(teks); return "Teks tantangan tersalin. Tempel di grup WA kelasmu!"; } catch { return teks; }
 }

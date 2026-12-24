@@ -9,8 +9,12 @@ import { tujuanMain } from "../latihan";
 import { gambarPakaian, penantang } from "../game/gambar";
 import Material from "../game/Material";
 import { Px } from "../game/Piksel";
-import { kemajuanGelar, kemajuanTitah, statusEvent, teksJadwal } from "../game/tampil";
+import { keadaanApi, kemajuanGelar, kemajuanTitah, statusEvent, teksJadwal } from "../game/tampil";
+import { Api } from "../game/sprit";
+import { bunyi } from "../game/suara";
 import { HadiahBaris } from "./HadiahChip";
+import PapanKlasemen from "./PapanKlasemen";
+import PetiHarian from "./PetiHarian";
 import { useProfil } from "../game/useProfil";
 
 const MENU = [
@@ -41,7 +45,7 @@ export default function LobbyGame({ status }: { status: Record<string, Status> }
     if (!layanan || berjalan.current) return;
     berjalan.current = true; setKlaim(id); setPesan("");
     try {
-      atur(await layanan.aksi({ jenis: "klaim-titah", titah: id }));
+      atur(await layanan.aksi({ jenis: "klaim-titah", titah: id })); bunyi("sakti");
     } catch (e) {
       if (e instanceof GalatLayanan && e.galat === "sudah") {
         atur(await layanan.profil().catch(() => profil!));
@@ -57,6 +61,8 @@ export default function LobbyGame({ status }: { status: Record<string, Status> }
   const simpul = main.jalur ? simpulJalur(main.jalur) : [];
   const kuasai = simpul.filter((s) => status[s.id] === "kuasai").length;
   const hariIni = tanggalWIB(Date.now());
+  const api = keadaanApi(d, hariIni);
+  const baru = d.xp === 0 && Object.keys(status).length === 0; // pemain baru: langsung satu tarungan, tes belakangan
   return (
     <>
       <section className="panel lobby-kepala">
@@ -74,21 +80,33 @@ export default function LobbyGame({ status }: { status: Record<string, Status> }
           <p className="sk redup">{kelas?.nama}</p>
         </div>
         <div className="lobby-lencana">
-          <span className="obor" title="Api Obor">▲ {d.apiObor} obor</span>
           <span className="bintang" title="Bintang">★ {d.bintang}</span>
+        </div>
+      </section>
+      <section className={`panel api-baris ${api.nyala}`} data-testid="api" data-nyala={api.nyala}>
+        <Api skala={3} padam={api.nyala === "padam"} />
+        <div>
+          <b>Api Nusantara: {api.n} hari</b>
+          <div className="bilah" aria-hidden="true"><span style={{ width: `${Math.min(100, (api.n / api.target) * 100)}%` }} /></div>
+          <p className="redup">{api.pesan} Target {api.target} hari.</p>
         </div>
       </section>
       <Material dompet={d} />
 
-      <Link to="/latihan" className="spanduk">
+      <Link to={baru ? "/latihan/J07-01" : "/latihan"} state={baru ? { langsung: true } : undefined} className="spanduk" data-testid="spanduk">
         <Px nama="peta" className="spanduk-peta" />
         <Px nama={tokohMain.gambar} className="spanduk-tokoh lompat" />
         <div>
           <p className="sk hijau">Babak 1{kerajaan && ` · ${kerajaan.nama}`}</p>
-          <p className="spanduk-judul">{main.jalur ? `Jalur ${NAMA_JALUR[main.jalur]}` : "Semua jalur tuntas!"}</p>
-          <p>{main.jalur ? `${kuasai} dari ${simpul.length} simpul kuasai. ${tokohMain.nama} menunggu!` : "Jelajahi peta untuk kerajaan berikutnya."}</p>
-          <span className="tombol emas kecil">▶ Main</span>
+          <p className="spanduk-judul">{baru ? "Berani lawan aku?" : main.jalur ? `Jalur ${NAMA_JALUR[main.jalur]}` : "Semua jalur tuntas!"}</p>
+          <p>{baru ? "Satu soal, satu serangan. Siap?" : main.jalur ? `${kuasai} dari ${simpul.length} simpul kuasai. ${tokohMain.nama} menunggu!` : "Jelajahi peta untuk kerajaan berikutnya."}</p>
+          <span className="tombol emas kecil">{baru ? "⚔ Lawan sekarang" : "▶ Main"}</span>
         </div>
+      </Link>
+      <Link to="/duel" className="spanduk-event duel-ajak">
+        <Px nama="gong" tinggi={44} />
+        <span><b>Duel Cepat 60 Detik</b><small className="sk">Adu skor sekelas hari ini</small></span>
+        <b aria-hidden="true">▶</b>
       </Link>
 
       <section className="panel">
@@ -113,7 +131,9 @@ export default function LobbyGame({ status }: { status: Record<string, Status> }
           );
         })}
         {pesan && <p className="galat" role="alert">{pesan}</p>}
+        <PetiHarian profil={profil} atur={atur} />
       </section>
+      <PapanKlasemen />
 
       <nav className="menu-game" aria-label="Menu game">
         {MENU.map((m) => <Link key={m.ke} to={m.ke} className="panel"><Px nama={m.gambar} tinggi={54} />{m.nama}</Link>)}

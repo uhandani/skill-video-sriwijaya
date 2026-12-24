@@ -102,6 +102,8 @@ export function layananBersinyal(l: Layanan, saatPutus: (putus: boolean) => void
     soalBaru: (simpul, mode) => jaga(() => l.soalBaru(simpul, mode)),
     jawab: (soalId, isi, detik) => jaga(() => l.jawab(soalId, isi, detik)),
     diagnostikMulai: (jalur) => jaga(() => l.diagnostikMulai(jalur)),
+    duelMulai: () => jaga(() => l.duelMulai()),
+    klasemen: () => jaga(() => l.klasemen()),
     dompet: () => jaga(() => l.dompet()),
     profil: () => jaga(() => l.profil()),
     aksi: (a) => jaga(() => l.aksi(a)),

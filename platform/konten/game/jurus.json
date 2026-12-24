@@ -7,7 +7,7 @@
   ],
   "pola": {
     "UMUM-BELUM-SEDERHANA": { "jurus": "Karung Beras Utuh", "dialog": "Nilainya benar, tapi masih berat dibawa! Sederhanakan dulu pecahannya." },
-    "PEC-JUMLAH-LURUS": { "jurus": "Sapuan Lurus", "dialog": "Tebakanmu meleset! Penyebutnya kamu jumlah juga, padahal harus disamakan dulu." },
+    "PEC-JUMLAH-LURUS": { "jurus": "Sapuan Lurus", "dialog": "Tebakanmu meleset! Penyebut itu ukuran potongan, jangan ikut dijumlah atau dikurangkan!" },
     "PEC-PENYEBUT-DIKALI": { "jurus": "Penyebut Beranak", "dialog": "Penyebutnya sudah sama, kenapa malah kamu kalikan?" },
     "PEC-LUPA-PENYEBUT": { "jurus": "Pencuri Penyebut", "dialog": "Haha, penyebutmu kucuri di garis akhir! Kamu lupa menuliskannya." },
     "PEC-SAMAKAN-PENYEBUT-SAJA": { "jurus": "Setengah Jalan", "dialog": "Penyebutnya sudah kamu samakan, tapi pembilangnya kamu tinggal di belakang!" },
@@ -19,7 +19,7 @@
     "PEC-BAGI-TANPA-BALIK": { "jurus": "Cermin Tertutup", "dialog": "Cerminnya belum kamu buka! Balik dulu pecahan pembaginya." },
     "PEC-BALIK-YANG-SALAH": { "jurus": "Cermin Salah Arah", "dialog": "Kamu membalik yang depan. Yang harus dibalik itu pembaginya!" },
     "PEC-BALIK-KEDUANYA": { "jurus": "Cermin Kembar", "dialog": "Dua-duanya kamu balik? Cukup satu, yang membagi." },
-    "PEC-URUTAN-KIRI-KANAN": { "jurus": "Serobot Antrean", "dialog": "Jangan asal dari kiri! Perkalian boleh jalan duluan." },
+    "PEC-URUTAN-KIRI-KANAN": { "jurus": "Serobot Antrean", "dialog": "Jangan asal dari kiri! Perkalian harus jalan duluan." },
     "PEC-SALAH-OPERASI-TAMBAH": { "jurus": "Kata Bersayap", "dialog": "Ada kata 'bagian dari'. Itu sandi untuk kali, bukan tambah!" },
     "PEC-SALAH-OPERASI-BAGI": { "jurus": "Sawah Melar", "dialog": "Bagian sawahmu malah lebih luas dari sawahnya. Aneh, kan?" },
     "PEC-KALI-BULAT-KE-PENYEBUT": { "jurus": "Salah Loteng", "dialog": "Bilangan bulatnya naik ke pembilang, bukan turun ke penyebut!" },

@@ -80,6 +80,8 @@ describe("layananBersinyal", () => {
     soalBaru: vi.fn(async (simpul: string) => ({ soalId: "s1", teks: "1/2 + 1/3 = ?", simpul })),
     jawab: vi.fn(async () => { throw new Error("tak dipakai"); }),
     diagnostikMulai: vi.fn(async () => ({ soalId: "d1", teks: "?", simpul: "J07-01", nomor: 1 })),
+    duelMulai: vi.fn(async () => { throw new Error("tidak dipakai"); }),
+    klasemen: vi.fn(async () => ({ minggu: [], duel: [], mulaiMinggu: "2026-12-21" })),
     dompet: vi.fn(async () => ({ xp: 5, bintang: 1, bata: 3, kayu: 0, emas: 0, rempah: 0, songket: 0, apiObor: 1, terakhirBelajar: null })),
     profil: vi.fn(async () => ({ kemakmuran: 7 }) as unknown as ProfilGame),
     aksi: vi.fn(async () => ({ kemakmuran: 8 }) as unknown as ProfilGame),

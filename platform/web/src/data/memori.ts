@@ -6,12 +6,21 @@ export { buatKodeKelas };
 
 type KelasM = Kelas & { guruId: string };
 
+/** Teman sekelas CONTOH untuk klasemen mode demo (bukan orang sungguhan; layar memberi label "contoh"). */
+export const TEMAN_CONTOH = [
+  { siswaId: "contoh-1", nama: "Ayu Contoh", xp: 420, duel: 1180 },
+  { siswaId: "contoh-2", nama: "Bima Contoh", xp: 260, duel: 860 },
+  { siswaId: "contoh-3", nama: "Citra Contoh", xp: 150, duel: 540 },
+  { siswaId: "contoh-4", nama: "Dimas Contoh", xp: 70, duel: 320 },
+  { siswaId: "contoh-5", nama: "Eka Contoh", xp: 25, duel: 100 },
+];
+
 /**
  * Data di memori: untuk tes & mode demo (?demo=1). Aturan akses meniru RLS Supabase.
  * Jawaban & status dibaca dari `gudang` (gudangMemori yang ditulis server palsu layananDemo).
  */
 export function dataMemori(
-  awal: { pengguna?: Pengguna; guruDiizinkan?: string[]; kelasAwal?: { nama: string; kode: string; guruId: string }[] } = {},
+  awal: { pengguna?: Pengguna; guruDiizinkan?: string[]; temanContoh?: boolean; kelasAwal?: { nama: string; kode: string; guruId: string }[] } = {},
   gudang: GudangMemori = gudangMemori(),
 ) {
   const guru = new Set((awal.guruDiizinkan ?? []).map((e) => e.toLowerCase()));
@@ -19,6 +28,7 @@ export function dataMemori(
   const kelas: KelasM[] = (awal.kelasAwal ?? []).map((k, i) => ({ id: `k-awal-${i + 1}`, aktif: true, ...k }));
   const anggota = new Map<string, string>(); // siswaId → kelasId
   let kini: Pengguna | null = null;
+  if (awal.temanContoh) for (const k of kelas) for (const t of TEMAN_CONTOH) gudang.tambahTeman(k.id, t);
 
   const masuk = (p: Omit<Pengguna, "peran">) => {
     const peran = guru.has(p.email.toLowerCase()) ? "guru" : "siswa";
@@ -53,6 +63,7 @@ export function dataMemori(
       if (!k.aktif) return { ok: false, alasan: "nonaktif" };
       if (anggota.has(saya().id)) return { ok: false, alasan: "sudah-punya-kelas" };
       anggota.set(saya().id, k.id);
+      gudang.catatSiswa({ siswaId: saya().id, nama: saya().nama, kelasId: k.id });
       return { ok: true, kelas: tanpaGuru(k) };
     },
     async statusSaya() {

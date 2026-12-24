@@ -3,7 +3,7 @@ import { gudangMemori, type GudangMemori } from "../../server/gudangMemori";
 import { dataMemori } from "./data/memori";
 import { dataSupabase } from "./data/supabase";
 import { layananServer } from "./data/layananServer";
-import type { Dompet, Layanan, LayananDemo, ProfilGame } from "./data/layanan";
+import type { Dompet, Klasemen, Layanan, LayananDemo, ProfilGame } from "./data/layanan";
 import type { Data, Kelas, Pengguna } from "./data/tipe";
 import { buatKendali, layananBersinyal, sekaliCoba } from "./sinyal";
 
@@ -25,6 +25,7 @@ function pilihData(): Pilihan {
     const gudang = gudangMemori();
     const d = dataMemori({
       guruDiizinkan: ["guru-demo@udcation.id"],
+      temanContoh: true,
       kelasAwal: [{ nama: "Kelas Demo", kode: DEMO_KODE, guruId: "demo-guru" }],
     }, gudang);
     if (sebagaiGuru) d._masukSebagai({ id: "demo-guru", nama: "Guru Demo", email: "guru-demo@udcation.id" });
@@ -46,6 +47,8 @@ type Konteks = {
   contohPola?: (soalId: string) => Promise<string | null>;
   /** Profil game, satu percobaan tanpa lapisan sinyal (data latar lobby/peta); null selama layanan dimuat. */
   profilLatar: (() => Promise<ProfilGame>) | null;
+  /** Klasemen kelas, satu percobaan tanpa lapisan sinyal (data latar lobby). */
+  klasemenLatar: (() => Promise<Klasemen>) | null;
   dompet: Dompet | null;
   aturDompet(d: Dompet): void;
   /** Khusus build pratinjau: masuk sebagai guru demo (pengganti `?peran=guru`). */
@@ -101,6 +104,7 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
     [mentah, saatPutus, saatMenyerah, kendali],
   );
   const profilLatar = useMemo(() => (mentah ? () => sekaliCoba(() => mentah.profil()) : null), [mentah]);
+  const klasemenLatar = useMemo(() => (mentah ? () => sekaliCoba(() => mentah.klasemen()) : null), [mentah]);
   const contohPola = useMemo(() => (mentah && "contohPola" in mentah ? (id: string) => mentah.contohPola(id) : undefined), [mentah]);
 
   const muatUlang = useCallback(async () => {
@@ -130,7 +134,7 @@ export function PenyediaApp({ children }: { children: ReactNode }) {
   const masukGuruDemo = import.meta.env.VITE_DEMO_PAKSA === "1" && "_masukSebagai" in data
     ? () => (data as Data & { _masukSebagai(p: Omit<Pengguna, "peran">): void })._masukSebagai({ id: "demo-guru", nama: "Guru Demo", email: "guru-demo@udcation.id" })
     : undefined;
-  const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, profilLatar, contohPola, dompet, aturDompet: setDompet, masukGuruDemo };
+  const nilai: Konteks = { data, demo, pengguna, kelas, siap, muatUlang, layanan, profilLatar, klasemenLatar, contohPola, dompet, aturDompet: setDompet, masukGuruDemo };
   return (
     <K.Provider value={nilai}>
       <SinyalK.Provider value={{ putus: nPutus > 0, menyerah: nMenyerah > 0, cobaLagi: kendali.cobaLagi, tinggalkan: kendali.tinggalkan }}>

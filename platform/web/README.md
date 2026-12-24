@@ -10,8 +10,9 @@ Desain: `../../docs/superpowers/specs/2026-11-23-prototipe-web-udcation-design.m
 npm install
 npm run dev            # http://localhost:5173/?demo=1  (mode demo: tanpa login & database)
 npm test               # unit test
-npm run cek            # tsc
-npm run e2e            # build + uji ujung-ke-ujung (Playwright, viewport HP)
+npm run cek            # tsc + bundel fungsi masih sesuai sumber
+npm run e2e            # build + uji ujung-ke-ujung (Playwright, viewport HP; tiga berkas berjalan paralel)
+npm run build:pratinjau # build demo yang bisa dibuka tanpa server (untuk artefak)
 npm run uji-rls        # uji keamanan database di Postgres lokal sementara
 ```
 
@@ -36,13 +37,17 @@ Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/ske
 | `src/urutan.ts` | penanda urutan permintaan: balasan yang terlambat diabaikan |
 | `src/data/tipe.ts` | antarmuka `Data` (kelas, profil, baca data) |
 | `src/data/supabase.ts`, `memori.ts` | implementasi `Data` produksi & demo/tes (hanya membaca; tidak menulis jawaban) |
-| `src/data/layanan.ts` | antarmuka `Layanan` (`soalBaru`, `jawab`, `diagnostikMulai`, `dompet`, `profil`, `aksi`): pintu ke server game |
+| `src/data/layanan.ts` | antarmuka `Layanan` (`soalBaru`, `jawab`, `diagnostikMulai`, `duelMulai`, `klasemen`, `dompet`, `profil`, `aksi`): pintu ke server game |
 | `src/data/layananServer.ts` | `Layanan` produksi: memanggil Edge Function `udcation` |
 | `src/data/layananDemo.ts` | `Layanan` demo: logika server yang sama berjalan di browser |
 | `src/sinyal.ts`, `src/PenjagaSinyal.tsx` | penjaga sinyal (timeout, ulang otomatis, jalan keluar) dan lapisan "Menunggu sinyal" |
 | `src/latihan.ts`, `src/ringkasKelas.ts` | logika murni (dites) |
-| `src/siswa/`, `src/guru/` | layar; game: `/peta`, `/kerajaan`, `/avatar`, `/tokoh`, `/museum`, `/event` (lobby & Titah di `/`) |
+| `src/siswa/`, `src/guru/` | layar; game: `/peta`, `/kerajaan`, `/avatar`, `/tokoh`, `/museum`, `/event`, `/duel` (lobby, Titah, peti, klasemen di `/`) |
 | `src/game/` | pembantu tampilan game dan aksi |
+| `src/game/tarung.ts`, `Arena.tsx`, `Percikan.tsx` | aturan tarung murni (HP, perisai, kritis, tangkis); panggungnya; percikan & guncangan |
+| `src/game/suara.ts` | efek suara & musik 8-bit dari Web Audio API (tanpa berkas audio); bisu disimpan di HP |
+| `src/game/sprit.tsx` | sprit kecil yang digambar lewat kode: api, peti, kapal, awan, pengeras suara |
+| `src/game/julukan.ts`, `kartuRapor.ts` | julukan dari gaya main; kartu "Rapor Pendekar" 1080×1920 di Canvas |
 | `src/aset/piksel/` | ilustrasi pixel (tokoh, bangunan, material, peta); dipetakan ke id konten di `src/game/gambar.ts` |
 | `supabase/skema.sql`, `migrasi-02-server.sql`, `migrasi-03-game.sql`, `uji-rls.sql` | tabel & RLS awal; tabel server game; tabel game & `terapkan_aksi`; uji keamanan |
 | `supabase/functions/udcation/index.ts` | hasil bundel Edge Function (di-commit, jangan diedit) |
@@ -53,7 +58,7 @@ Database (di SQL editor proyek Supabase): **proyek baru** jalankan `supabase/ske
 Soal, penilaian, dan hadiah ada di server (arsitektur: `../README.md`, bagian "Server game"). Layar hanya
 memakai antarmuka `Layanan`:
 
-- `layananServer.ts` (produksi) mengirim `POST /soal`, `/jawab`, `/diagnostik`, `/aksi` dan `GET /dompet`, `/profil` ke
+- `layananServer.ts` (produksi) mengirim `POST /soal`, `/jawab`, `/diagnostik`, `/duel`, `/aksi` dan `GET /dompet`, `/profil`, `/klasemen` ke
   `<VITE_SUPABASE_URL>/functions/v1/udcation` dengan header `Authorization: Bearer <token sesi>` dan `apikey`.
   Status 4xx menjadi `GalatLayanan` (jawaban pasti, tidak diulang); 408, 429, 5xx, dan galat jaringan menjadi `Error` biasa.
   Balasan 200 yang bukan JSON juga dilempar sebagai `GalatLayanan` (`balasan-tak-sah`).
@@ -66,6 +71,16 @@ memakai antarmuka `Layanan`:
   "Menunggu sinyal..." selama putus. Setelah putus 45 detik (`BATAS_KELUAR_MS`) muncul tombol "Coba lagi" dan
   "Kembali ke beranda" (menghentikan pengulangan: panggilan ditolak dengan `GalatDitinggalkan`). Tidak ada latihan offline dan tidak ada antrean jawaban: tanpa sinyal, siswa menunggu.
 - `jawabSabar` mengirim ulang `soalId` yang sama bila server menjawab `terlalu-cepat` (jeda antarjawaban < 2 dtk).
+
+### Tarung, duel, dan berbagi
+
+- HP, perisai, dan angka serangan **hanya tampilan** (dihitung `tarung.ts` di HP). XP, combo, Mode Sakti, bonus bangunan,
+  isi peti, skor duel, dan klasemen dihitung server.
+- "Tangkis Balik" memberi soal kembar (soal yang sudah dijawab tidak bisa dijawab ulang); benar = setengah serangan.
+- Dialog bos di `../konten/game/jurus.json` adalah rekaan game (diberi label di layar), bukan kutipan sejarah.
+- Klasemen hanya sekelas, nama dipendekkan (`Ayu C.`), 5 teratas + posisi sendiri. Di demo, teman sekelas adalah contoh berlabel.
+- Kartu rapor hanya memuat nama depan, dibuat di HP, tidak diunggah.
+- Semua gerak mati bila HP memakai "kurangi gerakan" (`prefers-reduced-motion`).
 
 ### Bundel & deploy fungsi
 

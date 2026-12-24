@@ -1,10 +1,12 @@
 import { useState } from "react";
 import type { ProfilGame } from "../data/layanan";
 import { konten, PETAK, type Bangunan } from "../../../server/kontenGame";
-import { rincianBiaya, teksSyarat } from "../game/tampil";
+import { rincianBiaya, teksBonus, teksManfaat, teksSyarat } from "../game/tampil";
 import { useAksi } from "../game/useAksi";
 import Material from "../game/Material";
 import { Judul, Px } from "../game/Piksel";
+import { bonusBangunan } from "../../../server/manfaat";
+import { bunyi } from "../game/suara";
 import LayarGame from "./LayarGame";
 
 function Biaya({ biaya, dompet }: { biaya: Bangunan["level"][number]["biaya"]; dompet: ProfilGame["dompet"] }) {
@@ -18,6 +20,14 @@ function Biaya({ biaya, dompet }: { biaya: Bangunan["level"][number]["biaya"]; d
   );
 }
 
+/** Hiasan hidup bangunan yang sudah naik level: 2 = satu efek, 3 = dua efek. */
+const HIDUP: Record<string, [string, string]> = {
+  lumbung: ["asap", "kilau"], pendopo: ["bendera", "asap"], pasar: ["asap", "bendera"], pelabuhan: ["bendera", "kilau"], candi: ["kilau", "asap"], keraton: ["bendera", "kilau"],
+};
+const Hidup = ({ id, level }: { id: string; level: number }) => (
+  <>{(HIDUP[id] ?? ["kilau", "bendera"]).slice(0, level - 1).map((e) => <span key={e} className={`hidup ${e}`} aria-hidden="true"><i /><i /><i /></span>)}</>
+);
+
 const cukupBangun = (b: Bangunan, p: ProfilGame) => rincianBiaya(b.level[0].biaya, p.dompet).every((x) => x.cukup);
 
 function Isi({ profil, atur }: { profil: ProfilGame; atur: (p: ProfilGame) => void }) {
@@ -26,6 +36,8 @@ function Isi({ profil, atur }: { profil: ProfilGame; atur: (p: ProfilGame) => vo
   const daftar = konten().bangunan;
   const milik = (petak: number) => profil.bangunan.find((b) => b.petak === petak);
   const terpilih = pilih === null ? undefined : milik(pilih);
+  const bonus = teksBonus(bonusBangunan(profil.bangunan.filter((b) => b.id !== "lumbung"), { jalur: "", belajarDariSalah: false }));
+  const adaLumbung = profil.bangunan.find((b) => b.id === "lumbung");
   const pilihPetak = (n: number) => { hapusPesan(); setPilih(pilih === n ? null : n); };
 
   return (
@@ -42,13 +54,17 @@ function Isi({ profil, atur }: { profil: ProfilGame; atur: (p: ProfilGame) => vo
                 className={`petak${b ? " terisi" : ""}${pilih === n ? " dipilih" : ""}`}
                 aria-label={b ? `Petak ${n + 1}: ${info?.nama ?? b.id} level ${b.level}` : `Petak ${n + 1} kosong`}
                 onClick={() => pilihPetak(n)}>
-                {b ? <><Px nama={b.id} /><span className="sk">{info?.nama ?? b.id} Lv{b.level}</span></> : <span className="tambah" aria-hidden="true">+</span>}
+                {b ? <><Px nama={b.id} /><Hidup id={b.id} level={b.level} /><span className="sk">{info?.nama ?? b.id} Lv{b.level}</span>{info && <span className="sk untung">{teksManfaat(info.manfaat, b.level, true)}</span>}</> : <span className="tambah" aria-hidden="true">+</span>}
               </button>
             );
           })}
         </div>
       </section>
-      {pilih === null && <p className="redup tengah">Ketuk petak kosong untuk membangun. Materialnya dari belajar.</p>}
+      <p className="bonus-total" data-testid="bonus-total">
+        {profil.bangunan.length === 0 ? "Setiap bangunan memberi bonus di tiap jawaban benar."
+          : <>Bonus tiap jawaban benar: <b>{[bonus, adaLumbung && `+${adaLumbung.level} bahan jalur`].filter(Boolean).join(", ") || "aktif saat kamu bangkit dari salah"}</b></>}
+      </p>
+      {pilih === null && <p className="redup tengah">Ketuk petak kosong untuk membangun.</p>}
 
       {pilih !== null && !terpilih && (
         <section className="kartu">
@@ -63,10 +79,11 @@ function Isi({ profil, atur }: { profil: ProfilGame; atur: (p: ProfilGame) => vo
                   <span className="dengan-gambar"><Px nama={b.id} className={cukupBangun(b, profil) && !ada ? "" : "pudar"} />{b.nama}</span>
                   {ada ? <span className="redup">sudah dibangun</span>
                     : <button className="tombol emas" disabled={berjalan !== null}
-                      onClick={() => void jalankan(b.id, { jenis: "bangun", bangunan: b.id, petak: pilih }, lv.syarat).then((ok) => ok && setPilih(null))}>
+                      onClick={() => void jalankan(b.id, { jenis: "bangun", bangunan: b.id, petak: pilih }, lv.syarat).then((ok) => { if (ok) { bunyi("bangun"); setPilih(null); } })}>
                       {berjalan === b.id ? "Membangun…" : `Bangun ${b.nama}`}
                     </button>}
                 </div>
+                <p className="manfaat">Untung: {teksManfaat(b.manfaat, 1)}</p>
                 {!ada && <Biaya biaya={lv.biaya} dompet={profil.dompet} />}
                 {!ada && syarat && <p className="syarat">Syarat: {syarat}</p>}
               </div>
@@ -83,13 +100,14 @@ function Isi({ profil, atur }: { profil: ProfilGame; atur: (p: ProfilGame) => vo
         return (
           <section className="kartu" data-testid="detail-bangunan">
             <h3 className="dengan-gambar"><Px nama={b.id} />{b.nama} · Level {terpilih.level}/{b.level.length}</h3>
+            <p className="manfaat">Untung sekarang: {teksManfaat(b.manfaat, terpilih.level)}</p>
             {lv ? (
               <>
-                <p>Naik ke level {terpilih.level + 1}:</p>
+                <p>Level {terpilih.level + 1}: <b>{teksManfaat(b.manfaat, terpilih.level + 1)}</b></p>
                 <Biaya biaya={lv.biaya} dompet={profil.dompet} />
                 {syarat && <p className="syarat">Syarat: {syarat}</p>}
                 <button className="tombol emas" disabled={berjalan !== null}
-                  onClick={() => void jalankan(b.id, { jenis: "naikkan", bangunan: b.id }, lv.syarat)}>
+                  onClick={() => void jalankan(b.id, { jenis: "naikkan", bangunan: b.id }, lv.syarat).then((ok) => { if (ok) bunyi("bangun"); })}>
                   {berjalan === b.id ? "Menaikkan…" : `Naikkan ke level ${terpilih.level + 1}`}
                 </button>
               </>

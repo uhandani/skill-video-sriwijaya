@@ -12,7 +12,7 @@ const ISI = [
 /** Navigasi bawah siswa; disembunyikan saat mengerjakan soal supaya layar lega. */
 export default function NavBawah() {
   const { pathname } = useLocation();
-  if (/^\/(tes|latihan)\//.test(pathname)) return null;
+  if (/^\/((tes|latihan)\/|duel)/.test(pathname)) return null;
   return (
     <nav className="nav-bawah" aria-label="Menu utama">
       {ISI.map((m) => (

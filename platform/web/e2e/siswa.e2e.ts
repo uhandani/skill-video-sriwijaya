@@ -44,7 +44,7 @@ it("alur siswa: masuk → gabung → diagnostik → hasil → latihan dengan fee
   await expect(p.getByTestId("umpan-sebut").isVisible()).resolves.toBe(true);
   await p.getByRole("button", { name: "Tunjukkan" }).click();
   await expect(p.getByTestId("umpan-tunjukkan").isVisible()).resolves.toBe(true);
-  await p.getByRole("button", { name: "Coba soal kembar" }).click();
+  await p.getByRole("button", { name: /Tangkis Balik/ }).click();
   const soalBaru = await p.getByTestId("soal").innerText();
   expect(soalBaru).not.toBe(soalAwal);
 

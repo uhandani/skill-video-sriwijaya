@@ -26,4 +26,5 @@ Proyek video pendek edukasi MTK & fisika bergaya "Nusantara Emas" milik UDcation
 - Prototipe web (Vite + React + Supabase) di `platform/web/` — cek: `cd platform/web && npm test && npm run cek && npm run e2e && npm run uji-rls`. Mode demo `/?demo=1`.
 - Server game (soal, nilai, hadiah di Supabase Edge Function `udcation`): kode di `platform/server/`, angka di `platform/konten/game/*.json`. Cek: `cd platform && npm test && npm run cek`.
 - Layar game Babak 1: isi di `platform/konten/game/*.json`, keadaan diturunkan server (lihat `platform/README.md`, "Layar game"); `migrasi-03-game.sql` belum diterapkan ke remote (urutan deploy di `platform/web/README.md`).
+- Arena tarung, duel, peti, klasemen, kartu rapor, suara 8-bit: lihat `platform/web/README.md` ("Tarung, duel, dan berbagi"). Tanpa aset berbayar: suara & efek dibuat lewat kode.
 - Setelah mengubah `platform/server/`, `platform/src/`, atau `platform/konten/`: `cd platform/web && npm run bundel-fungsi` (hasil `supabase/functions/udcation/index.ts` di-commit), lalu deploy fungsi (lihat `platform/web/README.md`).

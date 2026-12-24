@@ -1,9 +1,9 @@
 import type { HasilJawab } from "../data/layanan";
-import { MATERIAL, namaKerajaan } from "../game/tampil";
+import { MATERIAL, namaKerajaan, teksBonus } from "../game/tampil";
 import { Px } from "../game/Piksel";
 
 /** Chip hadiah setelah jawab benar. `kepingKerajaan` bisa tidak ada pada hasil lama. */
-export default function HadiahChip({ hadiah, kepingKerajaan }: { hadiah: HasilJawab["hadiah"]; kepingKerajaan?: string | null }) {
+export default function HadiahChip({ hadiah, kepingKerajaan, bonus }: { hadiah: HasilJawab["hadiah"]; kepingKerajaan?: string | null; bonus?: HasilJawab["bonusKerajaan"] }) {
   const chip: { kunci: string; teks: string; gambar?: string }[] = [];
   if (hadiah.xp > 0) chip.push({ kunci: "xp", teks: `+${hadiah.xp} XP` });
   if (hadiah.bintang > 0) chip.push({ kunci: "bintang", teks: `★ +${hadiah.bintang} bintang` });
@@ -13,11 +13,12 @@ export default function HadiahChip({ hadiah, kepingKerajaan }: { hadiah: HasilJa
   }
   if (kepingKerajaan) chip.push({ kunci: "keping", teks: `+1 kepingan misteri ${namaKerajaan(kepingKerajaan)}`, gambar: "yupa" });
   if (!chip.length) return null;
-  return (
+  return (<>
     <p className="chip-hadiah" aria-label="Hadiah">
       {chip.map((c) => <span key={c.kunci} className={`chip ${c.kunci}`} data-testid="hadiah-chip">{c.gambar && <Px nama={c.gambar} tinggi={24} />}{c.teks}</span>)}
     </p>
-  );
+    {bonus && <p className="sk hijau bonus-kerajaan">Termasuk dari Kerajaanku: {teksBonus(bonus)}</p>}
+  </>);
 }
 
 /** Hadiah titah/event sebaris: "+50 XP +15 [gambar]". */

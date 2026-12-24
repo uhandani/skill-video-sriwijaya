@@ -1,15 +1,20 @@
 // Pintu ke server game: soal, penilaian, hadiah. Kunci jawaban tidak pernah sampai ke HP.
-import type { HasilJawab, SoalTampil } from "../../../server/inti";
+import type { DuelMulai, HasilJawab, SoalTampil } from "../../../server/inti";
 import type { Dompet } from "../../../server/gudang";
 import type { Aksi, GalatAksi } from "../../../server/aksi";
+import type { BarisKlasemen, Klasemen } from "../../../server/klasemen";
 import type { ProfilGame } from "../../../server/profilGame";
 
-export type { Aksi, Dompet, GalatAksi, HasilJawab, ProfilGame, SoalTampil };
+export type { Aksi, BarisKlasemen, Dompet, DuelMulai, GalatAksi, HasilJawab, Klasemen, ProfilGame, SoalTampil };
 
 export interface Layanan {
   soalBaru(simpul: string, mode: "latihan" | "langkah"): Promise<SoalTampil>;
   jawab(soalId: string, isi: { teks?: string; langkah?: string[] }, detik: number): Promise<HasilJawab>;
   diagnostikMulai(jalur: string): Promise<SoalTampil & { nomor: number }>;
+  /** Duel Cepat 60 Detik: sesi baru + soal pertama; soal berikutnya datang bersama hasil jawaban. */
+  duelMulai(): Promise<DuelMulai>;
+  /** Klasemen mini sekelas (XP minggu ini & skor duel hari ini). */
+  klasemen(): Promise<Klasemen>;
   dompet(): Promise<Dompet>;
   /** Keadaan game siswa (gelar, kerajaan, Titah, …), diturunkan server. */
   profil(): Promise<ProfilGame>;

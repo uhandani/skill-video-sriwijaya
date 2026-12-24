@@ -58,9 +58,13 @@ jadi jalan di browser dan Deno):
 | `server/gudang.ts` | antarmuka penyimpanan (`Gudang`), tipe `SoalAktif`, `Dompet` |
 | `server/gudangMemori.ts` | gudang di memori: untuk tes dan mode demo web |
 | `server/gudangSupabase.ts` | gudang di Postgres; klien Supabase disuntikkan, tidak mengimpor supabase-js |
-| `server/fungsi.ts` | router HTTP murni (`tangani`): `GET /dompet`, `/profil`, `POST /soal`, `/jawab`, `/diagnostik`, `/aksi`, CORS, batas body |
+| `server/fungsi.ts` | router HTTP murni (`tangani`): `GET /dompet`, `/profil`, `/klasemen`, `POST /soal`, `/jawab`, `/diagnostik`, `/duel`, `/aksi`, CORS, batas body |
 | `server/entriFungsi.ts` | titik masuk Deno; satu-satunya berkas yang menyentuh `Deno` dan supabase-js (dikecualikan dari `tsconfig`) |
 | `server/hadiah.ts` | aturan hadiah (XP, bintang, material) dan Api Obor |
+| `server/manfaat.ts` | bonus bangunan Kerajaanku per jawaban benar |
+| `server/duel.ts` | Duel Cepat 60 Detik: soal, poin, combo, batas waktu |
+| `server/klasemen.ts` | peringkat kelas (XP sejak Senin, duel hari ini), nama dipendekkan |
+| `server/peti.ts` | isi Peti Harta Harian (ditentukan siswa + tanggal, bukan acak ulang) |
 | `server/tanggal.ts` | tanggal zona WIB (UTC+7) |
 | `server/latihan.ts` | aturan "lancar" (10 jawaban terakhir, akurasi >= 0,9, rata-rata detik < target) |
 | `server/kontenGame.ts` | membaca `konten/game/*.json` + `validasiKonten` |
@@ -75,7 +79,10 @@ Angka ada di `konten/game/`:
 
 - `hadiah.json`: `xpPerTingkat` (XP = ini x tingkat soal), `bintangBenar`, `materialDasar` (material = ini + tingkat),
   `bonusBelajarDariSalahXp`, `lancar.xp` dan `lancar.material` (bonus saat simpul baru lancar),
-  `apiObor.maksJedaHariKosong` (hari kosong yang masih boleh sebelum Api Obor padam).
+  `apiObor.maksJedaHariKosong` (hari kosong yang masih boleh sebelum Api Obor padam),
+  `sakti` (berapa benar beruntun, kali XP, jeda menit sebelum combo putus).
+- `duel.json`: lama duel, poin, bonus combo, simpul yang dipakai.
+- `peti.json`: berapa Titah harus selesai (`titahPerlu`) dan bobot + isi tiap peti. Tidak ada pembelian apa pun.
 - `material.json`: peta jalur ke jenis material (`J01`..`J15` -> `bata`, `rempah`, `kayu`, `emas`, `songket`).
 
 Setelah mengubah JSON: `npm test`, lalu **bundel ulang dan deploy ulang fungsi** (esbuild menyisipkan JSON ke
@@ -90,7 +97,8 @@ seperti di `web/README.md`.
 |---|---|
 | `kerajaan.json` | 6 kerajaan: jalur yang dimiliki, tokoh penjaga, peninggalan (jumlah keping, fakta, sumber, `konon`) |
 | `tokoh.json` | koleksi tokoh: kategori, tingkat, syarat, fakta, sumber, `konon` |
-| `bangunan.json` | bangunan di Kerajaanku: biaya material dan syarat per level |
+| `bangunan.json` | bangunan di Kerajaanku: biaya material dan syarat per level, `manfaat` per level |
+| `jurus.json` | jurus & dialog bos untuk tiap pola salah di `pola-salah.json` (rekaan game; tes menjaga lengkap) |
 | `avatar.json` | pakaian & bingkai beserta syaratnya |
 | `gelar.json` | gelar berurutan menurut `xpMin` |
 | `titah.json` | daftar Titah Raja harian: jenis, target, hadiah |
